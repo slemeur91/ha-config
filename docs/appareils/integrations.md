@@ -1,4 +1,4 @@
-# Intégrations (WiFi, Ethernet RJ45 & Autres) — 149 appareils
+# Intégrations (WiFi, Ethernet RJ45 & Autres) — 143 appareils
 
 [← Retour README](../../README.md)
 
@@ -29,10 +29,10 @@
 
 ---
 
-## Multimédia (6 appareils)
+## Multimédia (7 appareils)
 
 > 🏠 **Natif HA** — Intégration : **Bravia TV** (Sony) + **Apple TV**
-> 🔧 **HACS** — Intégration : **Hue Sync Box** — [GitHub](https://github.com/mvdwetering/huesyncbox)
+> 🔧 **Marketplace** — Intégration : **Hue Sync Box** — [GitHub](https://github.com/mvdwetering/huesyncbox)
 >
 > 💡 Le **Hue Gradient Lightstrip** est positionné derrière la télé et piloté par la **Hue Play HDMI Sync Box** : celle-ci analyse le flux HDMI en temps réel et synchronise les couleurs du bandeau avec l'image affichée, créant un effet **Ambilight** sur le mur.
 
@@ -40,9 +40,10 @@
 |---|---|---|---|---|---|
 | 1 | Sony | KD-55A1 (OLED 55") | Salon | 🔌 Ethernet (RJ45) | Bravia TV |
 | 1 | Apple | Apple TV | Salon | 🔌 Ethernet (RJ45) | Apple TV |
+| 1 | Apple | Apple TV | Suite parentale | 🔌 Ethernet (RJ45) | Apple TV |
 | 1 | Broadlink | RM4 Pro | Salon | 📶 WiFi | Broadlink |
 | 1 | Broadlink | RM4 Pro | Suite parentale | 📶 WiFi | Broadlink |
-| 1 | Philips | Hue Play HDMI Sync Box | Salon | 📶 WiFi | 🔧 HACS — Hue Sync Box |
+| 1 | Philips | Hue Play HDMI Sync Box | Salon | 📶 WiFi | 🔧 Marketplace — Hue Sync Box |
 | 1 | Philips | Hue Gradient Lightstrip | Salon | 〰️ Zigbee (via Hue Bridge) | 🏠 Natif HA — Hue |
 
 ---
@@ -51,10 +52,10 @@
 
 | Nb | Fabricant | Modèle | Localisation | Connexion | Intégration |
 |---|---|---|---|---|---|
-| 1 | Xiaomi | 米家PM2.5 (zhimi.airmonitor.v1) | Salon | 📶 WiFi | 🔧 HACS — Xiaomi Miot |
-| 1 | Xiaomi | Mi Air Purifier (zhimi.airpurifier.m1) | Salon | 📶 WiFi | 🔧 HACS — Xiaomi Miot |
-| 1 | Dyson | Pure Hot + Cool | Purificateur/ventilateur/chauffage | Salon | 📶 WiFi | 🔧 HACS — Dyson Local |
-| 1 | Dyson | Pure Cool | Purificateur/ventilateur | Bureau | 📶 WiFi | 🔧 HACS — Dyson Local |
+| 1 | Xiaomi | 米家PM2.5 (zhimi.airmonitor.v1) | Salon | 📶 WiFi | 🔧 Marketplace — Xiaomi Miot |
+| 1 | Xiaomi | Mi Air Purifier (zhimi.airpurifier.m1) | Salon | 📶 WiFi | 🔧 Marketplace — Xiaomi Miot |
+| 1 | Dyson | Pure Hot + Cool | Purificateur/ventilateur/chauffage | Salon | 📶 WiFi | 🔧 Marketplace — Dyson Local |
+| 1 | Dyson | Pure Cool | Purificateur/ventilateur | Bureau | 📶 WiFi | 🔧 Marketplace — Dyson Local |
 
 ---
 
@@ -69,7 +70,7 @@
 
 ## Électroménager — WashData (3 appareils)
 
-> 🔧 **HACS** — Intégration : **WashData** — [GitHub](https://github.com/3dg1luk43/ha_washdata)
+> 🔧 **Marketplace** — Intégration : **WashData** — [GitHub](https://github.com/3dg1luk43/ha_washdata)
 > Suivi des cycles de lavage par analyse de consommation électrique (via prises connectées).
 
 | Nb | Appareil | Nom HA |
@@ -106,7 +107,7 @@
 
 ## Énergie — EcoFlow (2 appareils cloud)
 
-> 🔧 **HACS** — Intégration : **EcoFlow Cloud**
+> 🔧 **Marketplace** — Intégration : **EcoFlow Cloud**
 > ☁️ Cloud
 
 | Nb | Modèle | Description | Localisation |
@@ -127,7 +128,7 @@
 
 ### GCE EcoDevices RT2 (22 appareils de mesure)
 
-> 🔧 **HACS** — Intégration : **Ecodevices RT2** — [GitHub](https://github.com/pcourbin/ecodevices_rt2)
+> 🔧 **Marketplace** — Intégration : **Ecodevices RT2** — [GitHub](https://github.com/pcourbin/ecodevices_rt2)
 > 🔌 Ethernet (RJ45)
 > [📄 Mode d'emploi EcoDevice RT](<../hardware/Mode d'emploi EcoDevice RT.pdf>) — [📄 Mode d'emploi X-Bridge](<../hardware/mode-d'emploiX-BRIDGE.pdf>)
 
@@ -160,7 +161,7 @@
 
 ## Prises connectées — Tuya (7 appareils)
 
-> 🔧 **HACS** — Intégration : **LocalTuya** — [GitHub](https://github.com/rospogrigio/localtuya)
+> 🔧 **Marketplace** — Intégration : **LocalTuya** — [GitHub](https://github.com/rospogrigio/localtuya)
 > 📶 WiFi → ✅ Local (sans cloud). L'intégration native Tuya (cloud) est désactivée.
 
 | Nb | Fabricant | Description | Localisation | Documentation |
@@ -196,7 +197,7 @@
 
 | Nb | Fabricant | Modèle | Nom | Description | Intégration |
 |---|---|---|---|---|---|
-| 1 | Orange | Livebox 7 | — | Box internet | 🔧 HACS — [Orange Livebox](https://github.com/cyr-ius/hass-livebox-component) |
+| 1 | Orange | Livebox 7 | — | Box internet | 🔧 Marketplace — [Orange Livebox](https://github.com/cyr-ius/hass-livebox-component) |
 | 1 | Synology | DS916+ | slm-disk3 | Serveur NAS | 🏠 Natif HA — Synology DSM |
 | 1 | Synology | DVA1622 | slm-disk4 | Serveur NAS + Surveillance Station | 🏠 Natif HA — Synology DSM |
 | 1 | Ubiquiti | Cloud Gateway Fiber | — | Routeur | 🏠 Natif HA — UniFi Network |
@@ -205,17 +206,17 @@
 
 ---
 
-## Philips Hue — via Hue Bridge (31 appareils)
+## Philips Hue — via Hue Bridge (30 appareils)
 
 > 🏠 **Natif HA** — Intégration : **Philips Hue** — [Documentation](https://www.home-assistant.io/integrations/hue/)
 > Les appareils communiquent en Zigbee avec le pont Hue Bridge (RJ45, Réseau). HA accède aux appareils via l'intégration Hue, pas directement en Zigbee.
 
-### Contrôles (11 appareils)
+### Contrôles (10 appareils)
 
 | Nb | Modèle | Description | Localisation |
 |---|---|---|---|
 | 4 | Hue tap dial switch | Interrupteur 4 boutons + molette | Central Droit (Cuisine), Central Gauche (Cuisine), côté Entrée, Étage (Palier) |
-| 2 | Hue Smart button | Bouton connecté | Cellier (×2) |
+| 1 | Hue Smart button | Bouton connecté | Cellier |
 | 1 | Hue Smart button | Bouton connecté | Bureau |
 | 1 | Hue Smart button | Bouton connecté | Suite parentale |
 | 1 | Hue Smart button | Bouton connecté | Chambre |
@@ -260,7 +261,7 @@
 
 ## Assistants vocaux (1 appareil)
 
-> 🔧 **HACS** — Intégration : **Alexa Media Player**
+> 🔧 **Marketplace** — Intégration : **Alexa Media Player**
 > ☁️ Cloud
 
 | Nb | Fabricant | Modèle | Localisation |
@@ -282,7 +283,7 @@
 
 ### X-Sense (4 appareils)
 
-> 🔧 **HACS Communauté** — Intégration : **xsense** — ☁️ Cloud
+> 🔧 **Marketplace Communauté** — Intégration : **xsense** — ☁️ Cloud
 
 | Nb | Modèle | Description | Localisation | Connexion |
 |---|---|---|---|---|
@@ -291,9 +292,9 @@
 
 ---
 
-## Autres appareils (27 appareils)
+## Autres appareils (21 appareils)
 
-### Somfy io-homecontrol — KLF200 (14 appareils)
+### Somfy io-homecontrol — KLF200 (8 appareils)
 
 > 🏠 **Natif HA** — Intégration : **KLF200 (Velux)** — [Documentation](https://www.home-assistant.io/integrations/velux/)
 > Passerelle KLF200 : 🔌 Ethernet (RJ45) → HA
@@ -302,7 +303,7 @@
 | Nb | Modèle | Description | Localisation |
 |---|---|---|---|
 | 1 | Somfy KLF200 | Passerelle io-homecontrol | Armoire réseau |
-| 9 | Somfy Volet io | Volet roulant motorisé | Bureau, Cellier, Chambre, Cuisine, Salle d'eau, Salle de bain, Salon, Séjour, Suite parentale |
+| 3 | Somfy Volet io | Volet roulant motorisé | Chambre, Salle d'eau, Salle de bain |
 | 3 | Velux INTEGRA / KIX 300 | Velux motorisé | Chambre, Salle d'eau, Salle de bain |
 | 1 | Somfy Store io | Store extérieur (Pergola) | Terrasse |
 
@@ -310,7 +311,7 @@
 
 ### Somfy Protexial — Alarme (1 appareil)
 
-> 🔧 **HACS Communauté** — Intégration : **Somfy Protexial** — [GitHub](https://github.com/AuroreVgn/somfy-protexial)
+> 🔧 **Marketplace Communauté** — Intégration : **Somfy Protexial** — [GitHub](https://github.com/AuroreVgn/somfy-protexial)
 > 🔌 Ethernet (RJ45)
 
 | Nb | Modèle | Description | Documentation |
@@ -321,7 +322,7 @@
 
 ### GCE RFPlayer — RF 433/868 MHz (2 appareils)
 
-> 🔧 **HACS Communauté** — Intégration : **RfPlayer** — [GitHub](https://github.com/gce-electronics/HA_RFPlayer)
+> 🔧 **Marketplace Communauté** — Intégration : **RfPlayer** — [GitHub](https://github.com/gce-electronics/HA_RFPlayer)
 > Contrôleur GCE RFPlayer : 🔌 USB
 > Appareil Somfy RTS : protocole radio RTS 433 MHz
 
@@ -347,7 +348,7 @@
 
 > 🔵 Bluetooth
 > Intégration personnelle : **Odace SFSP** — [GitHub slemeur91/odace_sfsp](https://github.com/slemeur91/odace_sfsp) sur l'instance HA secondaire
-> Remontée dans cette instance via 🔧 **HACS** — **Remote Home-Assistant** — [GitHub](https://github.com/custom-components/remote_homeassistant)
+> Remontée dans cette instance via 🔧 **Marketplace** — **Remote Home-Assistant** — [GitHub](https://github.com/custom-components/remote_homeassistant)
 
 | Nb | Modèle | Description | Localisation | Documentation |
 |---|---|---|---|---|
@@ -360,7 +361,7 @@
 
 ### Micronova Agua IOT — Poêle Jolly Mec (1 appareil)
 
-> 🔧 **HACS** — Intégration : **Micronova Agua IOT** — [GitHub](https://github.com/vincentwolsink/home_assistant_micronova_agua_iot)
+> 🔧 **Marketplace** — Intégration : **Micronova Agua IOT** — [GitHub](https://github.com/vincentwolsink/home_assistant_micronova_agua_iot)
 > Module WiFi intégré au poêle à granulés Jolly Mec — connexion via cloud Micronova
 
 | Nb | Fabricant | Modèle | Description | Localisation |

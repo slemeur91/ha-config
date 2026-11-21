@@ -432,7 +432,7 @@ Précédente : ajout d'une condition en tête : rien n'est exécuté si `alarm_c
 
 ## Scripts Pyscript
 
-> Les scripts pyscript sont dans `/config/pyscript/` et chargés par l'intégration **pyscript** (HACS). Ce ne sont pas des entités `script.*` : ils ne sont pas comptés dans les 21 scripts ci-dessus. 3 fichiers exposent 4 services.
+> Les scripts pyscript sont dans `/config/pyscript/` et chargés par l'intégration **pyscript** (Marketplace). Ce ne sont pas des entités `script.*` : ils ne sont pas comptés dans les 21 scripts ci-dessus. 3 fichiers exposent 4 services.
 
 | Service | Rôle | Appelé par | Source |
 |---|---|---|---|

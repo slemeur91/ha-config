@@ -10,13 +10,13 @@
 | Entités totales | 3 163 |
 | Domaines (types d'entités) | 47 |
 | Zones / Pièces | 23 |
-| Appareils connectés | **201** |
+| Appareils connectés | **194** |
 | Automatisations | **69** |
 | Scripts | **21** |
 | Entrées (helpers) | **180** — [détail par catégorie](docs/entrees.md) |
 | Modules complémentaires (Add-ons) | **18** |
-| Intégrations HACS | **37** (36 configurées) |
-| Cartes Lovelace HACS | **21** (15 utilisées) |
+| Intégrations Marketplace | **37** (36 configurées) |
+| Cartes Lovelace Marketplace | **22** (16 utilisées) |
 | Tableaux de bord | **3** (dont 1 en cours) |
 
 ---
@@ -34,14 +34,14 @@
 
 ---
 
-### 🔌 Appareils par technologie (201)
+### 🔌 Appareils par technologie (194)
 
 | Technologie | Appareils | Mode | Détail |
 |---|---|---|---|
-| Z-Wave | **25** | ✅ Local | [→ Détail](docs/appareils/zwave.md) |
-| Zigbee | **22** | ✅ Local | [→ Détail](docs/appareils/zigbee.md) |
+| Z-Wave | **22** | ✅ Local | [→ Détail](docs/appareils/zwave.md) |
+| Zigbee | **24** | ✅ Local | [→ Détail](docs/appareils/zigbee.md) |
 | EnOcean | **4** | ✅ Local | [→ Détail](docs/appareils/enocean.md) |
-| Intégrations (WiFi, Ethernet RJ45 & Autres) | **149** | ✅ Local + ☁️ Cloud | [→ Détail](docs/appareils/integrations.md) |
+| Intégrations (WiFi, Ethernet RJ45 & Autres) | **143** | ✅ Local + ☁️ Cloud | [→ Détail](docs/appareils/integrations.md) |
 | Thread / Matter | **1** | ✅ Local | [→ Détail](docs/appareils/matter.md) |
 
 ---
@@ -266,83 +266,86 @@
 
 ---
 
-## 🛠️ HACS — Intégrations (37)
+## 🛠️ Marketplace — Intégrations (37)
 
-[Voir la documentation complète →](docs/hacs.md)
+> Le **Marketplace** est le nouveau nom de HACS dans Home Assistant : il fait désormais partie de HA et n'apparaît plus comme une intégration installée.
+
+[Voir la documentation complète →](docs/marketplace.md)
 
 **37 intégrations installées, dont 36 configurées** (PDF Scrape est téléchargée mais sans configuration).
 
-> 🔧 **HACS** = disponible dans le catalogue HACS standard, sans dépôt personnalisé
-> 🔧 **HACS Communauté** = dépôt tiers à ajouter manuellement dans les sources HACS
-> ⚠️ **Dépôt perso** = dépôt GitHub personnel à ajouter manuellement dans HACS
+> 🔧 **Marketplace** = disponible dans le catalogue standard du Marketplace, sans dépôt personnalisé
+> 🔧 **Marketplace Communauté** = dépôt tiers à ajouter manuellement dans les dépôts personnalisés du Marketplace
+> ⚠️ **Dépôt perso** = dépôt GitHub personnel à ajouter manuellement dans le Marketplace
 
 | Intégration | Appareils | Rôle | GitHub | Source |
 |---|---|---|---|---|
-| Alexa Media Player | 2 | Contrôle des appareils Amazon Alexa | [alandtse/alexa_media_player](https://github.com/alandtse/alexa_media_player) | 🔧 HACS |
-| Atmo France | 1 | Qualité de l'air (Cheptainville) | [sebcaps/atmofrance](https://github.com/sebcaps/atmofrance) | 🔧 HACS |
-| Battery Notes | — | Suivi des types et dates de remplacement de piles | [andrew-codechimp/HA-Battery-Notes](https://github.com/andrew-codechimp/HA-Battery-Notes) | 🔧 HACS |
-| Cork Dork | — | Suivi de la cave à vin par lecture de codes-barres, avec plan des étagères | [BaconWappedBitcoin/ha-wine-cellar](https://github.com/BaconWappedBitcoin/ha-wine-cellar) | 🔧 HACS Communauté |
+| Alexa Media Player | 2 | Contrôle des appareils Amazon Alexa | [alandtse/alexa_media_player](https://github.com/alandtse/alexa_media_player) | 🔧 Marketplace |
+| Atmo France | 1 | Qualité de l'air (Cheptainville) | [sebcaps/atmofrance](https://github.com/sebcaps/atmofrance) | 🔧 Marketplace |
+| Battery Notes | — | Suivi des types et dates de remplacement de piles | [andrew-codechimp/HA-Battery-Notes](https://github.com/andrew-codechimp/HA-Battery-Notes) | 🔧 Marketplace |
+| Cork Dork | — | Suivi de la cave à vin par lecture de codes-barres, avec plan des étagères | [BaconWappedBitcoin/ha-wine-cellar](https://github.com/BaconWappedBitcoin/ha-wine-cellar) | 🔧 Marketplace Communauté |
 | CoverAutomatic | 13 | Pilotage automatique des volets, velux et store selon soleil, heure, température et scénario | [slemeur91/CoverAutomatic](https://github.com/slemeur91/CoverAutomatic) | ⚠️ Dépôt perso |
-| DomoLink-Mistral IA | — | Diagnostic HA, agent Assist et analyse des journaux par Mistral AI | [SocrateMobile/DomoLink-Mistral](https://github.com/SocrateMobile/DomoLink-Mistral) | 🔧 HACS Communauté |
-| Dyson Local | 2 | Intégration locale (sans cloud) des appareils Dyson | [libdyson-wg/ha-dyson](https://github.com/libdyson-wg/ha-dyson) | 🔧 HACS |
-| Ecodevices RT2 | 1 | Mesure de consommation multi-circuits (GCE) | [pcourbin/ecodevices_rt2](https://github.com/pcourbin/ecodevices_rt2) | 🔧 HACS |
-| EcoFlow Cloud | 2 | Appareils EcoFlow (batterie DELTA Max, PowerStream) | [snell-evan-itt/hassio-ecoflow-cloud-US](https://github.com/snell-evan-itt/hassio-ecoflow-cloud-US) | 🔧 HACS |
-| Frigate | 1 | Intégration du NVR Frigate (détection de personnes sur caméra) | [blakeblackshear/frigate-hass-integration](https://github.com/blakeblackshear/frigate-hass-integration) | 🔧 HACS |
-| HACS | — | Gestionnaire de contenu communautaire HA | [hacs/integration](https://github.com/hacs/integration) | 🔧 HACS |
-| HAGHS | — | Score global de santé de l'instance Home Assistant | [HA-Pulse/home-assistant-global-health-score](https://github.com/HA-Pulse/home-assistant-global-health-score) | 🔧 HACS |
-| Heating & Cooling Degree Days | 1 | Degrés-jours de chauffage et de climatisation (base 18 °C) | [alepee/hass-heating_cooling_degree_days](https://github.com/alepee/hass-heating_cooling_degree_days) | 🔧 HACS Communauté |
-| Hestia Weather | 1 | Météo enrichie : carte, ressenti, alertes, bulletin et tendances à partir des prévisions et de la station | [hestiaFB/hestia-weather-integration](https://github.com/hestiaFB/hestia-weather-integration) | 🔧 HACS Communauté |
-| Home Architect | — | Éditeur de plan de la maison et tableau de bord associé | [SocrateMobile/home-architect](https://github.com/SocrateMobile/home-architect) | 🔧 HACS Communauté |
-| Hue Sync Box | 1 | Synchronisation lumières Philips Hue avec l'HDMI (Hue Play HDMI Sync Box) | [mvdwetering/huesyncbox](https://github.com/mvdwetering/huesyncbox) | 🔧 HACS |
+| DomoLink-Mistral IA | — | Diagnostic HA, agent Assist et analyse des journaux par Mistral AI | [SocrateMobile/DomoLink-Mistral](https://github.com/SocrateMobile/DomoLink-Mistral) | 🔧 Marketplace Communauté |
+| Dyson Local | 2 | Intégration locale (sans cloud) des appareils Dyson | [libdyson-wg/ha-dyson](https://github.com/libdyson-wg/ha-dyson) | 🔧 Marketplace |
+| Ecodevices RT2 | 1 | Mesure de consommation multi-circuits (GCE) | [pcourbin/ecodevices_rt2](https://github.com/pcourbin/ecodevices_rt2) | 🔧 Marketplace |
+| EcoFlow Cloud | 2 | Appareils EcoFlow (batterie DELTA Max, PowerStream) | [snell-evan-itt/hassio-ecoflow-cloud-US](https://github.com/snell-evan-itt/hassio-ecoflow-cloud-US) | 🔧 Marketplace |
+| Frigate | 1 | Intégration du NVR Frigate (détection de personnes sur caméra) | [blakeblackshear/frigate-hass-integration](https://github.com/blakeblackshear/frigate-hass-integration) | 🔧 Marketplace |
+| HAGHS | — | Score global de santé de l'instance Home Assistant | [HA-Pulse/home-assistant-global-health-score](https://github.com/HA-Pulse/home-assistant-global-health-score) | 🔧 Marketplace |
+| Heating & Cooling Degree Days | 1 | Degrés-jours de chauffage et de climatisation (base 18 °C) | [alepee/hass-heating_cooling_degree_days](https://github.com/alepee/hass-heating_cooling_degree_days) | 🔧 Marketplace Communauté |
+| Hestia Weather | 1 | Météo enrichie : carte, ressenti, alertes, bulletin et tendances à partir des prévisions et de la station | [hestiaFB/hestia-weather-integration](https://github.com/hestiaFB/hestia-weather-integration) | 🔧 Marketplace Communauté |
+| Hestia Comfort | — | Confort par pièce (9 pièces + logement), conseils d'aération et recommandations expliquées | [hestiaFB/hestia-comfort-integration](https://github.com/hestiaFB/hestia-comfort-integration) | 🔧 Marketplace Communauté |
+| Home Architect | — | Éditeur de plan de la maison et tableau de bord associé | [SocrateMobile/home-architect](https://github.com/SocrateMobile/home-architect) | 🔧 Marketplace Communauté |
+| Hue Sync Box | 1 | Synchronisation lumières Philips Hue avec l'HDMI (Hue Play HDMI Sync Box) | [mvdwetering/huesyncbox](https://github.com/mvdwetering/huesyncbox) | 🔧 Marketplace |
 | Local Agenda | 5 | Calendriers locaux enrichis pour la planification domotique | [slemeur91/local_agenda](https://github.com/slemeur91/local_agenda) | ⚠️ Dépôt perso |
-| LocalTuya | 7 | Contrôle local (sans cloud) des appareils Tuya | [rospogrigio/localtuya](https://github.com/rospogrigio/localtuya) | 🔧 HACS |
-| Micronova Agua IOT | 1 | Contrôle du poêle à granulés Jolly Mec via Agua IOT | [vincentwolsink/home_assistant_micronova_agua_iot](https://github.com/vincentwolsink/home_assistant_micronova_agua_iot) | 🔧 HACS |
-| Millésime — Cave à Vin | — | Inventaire de la cave à vin | [Redsklns/ha-millesime](https://github.com/Redsklns/ha-millesime) | 🔧 HACS Communauté |
-| My EcoWatt by RTE | — | Signaux de sobriété électrique RTE | [kamaradclimber/rte-ecowatt](https://github.com/kamaradclimber/rte-ecowatt) | 🔧 HACS |
-| Orange Livebox | 1 | Supervision de la Livebox Orange | [cyr-ius/hass-livebox-component](https://github.com/cyr-ius/hass-livebox-component) | 🔧 HACS |
-| PDF Scrape | — | Création de capteurs à partir de fichiers PDF en ligne *(installée, non configurée)* | [iluvdata/pdf_scrape](https://github.com/iluvdata/pdf_scrape) | 🔧 HACS |
-| Powercalc | 16 | Estimation de la consommation électrique des lumières | [bramstroker/homeassistant-powercalc](https://github.com/bramstroker/homeassistant-powercalc) | 🔧 HACS |
-| pyscript | 3 | Scripts Python avancés dans HA (gazpar_energy, linky_energy, surveillance_station_recording) | [custom-components/pyscript](https://github.com/custom-components/pyscript) | 🔧 HACS |
-| Remote Home-Assistant | 8 | Liaison entre deux instances Home Assistant | [custom-components/remote_homeassistant](https://github.com/custom-components/remote_homeassistant) | 🔧 HACS |
-| Restart Guard | — | Avertit avant un redémarrage de HA si une automatisation planifiée est en cours ou imminente | [igraph100/ha-restart-guard](https://github.com/igraph100/ha-restart-guard) | 🔧 HACS Communauté |
-| RfPlayer | 3 | Récepteur/émetteur RF 433/868 MHz (GCE RFPlayer) | [gce-electronics/HA_RFPlayer](https://github.com/gce-electronics/HA_RFPlayer) | 🔧 HACS Communauté |
-| Somfy Protexial | 1 | Centrale d'alarme Somfy Protexial | [AuroreVgn/somfy-protexial](https://github.com/AuroreVgn/somfy-protexial) | 🔧 HACS Communauté |
-| Spook | — | Services supplémentaires et détection d'entités orphelines | [frenck/spook](https://github.com/frenck/spook) | 🔧 HACS |
-| Streaming Top FR | — | Classement des films et séries des plateformes de streaming françaises | [PourLePlaisir-HA/Streaming-Top-FR](https://github.com/PourLePlaisir-HA/Streaming-Top-FR) | 🔧 HACS Communauté |
-| Suivi Stock Pellet | 1 | Stock, consommation et achats de granulés de bois | [cyclope205/suivi-stock-pellet](https://github.com/cyclope205/suivi-stock-pellet) | 🔧 HACS Communauté |
-| Vacances Scolaires | — | Calendrier des vacances scolaires françaises (zone C) | [Master13011/vacances-scolaire-HA](https://github.com/Master13011/vacances-scolaire-HA) | 🔧 HACS |
-| Vigilance Météo France | 1 | Vigilance Météo-France par département (Essonne) avec carte Lovelace intégrée | [hacf-fr/meteo_france_vigilance](https://github.com/hacf-fr/meteo_france_vigilance) | 🔧 HACS Communauté |
-| WashData | 3 | Détection des cycles de lavage par analyse de consommation électrique | [3dg1luk43/ha_washdata](https://github.com/3dg1luk43/ha_washdata) | 🔧 HACS |
-| Xiaomi Miot | 2 | Appareils Xiaomi via protocole MIoT local | [al-one/hass-xiaomi-miot](https://github.com/al-one/hass-xiaomi-miot) | 🔧 HACS |
-| xsense | 4 | Détecteurs de fumée/CO X-Sense (cloud) | [Jarnsen/ha-xsense-component_test](https://github.com/Jarnsen/ha-xsense-component_test) | 🔧 HACS Communauté |
+| LocalTuya | 7 | Contrôle local (sans cloud) des appareils Tuya | [rospogrigio/localtuya](https://github.com/rospogrigio/localtuya) | 🔧 Marketplace |
+| Micronova Agua IOT | 1 | Contrôle du poêle à granulés Jolly Mec via Agua IOT | [vincentwolsink/home_assistant_micronova_agua_iot](https://github.com/vincentwolsink/home_assistant_micronova_agua_iot) | 🔧 Marketplace |
+| Millésime — Cave à Vin | — | Inventaire de la cave à vin | [Redsklns/ha-millesime](https://github.com/Redsklns/ha-millesime) | 🔧 Marketplace Communauté |
+| My EcoWatt by RTE | — | Signaux de sobriété électrique RTE | [kamaradclimber/rte-ecowatt](https://github.com/kamaradclimber/rte-ecowatt) | 🔧 Marketplace |
+| Orange Livebox | 1 | Supervision de la Livebox Orange | [cyr-ius/hass-livebox-component](https://github.com/cyr-ius/hass-livebox-component) | 🔧 Marketplace |
+| PDF Scrape | — | Création de capteurs à partir de fichiers PDF en ligne *(installée, non configurée)* | [iluvdata/pdf_scrape](https://github.com/iluvdata/pdf_scrape) | 🔧 Marketplace |
+| Powercalc | 16 | Estimation de la consommation électrique des lumières | [bramstroker/homeassistant-powercalc](https://github.com/bramstroker/homeassistant-powercalc) | 🔧 Marketplace |
+| pyscript | 3 | Scripts Python avancés dans HA (gazpar_energy, linky_energy, surveillance_station_recording) | [custom-components/pyscript](https://github.com/custom-components/pyscript) | 🔧 Marketplace |
+| Remote Home-Assistant | 8 | Liaison entre deux instances Home Assistant | [custom-components/remote_homeassistant](https://github.com/custom-components/remote_homeassistant) | 🔧 Marketplace |
+| Restart Guard | — | Avertit avant un redémarrage de HA si une automatisation planifiée est en cours ou imminente | [igraph100/ha-restart-guard](https://github.com/igraph100/ha-restart-guard) | 🔧 Marketplace Communauté |
+| RfPlayer | 3 | Récepteur/émetteur RF 433/868 MHz (GCE RFPlayer) | [gce-electronics/HA_RFPlayer](https://github.com/gce-electronics/HA_RFPlayer) | 🔧 Marketplace Communauté |
+| Somfy Protexial | 1 | Centrale d'alarme Somfy Protexial | [AuroreVgn/somfy-protexial](https://github.com/AuroreVgn/somfy-protexial) | 🔧 Marketplace Communauté |
+| Spook | — | Services supplémentaires et détection d'entités orphelines | [frenck/spook](https://github.com/frenck/spook) | 🔧 Marketplace |
+| Streaming Top FR | — | Classement des films et séries des plateformes de streaming françaises | [PourLePlaisir-HA/Streaming-Top-FR](https://github.com/PourLePlaisir-HA/Streaming-Top-FR) | 🔧 Marketplace Communauté |
+| Suivi Stock Pellet | 1 | Stock, consommation et achats de granulés de bois | [cyclope205/suivi-stock-pellet](https://github.com/cyclope205/suivi-stock-pellet) | 🔧 Marketplace Communauté |
+| Vacances Scolaires | — | Calendrier des vacances scolaires françaises (zone C) | [Master13011/vacances-scolaire-HA](https://github.com/Master13011/vacances-scolaire-HA) | 🔧 Marketplace |
+| Vigilance Météo France | 1 | Vigilance Météo-France par département (Essonne) avec carte Lovelace intégrée | [hacf-fr/meteo_france_vigilance](https://github.com/hacf-fr/meteo_france_vigilance) | 🔧 Marketplace Communauté |
+| WashData | 3 | Détection des cycles de lavage par analyse de consommation électrique | [3dg1luk43/ha_washdata](https://github.com/3dg1luk43/ha_washdata) | 🔧 Marketplace |
+| Xiaomi Miot | 2 | Appareils Xiaomi via protocole MIoT local | [al-one/hass-xiaomi-miot](https://github.com/al-one/hass-xiaomi-miot) | 🔧 Marketplace |
+| xsense | 4 | Détecteurs de fumée/CO X-Sense (cloud) | [Jarnsen/ha-xsense-component_test](https://github.com/Jarnsen/ha-xsense-component_test) | 🔧 Marketplace Communauté |
 
-### Cartes Lovelace HACS (21)
+### Cartes Lovelace Marketplace (22)
 
-**21 cartes installées, dont 15 utilisées** dans les tableaux de bord. La colonne « Utilisation » donne le nombre de cartes posées ; `0` = installée mais utilisée nulle part.
+**22 cartes installées, dont 16 utilisées** dans les tableaux de bord. La colonne « Utilisation » donne le nombre de cartes posées ; `0` = installée mais utilisée nulle part.
 
 | Carte | Utilisation | Rôle | GitHub | Source |
 |---|---|---|---|---|
-| apexcharts-card | 4 | Graphiques avancés (consommation énergie) | [RomRider/apexcharts-card](https://github.com/RomRider/apexcharts-card) | 🔧 HACS |
-| Battery State Card | 1 | Tableau de bord des niveaux de batteries | [maxwroc/battery-state-card](https://github.com/maxwroc/battery-state-card) | 🔧 HACS |
-| button-card | 3 | Bouton personnalisable (état animé des appareils de lavage) | [custom-cards/button-card](https://github.com/custom-cards/button-card) | 🔧 HACS |
-| card-mod | 6 | CSS personnalisé sur n'importe quelle carte Lovelace | [thomasloven/lovelace-card-mod](https://github.com/thomasloven/lovelace-card-mod) | 🔧 HACS |
-| Custom-ui | 0 | Templates et couleurs d'icônes personnalisés | [Mariusthvdb/custom-ui](https://github.com/Mariusthvdb/custom-ui) | 🔧 HACS |
-| Decluttering Card | 0 | Templates réutilisables pour réduire la duplication dans les dashboards | [custom-cards/decluttering-card](https://github.com/custom-cards/decluttering-card) | 🔧 HACS |
-| expander-card | 0 | Carte extensible/rétractable pour les dashboards | [MelleD/lovelace-expander-card](https://github.com/MelleD/lovelace-expander-card) | 🔧 HACS |
-| GrDF Gazpar card | 2 | Affichage des données de consommation GAZPAR | [ssenart/lovelace-gazpar-card](https://github.com/ssenart/lovelace-gazpar-card) | 🔧 HACS Communauté |
-| HA Appliance Card | 4 | Carte pour lave-linge, sèche-linge, lave-vaisselle et réfrigérateur | [ADNPolymerase/ha-appliance-card](https://github.com/ADNPolymerase/ha-appliance-card) | 🔧 HACS |
-| HA Printer Card | 1 | Carte d'imprimante (état, niveaux de toner) | [ADNPolymerase/ha-printer-card](https://github.com/ADNPolymerase/ha-printer-card) | 🔧 HACS Communauté |
-| ha-floorplan | 0 | Plan interactif SVG avec états d'entités superposés | [ExperienceLovelace/ha-floorplan](https://github.com/ExperienceLovelace/ha-floorplan) | 🔧 HACS |
-| Helios | 1 | Visualisation 2.5D de la maison et de la course du soleil | [ReikanYsora/Helios](https://github.com/ReikanYsora/Helios) | 🔧 HACS |
-| Kiosk Mode | 0 | Masque l'en-tête/sidebar HA pour affichage kiosque | [NemesisRE/kiosk-mode](https://github.com/NemesisRE/kiosk-mode) | 🔧 HACS |
-| Linky Content Card | 2 | Affichage de la consommation Linky (avec EcoWatt et Tempo) | [MyElectricalData/content-card-linky](https://github.com/MyElectricalData/content-card-linky) | 🔧 HACS Communauté |
-| Mushroom | 15 | Cartes épurées (cycles des appareils de lavage) | [piitaya/lovelace-mushroom](https://github.com/piitaya/lovelace-mushroom) | 🔧 HACS |
-| Pollenprognos Card | 1 | Prévisions des pollens et qualité de l'air (Atmo France) | [krissen/pollenprognos-card](https://github.com/krissen/pollenprognos-card) | 🔧 HACS |
-| Somfy Protexial Card | 4 | Contrôle de l'alarme Somfy Protexial (capteurs, GSM) | [developpeurbox/somfy-protexial-card](https://github.com/developpeurbox/somfy-protexial-card) | 🔧 HACS Communauté |
-| Stack In Card | 0 | Regroupe plusieurs cartes en une seule sans bordures | [custom-cards/stack-in-card](https://github.com/custom-cards/stack-in-card) | 🔧 HACS |
-| Travel Time Card | 1 | Temps de trajet (durée, distance, itinéraire) — remplace Waze Travel Time Card | [ljmerza/travel-time-card](https://github.com/ljmerza/travel-time-card) | 🔧 HACS |
-| WallPanel | 1 | Mode panneau mural et économiseur d'écran photo | [j-a-n/lovelace-wallpanel](https://github.com/j-a-n/lovelace-wallpanel) | 🔧 HACS |
-| WashData Card | 3 | Affichage des cycles de lavage (lave-linge, lave-vaisselle, sèche-linge) | [technogrady/ha_washdata_card](https://github.com/technogrady/ha_washdata_card) | 🔧 HACS Communauté |
+| apexcharts-card | 4 | Graphiques avancés (consommation énergie) | [RomRider/apexcharts-card](https://github.com/RomRider/apexcharts-card) | 🔧 Marketplace |
+| Battery State Card | 1 | Tableau de bord des niveaux de batteries | [maxwroc/battery-state-card](https://github.com/maxwroc/battery-state-card) | 🔧 Marketplace |
+| button-card | 3 | Bouton personnalisable (état animé des appareils de lavage) | [custom-cards/button-card](https://github.com/custom-cards/button-card) | 🔧 Marketplace |
+| card-mod | 6 | CSS personnalisé sur n'importe quelle carte Lovelace | [thomasloven/lovelace-card-mod](https://github.com/thomasloven/lovelace-card-mod) | 🔧 Marketplace |
+| Custom-ui | 0 | Templates et couleurs d'icônes personnalisés | [Mariusthvdb/custom-ui](https://github.com/Mariusthvdb/custom-ui) | 🔧 Marketplace |
+| DIN Panel Card | 1 | Tableau électrique : vue réaliste des rails DIN et schéma unifilaire avec mesures en direct | [freddye83/din-panel-card](https://github.com/freddye83/din-panel-card) | 🔧 Marketplace |
+| Decluttering Card | 0 | Templates réutilisables pour réduire la duplication dans les dashboards | [custom-cards/decluttering-card](https://github.com/custom-cards/decluttering-card) | 🔧 Marketplace |
+| expander-card | 0 | Carte extensible/rétractable pour les dashboards | [MelleD/lovelace-expander-card](https://github.com/MelleD/lovelace-expander-card) | 🔧 Marketplace |
+| GrDF Gazpar card | 2 | Affichage des données de consommation GAZPAR | [ssenart/lovelace-gazpar-card](https://github.com/ssenart/lovelace-gazpar-card) | 🔧 Marketplace Communauté |
+| HA Appliance Card | 4 | Carte pour lave-linge, sèche-linge, lave-vaisselle et réfrigérateur | [ADNPolymerase/ha-appliance-card](https://github.com/ADNPolymerase/ha-appliance-card) | 🔧 Marketplace |
+| HA Printer Card | 1 | Carte d'imprimante (état, niveaux de toner) | [ADNPolymerase/ha-printer-card](https://github.com/ADNPolymerase/ha-printer-card) | 🔧 Marketplace Communauté |
+| ha-floorplan | 0 | Plan interactif SVG avec états d'entités superposés | [ExperienceLovelace/ha-floorplan](https://github.com/ExperienceLovelace/ha-floorplan) | 🔧 Marketplace |
+| Helios | 1 | Visualisation 2.5D de la maison et de la course du soleil | [ReikanYsora/Helios](https://github.com/ReikanYsora/Helios) | 🔧 Marketplace |
+| Kiosk Mode | 0 | Masque l'en-tête/sidebar HA pour affichage kiosque | [NemesisRE/kiosk-mode](https://github.com/NemesisRE/kiosk-mode) | 🔧 Marketplace |
+| Linky Content Card | 2 | Affichage de la consommation Linky (avec EcoWatt et Tempo) | [MyElectricalData/content-card-linky](https://github.com/MyElectricalData/content-card-linky) | 🔧 Marketplace Communauté |
+| Mushroom | 15 | Cartes épurées (cycles des appareils de lavage) | [piitaya/lovelace-mushroom](https://github.com/piitaya/lovelace-mushroom) | 🔧 Marketplace |
+| Pollenprognos Card | 1 | Prévisions des pollens et qualité de l'air (Atmo France) | [krissen/pollenprognos-card](https://github.com/krissen/pollenprognos-card) | 🔧 Marketplace |
+| Somfy Protexial Card | 4 | Contrôle de l'alarme Somfy Protexial (capteurs, GSM) | [developpeurbox/somfy-protexial-card](https://github.com/developpeurbox/somfy-protexial-card) | 🔧 Marketplace Communauté |
+| Stack In Card | 0 | Regroupe plusieurs cartes en une seule sans bordures | [custom-cards/stack-in-card](https://github.com/custom-cards/stack-in-card) | 🔧 Marketplace |
+| Travel Time Card | 1 | Temps de trajet (durée, distance, itinéraire) — remplace Waze Travel Time Card | [ljmerza/travel-time-card](https://github.com/ljmerza/travel-time-card) | 🔧 Marketplace |
+| WallPanel | 1 | Mode panneau mural et économiseur d'écran photo | [j-a-n/lovelace-wallpanel](https://github.com/j-a-n/lovelace-wallpanel) | 🔧 Marketplace |
+| WashData Card | 3 | Affichage des cycles de lavage (lave-linge, lave-vaisselle, sèche-linge) | [technogrady/ha_washdata_card](https://github.com/technogrady/ha_washdata_card) | 🔧 Marketplace Communauté |
 
 ---
 
@@ -352,7 +355,7 @@
 
 | Tableau de bord | Vues | Rôle |
 |---|---|---|
-| Surveillance HA | 12 | Tableau de bord principal : volets, chauffage, alarme, énergie, eau chaude, monitoring, batteries, machines, streaming, cave à vin, météo |
+| Surveillance HA | 13 | Tableau de bord principal : volets, chauffage, alarme, énergie, eau chaude, tableau électrique, monitoring, batteries, machines, streaming, cave à vin, météo |
 | iPad | 1 | Panneau mural pour la tablette (WallPanel) — 🚧 en cours |
 | Carte | 1 | Carte des zones et des personnes |
 
@@ -367,7 +370,7 @@ EnOcean          → EnOcean MQTT              → MQTT → HA
 GAZPAR           → Gazpar2MQTT               → MQTT → HA
 Linky            → MyElectricalData          → MQTT → HA
 Appareils locaux → Intégrations natives HA
-Appareils cloud  → Intégrations HACS
+Appareils cloud  → Intégrations Marketplace
 ```
 
 ---

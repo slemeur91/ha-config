@@ -1,16 +1,17 @@
-# Zigbee (22 appareils)
+# Zigbee (24 appareils)
 
 [← Retour README](../../README.md)
 
 > 📦 **Add-on Apps** — Zigbee2MQTT → Mosquitto MQTT → HA
 
-### Prises et multiprises (14 appareils)
+### Prises et multiprises (16 appareils)
 
 | Nb | Fabricant | Modèle | Nom HA | Localisation | Documentation |
 |---|---|---|---|---|---|
 | 12 | Schneider Electric | Zigbee smart socket with power meter | Prise du Bureau, Salle de bain, Télévision, Cafetière, Jus d'orange, Hotte, Salle d'eau, Poêle, Chambre, Entrée, Garage, Informatique | Bureau, SdB, Suite parentale, Cuisine (×3), SdE, Séjour, Chambre, Entrée, Garage, Réseau | [📄 Manuel](../hardware/70213916.pdf) |
 | 1 | UseeLink | 4 gang switch with USB | Multiprise du Salon droite | Salon | — |
-| 1 | Shelly | Power strip 4 Gen4 | Multiprises Shelly | — | [📄 Manuel](<../hardware/Shelly Power Strip Gen4 multilingual printed user and safety guide.pdf>) |
+| 2 | Shelly | Power strip 4 Gen4 | Multiprise du Séjour, Multiprise de la Salle de bain | Séjour, Salle de bain | [📄 Manuel](<../hardware/Shelly Power Strip Gen4 multilingual printed user and safety guide.pdf>) |
+| 1 | SONOFF | S60ZBTPF Zigbee smart plug | Prise du Lave Vaisselle | Cuisine | — |
 
 ### Contacteurs DIN (3 appareils)
 

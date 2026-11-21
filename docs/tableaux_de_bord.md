@@ -6,7 +6,7 @@
 
 | Tableau de bord | URL | Vues | Statut |
 |---|---|---|---|
-| [Surveillance HA](#surveillance-ha) | `/dashboard-surveillance` | 12 | En service |
+| [Surveillance HA](#surveillance-ha) | `/dashboard-surveillance` | 13 | En service |
 | [iPad](#ipad) | `/tablette-ipad` | 1 (panneau) | 🚧 En cours de construction |
 | [Carte](#carte) | `/map` | 1 | En service (administrateurs uniquement) |
 
@@ -14,7 +14,7 @@
 
 ## Surveillance HA
 
-Tableau de bord principal, organisé en 12 vues.
+Tableau de bord principal, organisé en 13 vues.
 
 | Vue | Contenu | Cartes personnalisées |
 |---|---|---|
@@ -24,12 +24,13 @@ Tableau de bord principal, organisé en 12 vues.
 | Alarme | Contrôle de l'alarme Somfy Protexial et état des éléments | Somfy Protexial Card (carte principale + éléments) |
 | Energie | Consommations gaz et électricité | GrDF Gazpar card, Linky Content Card |
 | Eau chaude | Eau chaude vs chauffe-eau, comparaison Linky / télé-info, vue 2.5D de la maison | apexcharts-card, Helios |
+| Tableau | Tableaux électriques (rails DIN, schéma unifilaire, mesures en direct) | DIN Panel Card |
 | Monitoring | NAS slm-disk3 et slm-disk4, imprimante, score de santé HAGHS, stock de granulés | HA Printer Card, carte Suivi Stock Pellet |
 | Batteries | Stock de piles nécessaire, état des batteries | card-mod, Battery State Card |
 | Lave Vaisselle | Cycles du lave-vaisselle, du lave-linge et du sèche-linge : état, puissance, début, fin, durée, consommation et coût | WashData Card, HA Appliance Card, button-card, Mushroom, apexcharts-card |
 | Streaming | Classement et catalogue des films et séries | cartes Streaming Top FR |
 | Cave à vin | Inventaire de la cave | cartes Cork Dork et Millésime |
-| Météo | Météo et confort intérieur | cartes Hestia Weather (météo, confort maison, confort par pièce) |
+| Météo | Météo et confort intérieur | carte Hestia Weather (météo), cartes Hestia Comfort (confort maison, confort par pièce) |
 
 ---
 
@@ -51,7 +52,7 @@ Carte native de Home Assistant (`map`) affichant les zones et les personnes suiv
 
 ## Cartes fournies par les intégrations
 
-En plus des [cartes Lovelace HACS](hacs.md), plusieurs intégrations installent leur propre carte :
+En plus des [cartes Lovelace Marketplace](marketplace.md), plusieurs intégrations installent leur propre carte :
 
 | Carte | Intégration | Utilisation |
 |---|---|---|
@@ -61,6 +62,7 @@ En plus des [cartes Lovelace HACS](hacs.md), plusieurs intégrations installent 
 | `custom:streaming-top-fr-card`, `custom:streaming-top-fr-catalog-card` | Streaming Top FR | 2 |
 | `custom:wine-cellar-card` | Cork Dork | 1 |
 | `custom:millesime-card` | Millésime — Cave à Vin | 1 |
-| `custom:hestia-weather-card`, `custom:hestia-comfort-home-card`, `custom:hestia-comfort-card` | Hestia Weather | 3 |
+| `custom:hestia-weather-card` | Hestia Weather | 1 |
+| `custom:hestia-comfort-home-card`, `custom:hestia-comfort-card` | Hestia Comfort | 2 |
 
 Une ressource est écrite à la main (ressource « inline ») : la traduction française de la carte Cork Dork, surcouche personnelle qui traduit l'interface sans modifier le fichier d'origine.

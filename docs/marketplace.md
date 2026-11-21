@@ -1,4 +1,4 @@
-# 🛠️ HACS — Intégrations & Cartes Lovelace
+# 🛠️ Marketplace (ex-HACS) — Intégrations & Cartes Lovelace
 
 [← Retour README](../README.md)
 
@@ -50,7 +50,7 @@ Pilotage automatique des volets, velux et store selon la position du soleil, l'h
 
 **Configuration :** 13 ouvrants (9 volets, 3 velux, store de la pergola) et 10 façades. Le scénario est sélectionné par l'automatisation [`Scénario coverAutomatic`](automations/volets.md). Carte associée : `custom:cover-automatic-card`.
 
-> ⚠️ Dépôt personnel à ajouter manuellement dans HACS.
+> ⚠️ Dépôt personnel à ajouter manuellement dans le Marketplace.
 
 ---
 
@@ -203,13 +203,6 @@ Intégration du NVR Frigate (détection d'objets locale). Connectée à une inst
 
 ---
 
-### HACS
-> [GitHub](https://github.com/hacs/integration) — `domain: hacs`
-
-Home Assistant Community Store — gestionnaire de contenu communautaire.
-
----
-
 ### HAGHS
 > [GitHub](https://github.com/HA-Pulse/home-assistant-global-health-score) — `domain: haghs`
 
@@ -225,6 +218,15 @@ Score global de santé de l'instance Home Assistant (matériel et applicatif), a
 Calcul des degrés-jours de chauffage (DJC) et de refroidissement (DJR) à partir de la température extérieure, base 18 °C.
 
 **Entités :** `sensor.reseau_exterieur_18_djc_*` et `sensor.reseau_exterieur_18_djr_*` (journalier, hebdomadaire, mensuel).
+
+---
+
+### Hestia Comfort
+> [GitHub](https://github.com/hestiaFB/hestia-comfort-integration) — `domain: hestia_comfort`
+
+Confort intérieur par pièce, conseils d'aération et recommandations expliquées, avec sa carte et le panneau de contrôle Hestia.
+
+**Configuration :** une entrée pour le logement et une par pièce (Séjour, Salon, Cuisine, Cellier, Bureau, Suite parentale, Chambre, Salle d'eau, Salle de bain). Cartes associées : `custom:hestia-comfort-home-card`, `custom:hestia-comfort-card`.
 
 ---
 
@@ -307,7 +309,7 @@ Supervision de la Livebox Orange (état WAN, appareils connectés).
 
 Création de capteurs à partir du contenu de fichiers PDF accessibles en HTTP(S).
 
-> ℹ️ Installée dans HACS mais non configurée.
+> ℹ️ Installée depuis le Marketplace mais non configurée.
 
 ---
 
@@ -453,7 +455,7 @@ Intégration des appareils X-Sense (station de sécurité SBS50, détecteurs de 
 
 ## Intégrations natives notables
 
-> Ces intégrations sont **natives Home Assistant** (non HACS) mais méritent d'être documentées.
+> Ces intégrations sont **natives Home Assistant** (hors Marketplace) mais méritent d'être documentées.
 
 ### Anthropic — Claude (IA)
 > [Documentation HA](https://www.home-assistant.io/integrations/anthropic/) — `domain: anthropic`
@@ -471,9 +473,9 @@ Intégration native reliée à l'add-on **Music Assistant**. Expose les lecteurs
 
 ---
 
-## Cartes Lovelace (21)
+## Cartes Lovelace (22)
 
-> 21 cartes installées, dont 15 utilisées dans les [tableaux de bord](tableaux_de_bord.md). Non utilisées : Custom-ui, Decluttering Card, expander-card, ha-floorplan, Kiosk Mode, Stack In Card.
+> 22 cartes installées, dont 16 utilisées dans les [tableaux de bord](tableaux_de_bord.md). Non utilisées : Custom-ui, Decluttering Card, expander-card, ha-floorplan, Kiosk Mode, Stack In Card.
 
 ### apexcharts-card
 > [GitHub](https://github.com/RomRider/apexcharts-card)
@@ -578,6 +580,13 @@ collapse: 60
 ```
 
 ![Battery State Card](../images/battery-state-card.png)
+
+### DIN Panel Card
+> [GitHub](https://github.com/freddye83/din-panel-card)
+
+Carte de tableau électrique : vue réaliste des rails DIN et schéma unifilaire, avec les mesures en direct. Utilisée dans la vue **Tableau** du tableau de bord Surveillance HA (tableaux électriques haut et bas).
+
+---
 
 ### Decluttering Card
 > [GitHub](https://github.com/custom-cards/decluttering-card)
@@ -872,4 +881,4 @@ Mode panneau mural et économiseur d'écran photo pour les tableaux de bord. Uti
 
 Carte Lovelace dédiée à l'affichage de l'état des cycles de lavage (WashData). Affiche le programme en cours, la progression et le temps restant pour les appareils configurés (lave-linge, lave-vaisselle, sèche-linge).
 
-**Installation :** Ajouter `https://github.com/technogrady/ha_washdata_card` comme dépôt personnalisé dans HACS → Frontend.
+**Installation :** Ajouter `https://github.com/technogrady/ha_washdata_card` comme dépôt personnalisé dans le Marketplace → Frontend.

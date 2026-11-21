@@ -2,7 +2,7 @@
 
 [← Retour README](../../README.md)
 
-> ℹ️ Le pilotage des volets, des velux et du store de la pergola est désormais assuré par l'intégration **[CoverAutomatic](../hacs.md)** (13 ouvrants, 10 façades). Les 12 automatisations par volet et velux, `Volets Ouvrir` et la suspension du volet de la Suite parentale ont été supprimées de Home Assistant. La catégorie contient l'automatisation qui sélectionne le scénario de l'intégration et `Gestion du Soleil`, qui calcule le mode soleil.
+> ℹ️ Le pilotage des volets, des velux et du store de la pergola est désormais assuré par l'intégration **[CoverAutomatic](../marketplace.md)** (13 ouvrants, 10 façades). Les 12 automatisations par volet et velux, `Volets Ouvrir` et la suspension du volet de la Suite parentale ont été supprimées de Home Assistant. La catégorie contient l'automatisation qui sélectionne le scénario de l'intégration et `Gestion du Soleil`, qui calcule le mode soleil.
 
 ---
 

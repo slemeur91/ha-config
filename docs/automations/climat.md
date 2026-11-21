@@ -49,7 +49,7 @@ Les 4 unités (Chambre, Suite parentale, Bureau, Séjour) se lancent ou s'arrêt
 
 Deux automatisations déterminent **le mode de chauffage**, que les automatisations du RDC et de l'étage traduisent ensuite en consignes :
 
-1. **[`Planification de l'Agenda`](../planification.md#automationplanification_de_l_agenda--planification-de-lagenda)** — chaque nuit à 00:15 (et à la désactivation de l'alarme ou sur appui de `input_button.planification_agenda`), elle lit l'agenda de la journée (`calendar.agenda`) et en déduit le **type de journée** :
+1. **[`Planification de l'Agenda`](planification.md#automationplanification_de_l_agenda--planification-de-lagenda)** — chaque nuit à 00:15 (et à la désactivation de l'alarme ou sur appui de `input_button.planification_agenda`), elle lit l'agenda de la journée (`calendar.agenda`) et en déduit le **type de journée** :
    - TéléTravail → mode TéléTravail ;
    - jour non travaillé (`binary_sensor.workday_sensor`), ARTT ou congé → mode Repos ;
    - sinon → mode Travail.

@@ -4,7 +4,7 @@
 
 ## 🎵 Réveil, coucher et musique — via Music Assistant
 
-La musique d'ambiance, le réveil et le coucher passent par **Music Assistant** (add-on et intégration, voir [addons.md](../addons.md) et [hacs.md](../hacs.md)) Tout repose sur un **groupe unique**, `media_player.enceintes`, dont les membres changent selon le mode.
+La musique d'ambiance, le réveil et le coucher passent par **Music Assistant** (add-on et intégration, voir [addons.md](../addons.md) et [marketplace.md](../marketplace.md)) Tout repose sur un **groupe unique**, `media_player.enceintes`, dont les membres changent selon le mode.
 
 ### Le groupe `media_player.enceintes`
 
