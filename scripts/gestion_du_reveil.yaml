@@ -1,20 +1,48 @@
 alias: Gestion du Réveil
 description: |-
   **Statut :** Finalisé
-  **Evolution :** Aucune
+  **Evolution :** mode `queued` (au lieu de `restart`) : un appel standard simultané ne peut plus interrompre un réveil exceptionnel en cours.
+  Précédente : réveil exceptionnel : champ `exceptionnel` ; si `input_boolean.reveil_exceptionnel` est à on, l'appel standard (agenda local, sans `exceptionnel`) s'arrête, seul l'appel de l'automatisation « Gestion d'un Réveil exceptionnel » (exceptionnel = vrai) réveille.
+  Précédente : ajout d'une condition en tête : rien n'est exécuté si `alarm_control_panel.alarme` est armée en mode absent (`armed_away`).
 
   **Rôle :** Déclenche le réveil musical SONOS et envoie un mail de confirmation.
 
   **Fonctionnement :**
+  0. Si l'alarme est armée en mode absent → arrêt, rien n'est fait.
+  0bis. Si `input_boolean.reveil_exceptionnel` est à on et que l'appel n'est pas exceptionnel → arrêt (réveil standard remplacé).
   1. Si input_select.sonos_action est déjà en REVEIL → déclenche directement l'automation SONOS.
   2. Sinon → positionne l'action sur REVEIL (ce qui déclenchera l'automation via trigger).
-  3. Envoie un mail d'information "Réveil".
+  3. Envoie un mail d'information "Réveil" (ou "Réveil exceptionnel").
 
   **Entités principales :**
   - input_select.sonos_action : sélecteur d'action SONOS
   - automation.gestion_des_enceintes : automatisation déclenchée
   - script.notification_mail : envoi du mail
+  - input_boolean.reveil_exceptionnel : réveil standard remplacé aujourd'hui
+  - alarm_control_panel.alarme : alarme (absent = pas de réveil)
+fields:
+  exceptionnel:
+    name: Réveil exceptionnel
+    description: Vrai quand l'appel vient de l'automatisation « Gestion d'un Réveil exceptionnel » (événement Réveil de l'agenda WebDAV)
+    selector:
+      boolean: {}
+    default: false
 sequence:
+  - condition: not
+    conditions:
+      - condition: state
+        entity_id: alarm_control_panel.alarme
+        state: armed_away
+    note: Alarme armée en mode absent → aucun réveil (ni musique, ni mail)
+  - if:
+      - condition: state
+        entity_id: input_boolean.reveil_exceptionnel
+        state: 'on'
+      - condition: template
+        value_template: '{{ not (exceptionnel | default(false)) | bool }}'
+    then:
+      - stop: 'Réveil standard ignoré : réveil exceptionnel prévu aujourdʼhui (input_boolean.reveil_exceptionnel)'
+    note: Réveil standard (agenda local) ignoré si un réveil exceptionnel / « Pas de réveil » est prévu aujourd'hui
   - if:
       - condition: state
         entity_id: input_select.sonos_action
@@ -39,5 +67,6 @@ sequence:
   - action: script.notification_mail
     data:
       message_type: Information
-      message_corp: Réveil
-mode: restart
+      message_corp: '{{ ''Réveil exceptionnel'' if exceptionnel | default(false) | bool else ''Réveil'' }}'
+mode: queued
+max: 3

@@ -1,30 +1,31 @@
 alias: Planification de l'Agenda
 description: |-
   **Statut :** Finalisé
-  **Evolution :** Aucune
+  **Evolution :** Réveil exceptionnel : un événement « Réveil » ou « Pas de réveil » dans `calendar.agenda` active `input_boolean.reveil_exceptionnel` (sinon il est désactivé) ; le réveil standard du sous-agenda est alors ignoré, et l'automatisation « Gestion d'un Réveil exceptionnel » lance le réveil à l'heure de l'événement « Réveil ».
+  Précédente : les jours d'absence (Absent / Vacance(s)) ne remplacent plus le type de journée : le sous-agenda Travail / TéléTravail / WE-Férié-Repos reste actif (et `chauffage_action` suit ce type), l'agenda Absent est activé en plus. Le HorsGel en absence est géré par « Gestion du HorsGel » (distance > 250 km).
+  Précédente : le calcul du HorsGel global (et son déclencheur `input_select.volets_mode`) est déplacé dans l'automatisation « Gestion du HorsGel ».
 
   **Déclencheurs :**
   - Chaque jour à 00:15
   - Changement de `input_boolean.alarme` — id: Désactivation Alarme
   - Appui sur `input_button.planification_agenda`
-  - Changement de `input_select.volets_mode` (Été / Hiver)
 
-  **Fonctionnement (deux blocs exécutés en parallèle) :**
-  1. Calendrier, si déclenché par l'alarme et que `input_select.calendrier_action` vaut Absent → `input_select.calendrier` passe à Absent si l'alarme est active, à Repos sinon.
-  2. Calendrier, autres déclencheurs → interroge `calendar.agenda` pour la journée, extrait les résumés d'événements, puis selon les mots-clés :
-     - Absent / Vacance(s) → `chauffage_action` et `calendrier_action` = Absent ; `calendrier` = Absent si l'alarme est armée (absent), sinon Repos ;
-     - TéléTravail → les trois sélecteurs = TéléTravail ;
-     - jour non travaillé (`binary_sensor.workday_sensor` à off), ARTT ou Congé(s) → les trois sélecteurs = Repos ;
-     - sinon → Travail.
-     Dans chaque cas, active le sous-calendrier correspondant (`calendar.agenda_absent` / `_teletravail` / `_we_ferie_repos` / `_travail`) et désactive les trois autres, puis envoie un mail avec le mode retenu.
-  3. HorsGel → activé si l'une des conditions est vraie : (période du 16 avril au 14 octobre ET `input_select.volets_mode` = Eté), OU température extérieure > 22°C, OU (alarme armée absent ET calendrier = Absent). Désactivé sinon. Lorsqu'il est activé et que l'alarme est armée (absent), met aussi `input_select.domicile` à Vacances (calendrier Absent) ou Absent.
+  **Fonctionnement :**
+  1. Si déclenché par l'alarme et que `input_select.calendrier_action` vaut Absent → `input_select.calendrier` passe à Absent si l'alarme est active, à Repos sinon.
+  2. Autres déclencheurs → interroge `calendar.agenda` pour la journée, extrait les résumés d'événements, puis :
+     a. Type de journée (toujours calculé) :
+        - TéléTravail → TéléTravail ;
+        - jour non travaillé (`binary_sensor.workday_sensor` à off), ARTT ou Congé(s) → Repos ;
+        - sinon → Travail.
+        Active le sous-calendrier correspondant (`calendar.agenda_teletravail` / `_we_ferie_repos` / `_travail`), désactive les deux autres, met `chauffage_action` sur ce type, et `calendrier` / `calendrier_action` aussi si pas d'absence.
+     b. Absence (mots-clés Absent / Vacance(s)) → active en plus `calendar.agenda_absent`, `calendrier_action` = Absent, `calendrier` = Absent si l'alarme est armée (absent), sinon Repos. Hors absence → désactive `calendar.agenda_absent`.
+     c. Réveil exceptionnel (mots-clés Réveil / Pas de réveil) → `input_boolean.reveil_exceptionnel` à on, sinon off.
+     d. Envoie un mail avec le mode retenu.
 
   **Entités principales :**
   - `calendar.agenda` : source de la planification journalière
   - `input_select.calendrier` / `input_select.calendrier_action` / `input_select.chauffage_action` : modes actifs
   - `binary_sensor.workday_sensor` : jour travaillé ou non
-  - `input_boolean.chauffage_horsgel` : activation du mode hors-gel global
-  - `input_select.domicile` : mis à jour en cas d'absence
 triggers:
   - at: 00:15:00
     trigger: time
@@ -36,255 +37,219 @@ triggers:
   - entity_id:
       - input_button.planification_agenda
     trigger: state
-  - trigger: state
-    entity_id: input_select.volets_mode
 conditions: []
 actions:
-  - parallel:
-      - note: 'Logique calendrier → si trigger alarme: maintient Absent ou bascule Repos ; sinon: interroge calendar.agenda et positionne le mode selon mots-clés (Absent/TéléTravail/ARTT/Congé/Repos/Travail)'
-        if:
-          - condition: trigger
-            id:
-              - Désactivation Alarme
+  - note: 'Logique calendrier → si trigger alarme: maintient Absent ou bascule Repos ; sinon: interroge calendar.agenda et positionne le mode selon mots-clés (Absent/TéléTravail/ARTT/Congé/Repos/Travail)'
+    if:
+      - condition: trigger
+        id:
+          - Désactivation Alarme
+    then:
+      - if:
+          - condition: state
+            entity_id: input_select.calendrier_action
+            state: Absent
         then:
           - if:
               - condition: state
-                entity_id: input_select.calendrier_action
-                state: Absent
+                entity_id: input_boolean.alarme
+                state: 'on'
             then:
-              - if:
-                  - condition: state
-                    entity_id: input_boolean.alarme
-                    state: 'on'
-                then:
-                  - action: input_select.select_option
-                    data:
-                      option: Absent
-                    target:
-                      entity_id:
-                        - input_select.calendrier
-                else:
-                  - action: input_select.select_option
-                    data:
-                      option: Repos
-                    target:
-                      entity_id:
-                        - input_select.calendrier
-        else:
-          - action: calendar.get_events
+              - action: input_select.select_option
+                data:
+                  option: Absent
+                target:
+                  entity_id:
+                    - input_select.calendrier
+            else:
+              - action: input_select.select_option
+                data:
+                  option: Repos
+                target:
+                  entity_id:
+                    - input_select.calendrier
+    else:
+      - action: calendar.get_events
+        target:
+          entity_id: calendar.agenda
+        data:
+          start_date_time: '{{ now().strftime(''%Y-%m-%d'') }} 00:00:00Z'
+          end_date_time: '{{ now().strftime(''%Y-%m-%d'') }} 23:59:59Z'
+        response_variable: events_today
+      - variables:
+          today: '{{ now().strftime(''%Y-%m-%d'') }}'
+          summaries: |-
+            {{ events_today['calendar.agenda']['events']
+               | selectattr('start', '>=', today)
+               | map(attribute='summary') | list }}
+        enabled: false
+      - variables:
+          today: '{{ now().strftime(''%Y-%m-%d'') }}'
+          summaries: |-
+            {{ events_today['calendar.agenda']['events']
+               | map(attribute='summary') | list }}
+      - variables:
+          absent: '{{ summaries | contains(''Absent'') or summaries | contains(''Vacance'') or summaries | contains(''Vacances'') }}'
+      - if:
+          - condition: template
+            value_template: '{{ summaries | contains(''Réveil'') or summaries | contains(''Pas de réveil'') }}'
+        then:
+          - action: input_boolean.turn_on
             target:
-              entity_id: calendar.agenda
-            data:
-              start_date_time: '{{ now().strftime(''%Y-%m-%d'') }} 00:00:00Z'
-              end_date_time: '{{ now().strftime(''%Y-%m-%d'') }} 23:59:59Z'
-            response_variable: events_today
-          - variables:
-              today: '{{ now().strftime(''%Y-%m-%d'') }}'
-              summaries: |-
-                {{ events_today['calendar.agenda']['events']
-                   | selectattr('start', '>=', today)
-                   | map(attribute='summary') | list }}
-            enabled: false
-          - variables:
-              today: '{{ now().strftime(''%Y-%m-%d'') }}'
-              summaries: |-
-                {{ events_today['calendar.agenda']['events']
-                   | map(attribute='summary') | list }}
-          - choose:
-              - conditions:
-                  - condition: or
-                    conditions:
-                      - condition: template
-                        value_template: '{{ summaries | contains(''Absent'') }}'
-                      - condition: template
-                        value_template: '{{ summaries | contains(''Vacance'') }}'
-                      - condition: template
-                        value_template: '{{ summaries | contains(''Vacances'') }}'
-                sequence:
-                  - parallel:
-                      - action: homeassistant.disable_entity
-                        data:
-                          entity_id:
-                            - calendar.agenda_teletravail
-                            - calendar.agenda_travail
-                            - calendar.agenda_we_ferie_repos
-                      - action: homeassistant.enable_entity
-                        data:
-                          entity_id:
-                            - calendar.agenda_absent
-                  - action: input_select.select_option
+              entity_id: input_boolean.reveil_exceptionnel
+        else:
+          - action: input_boolean.turn_off
+            target:
+              entity_id: input_boolean.reveil_exceptionnel
+        note: 'Réveil exceptionnel → un événement « Réveil » ou « Pas de réveil » dans calendar.agenda aujourd''hui active input_boolean.reveil_exceptionnel : le réveil standard du sous-agenda local est alors ignoré par « Gestion du Réveil »'
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: '{{ summaries | contains(''TéléTravail'') }}'
+            sequence:
+              - parallel:
+                  - action: homeassistant.disable_entity
                     data:
-                      option: Absent
-                    target:
                       entity_id:
-                        - input_select.chauffage_action
-                        - input_select.calendrier_action
-                  - if:
-                      - condition: state
-                        entity_id: alarm_control_panel.alarme
-                        state: armed_away
-                    then:
-                      - action: input_select.select_option
-                        data:
-                          option: Absent
-                        target:
-                          entity_id:
-                            - input_select.calendrier
-                    else:
-                      - action: input_select.select_option
-                        data:
-                          option: Repos
-                        target:
-                          entity_id:
-                            - input_select.calendrier
-              - conditions:
+                        - calendar.agenda_travail
+                        - calendar.agenda_we_ferie_repos
+                  - action: homeassistant.enable_entity
+                    data:
+                      entity_id:
+                        - calendar.agenda_teletravail
+              - action: input_select.select_option
+                data:
+                  option: TéléTravail
+                target:
+                  entity_id:
+                    - input_select.chauffage_action
+              - if:
                   - condition: template
-                    value_template: '{{ summaries | contains(''TéléTravail'') }}'
-                sequence:
-                  - parallel:
-                      - action: homeassistant.disable_entity
-                        data:
-                          entity_id:
-                            - calendar.agenda_absent
-                            - calendar.agenda_travail
-                            - calendar.agenda_we_ferie_repos
-                      - action: homeassistant.enable_entity
-                        data:
-                          entity_id:
-                            - calendar.agenda_teletravail
+                    value_template: '{{ not absent }}'
+                then:
                   - action: input_select.select_option
                     data:
                       option: TéléTravail
                     target:
                       entity_id:
                         - input_select.calendrier
-                        - input_select.chauffage_action
                         - input_select.calendrier_action
-              - conditions:
-                  - condition: or
-                    conditions:
-                      - condition: state
-                        entity_id: binary_sensor.workday_sensor
-                        state: 'off'
-                        enabled: true
-                      - condition: template
-                        value_template: '{{ summaries | contains(''ARTT'') }}'
-                      - condition: template
-                        value_template: '{{ summaries | contains(''Congé'') }}'
-                      - condition: template
-                        value_template: '{{ summaries | contains(''Congés'') }}'
+          - conditions:
+              - condition: or
+                conditions:
+                  - condition: state
+                    entity_id: binary_sensor.workday_sensor
+                    state: 'off'
                     enabled: true
-                sequence:
-                  - parallel:
-                      - action: homeassistant.disable_entity
-                        data:
-                          entity_id:
-                            - calendar.agenda_absent
-                            - calendar.agenda_teletravail
-                            - calendar.agenda_travail
-                      - action: homeassistant.enable_entity
-                        data:
-                          entity_id:
-                            - calendar.agenda_we_ferie_repos
+                  - condition: template
+                    value_template: '{{ summaries | contains(''ARTT'') }}'
+                  - condition: template
+                    value_template: '{{ summaries | contains(''Congé'') }}'
+                  - condition: template
+                    value_template: '{{ summaries | contains(''Congés'') }}'
+                enabled: true
+            sequence:
+              - parallel:
+                  - action: homeassistant.disable_entity
+                    data:
+                      entity_id:
+                        - calendar.agenda_teletravail
+                        - calendar.agenda_travail
+                  - action: homeassistant.enable_entity
+                    data:
+                      entity_id:
+                        - calendar.agenda_we_ferie_repos
+              - action: input_select.select_option
+                data:
+                  option: Repos
+                target:
+                  entity_id:
+                    - input_select.chauffage_action
+              - if:
+                  - condition: template
+                    value_template: '{{ not absent }}'
+                then:
                   - action: input_select.select_option
                     data:
                       option: Repos
                     target:
                       entity_id:
                         - input_select.calendrier
-                        - input_select.chauffage_action
                         - input_select.calendrier_action
-            default:
-              - parallel:
-                  - action: homeassistant.disable_entity
-                    data:
-                      entity_id:
-                        - calendar.agenda_absent
-                        - calendar.agenda_teletravail
-                        - calendar.agenda_we_ferie_repos
-                  - action: homeassistant.enable_entity
-                    data:
-                      entity_id:
-                        - calendar.agenda_travail
-                note: Jour de travail par défaut → active calendar.agenda_travail, positionne mode Travail
+        default:
+          - parallel:
+              - action: homeassistant.disable_entity
+                data:
+                  entity_id:
+                    - calendar.agenda_teletravail
+                    - calendar.agenda_we_ferie_repos
+              - action: homeassistant.enable_entity
+                data:
+                  entity_id:
+                    - calendar.agenda_travail
+            note: Jour de travail par défaut → active calendar.agenda_travail, positionne mode Travail
+          - action: input_select.select_option
+            data:
+              option: Travail
+            target:
+              entity_id:
+                - input_select.chauffage_action
+          - if:
+              - condition: template
+                value_template: '{{ not absent }}'
+            then:
               - action: input_select.select_option
                 data:
                   option: Travail
                 target:
                   entity_id:
                     - input_select.calendrier
-                    - input_select.chauffage_action
                     - input_select.calendrier_action
-          - action: script.turn_on
+        note: 'Type de journée (toujours calculé, même en absence) → TéléTravail / Repos (WE, férié, ARTT, Congé) / Travail : active le sous-agenda correspondant et positionne chauffage_action ; calendrier et calendrier_action seulement hors absence'
+      - if:
+          - condition: template
+            value_template: '{{ absent }}'
+        then:
+          - action: homeassistant.enable_entity
+            data:
+              entity_id:
+                - calendar.agenda_absent
+          - action: input_select.select_option
+            data:
+              option: Absent
             target:
               entity_id:
-                - script.notification_mail
-            data:
-              variables:
-                message_type: Information
-                message_corp: '{{ states(''input_select.calendrier'') }}'
-      - note: Logique HorsGel → actif si (16 avril–14 octobre ET volets en mode Eté), ou température extérieure > 22°C, ou alarme armée absent avec calendrier Absent ; désactivé sinon
-        if:
-          - condition: or
-            conditions:
-              - condition: and
-                conditions:
-                  - condition: template
-                    value_template: '{{ now().month > 4 or (now().month == 4 and now().day > 15) }}'
-                  - condition: template
-                    value_template: '{{ now().month < 10 or (now().month == 10 and now().day < 15) }}'
-                  - condition: state
-                    entity_id: input_select.volets_mode
-                    state:
-                      - Eté
-              - condition: numeric_state
-                entity_id: sensor.netatmo_exterieur_temperature
-                above: 22
-              - condition: and
-                conditions:
-                  - condition: alarm_control_panel.is_armed_away
-                    target:
-                      entity_id: alarm_control_panel.alarme
-                    options: {}
-                  - condition: select.is_option_selected
-                    target:
-                      entity_id: input_select.calendrier
-                    options:
-                      option:
-                        - Absent
-        then:
+                - input_select.calendrier_action
           - if:
-              - condition: alarm_control_panel.is_armed_away
-                target:
-                  entity_id: alarm_control_panel.alarme
-                options: {}
+              - condition: state
+                entity_id: alarm_control_panel.alarme
+                state: armed_away
             then:
-              - if:
-                  - condition: state
-                    entity_id: input_select.calendrier
-                    state: Absent
-                then:
-                  - action: input_select.select_option
-                    metadata: {}
-                    data:
-                      option: Vacances
-                    target:
-                      entity_id:
-                        - input_select.domicile
-                else:
-                  - action: input_select.select_option
-                    metadata: {}
-                    data:
-                      option: Absent
-                    target:
-                      entity_id: input_select.domicile
-          - action: input_boolean.turn_on
-            data: {}
-            target:
-              entity_id: input_boolean.chauffage_horsgel
+              - action: input_select.select_option
+                data:
+                  option: Absent
+                target:
+                  entity_id:
+                    - input_select.calendrier
+            else:
+              - action: input_select.select_option
+                data:
+                  option: Repos
+                target:
+                  entity_id:
+                    - input_select.calendrier
         else:
-          - action: input_boolean.turn_off
-            data: {}
-            target:
-              entity_id: input_boolean.chauffage_horsgel
+          - action: homeassistant.disable_entity
+            data:
+              entity_id:
+                - calendar.agenda_absent
+        note: Absence (mots-clés Absent / Vacance(s)) → active EN PLUS calendar.agenda_absent, calendrier_action = Absent, calendrier = Absent si alarme armée (absent) sinon Repos ; hors absence → désactive calendar.agenda_absent
+      - action: script.turn_on
+        target:
+          entity_id:
+            - script.notification_mail
+        data:
+          variables:
+            message_type: Information
+            message_corp: '{{ states(''input_select.calendrier'') }}'
 mode: restart

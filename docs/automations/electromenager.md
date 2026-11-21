@@ -1,4 +1,4 @@
-# Machines (3)
+# Électroménager (4)
 
 [← Retour README](../../README.md)
 
@@ -76,3 +76,29 @@
 - `input_boolean.cycle_seche_linge_en_cours` : marqueur de cycle en cours
 - `input_datetime.dernier_cycle_seche_linge_debut` / `_fin` : horodatages du dernier cycle
 - `input_number.dernier_cycle_seche_linge_conso_au_debut` / `_a_la_fin` : index d'énergie au début/fin du dernier cycle
+
+---
+
+## `automation.notification_de_defaut_du_refrigerateur` — Notification de défaut du réfrigérateur
+> [📄 Voir le YAML](../../automations/notification_de_defaut_du_refrigerateur.yaml)
+
+**Statut :** Finalisé | **Evolution :** Aucune
+
+**Déclencheurs :**
+- Changement de la température du frigo ou du congélateur
+- Déconnexion réseau de l'interface du réfrigérateur (device tracker passe de "home")
+
+**Conditions :**
+- Les capteurs de température et le device_tracker ne doivent pas être à unknown/unavailable
+
+**Fonctionnement :**
+1. Si la température du frigo est hors plage [2-4°C] OU le congélateur hors plage [-20 à -18°C] et que l'entrée Défaut température réfrigérateur est à off → l'entrée passe à on et un SMS d'alerte est envoyé.
+2. Quand les deux températures reviennent dans la plage et que l'entrée est à on → l'entrée repasse à off et un SMS de retour à la normale est envoyé.
+3. Si l'interface réseau du frigo n'est plus détectée → SMS d'alerte.
+
+**Entités principales :**
+- `sensor.refrigerateur_temperature_du_frigo` / `sensor.refrigerateur_temperature_du_congelateur` : températures
+- `device_tracker.samsung_refrigerator` : supervision réseau du frigo
+- `input_boolean.defaut_temperature_refrigerateur` : mémorisation du défaut de température
+
+**Entrées utilisées :** Aucune entrée helper.

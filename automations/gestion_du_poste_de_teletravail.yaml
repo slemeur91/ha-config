@@ -9,7 +9,7 @@ description: |-
 
   **Indisponibilité :** aucune opération si l'écran (LocalTuya) ou le Garage est indisponible ; la fin ignore un passage sous 10 W qui vient d'un état indisponible/inconnu (redémarrage HA, coupure LocalTuya).
 
-  **Entités :** `binary_sensor.presence_sensor_fp2_b226_presence_sensor_1`, `switch.bureau_multiprise_du_bureau_4_moniteur`, `sensor.prise_du_bureau_power`, `media_player.garage`, `input_boolean.session_de_teletravail`, `input_select.calendrier`, `input_number.volume_sonos_base`
+  **Entités :** `binary_sensor.presence_sensor_fp2_b226_presence_sensor_1`, `switch.bureau_multiprise_du_bureau_4_moniteur`, `sensor.prise_du_bureau_power`, `media_player.garage_3`, `input_boolean.session_de_teletravail`, `input_select.calendrier`, `input_number.volume_sonos_base`
 triggers:
   - trigger: occupancy.detected
     target:
@@ -44,6 +44,11 @@ actions:
             state:
               - 'on'
               - 'off'
+          - condition: alarm_control_panel.is_disarmed
+            target:
+              entity_id: alarm_control_panel.alarme
+            options:
+              for: 00:00:00
         sequence:
           - action: input_boolean.turn_on
             target:
@@ -55,7 +60,7 @@ actions:
               - condition: not
                 conditions:
                   - condition: state
-                    entity_id: media_player.garage
+                    entity_id: media_player.garage_3
                     state:
                       - playing
                       - unavailable
@@ -64,39 +69,41 @@ actions:
               - action: media_player.volume_set
                 continue_on_error: true
                 target:
-                  entity_id: media_player.garage
+                  entity_id: media_player.garage_3
                 data:
                   volume_level: '{{ states(''input_number.volume_sonos_base'') | float(0.09) - 0.04 }}'
               - action: media_player.volume_mute
                 continue_on_error: true
                 target:
-                  entity_id: media_player.garage
+                  entity_id: media_player.garage_3
                 data:
                   is_volume_muted: false
-              - action: media_player.select_source
-                continue_on_error: true
+              - variables:
+                  radio: library://radio/3
+              - action: music_assistant.play_media
                 target:
-                  entity_id: media_player.garage
+                  entity_id: media_player.garage_3
                 data:
-                  source: VOLTAGE
+                  media_id: '{{ radio }}'
+                  media_type: radio
               - delay:
                   seconds: 10
               - if:
                   - condition: not
                     conditions:
                       - condition: state
-                        entity_id: media_player.garage
+                        entity_id: media_player.garage_3
                         state:
                           - playing
                           - unavailable
                           - unknown
                 then:
-                  - action: media_player.select_source
-                    continue_on_error: true
+                  - action: music_assistant.play_media
                     target:
-                      entity_id: media_player.garage
+                      entity_id: media_player.garage_3
                     data:
-                      source: VOLTAGE
+                      media_id: '{{ radio }}'
+                      media_type: radio
                 note: Nouvelle tentative après 10 s
             note: 'Garage : favori Sonos VOLTAGE en Sonos natif, s''il ne joue pas déjà et s''il est disponible'
         note: 'Début de session : première présence du jour dans le bureau en TéléTravail, écran disponible'
@@ -117,7 +124,7 @@ actions:
               entity_id: switch.bureau_multiprise_du_bureau_4_moniteur
           - if:
               - condition: state
-                entity_id: media_player.garage
+                entity_id: media_player.garage_3
                 state:
                   - playing
                   - paused
@@ -126,7 +133,7 @@ actions:
               - action: media_player.media_stop
                 continue_on_error: true
                 target:
-                  entity_id: media_player.garage
+                  entity_id: media_player.garage_3
         note: 'Fin de session : écran en veille (< 10 W pendant 10 min), passage venant d''une vraie mesure (pas d''un état indisponible)'
       - conditions:
           - condition: trigger
@@ -145,7 +152,7 @@ actions:
                   entity_id: switch.bureau_multiprise_du_bureau_4_moniteur
           - if:
               - condition: state
-                entity_id: media_player.garage
+                entity_id: media_player.garage_3
                 state:
                   - playing
                   - paused
@@ -154,7 +161,7 @@ actions:
               - action: media_player.media_stop
                 continue_on_error: true
                 target:
-                  entity_id: media_player.garage
+                  entity_id: media_player.garage_3
           - action: input_boolean.turn_off
             target:
               entity_id: input_boolean.session_de_teletravail

@@ -1,14 +1,15 @@
 alias: Gestion du Chauffage du RDC
 description: |-
   **Statut :** Finalisé
-  **Evolution :** Correction — les 4 détecteurs `binary_sensor.do_*` (Somfy Protexial) ont un état principal (on/off) qui ne reflète pas fiablement l'ouverture réelle (il peut rester bloqué sur une valeur alors que l'attribut `Door open` bascule correctement entre `open`/`closed`, cas déjà observé sur `binary_sensor.do_suite_parental`). La vérification "porte/fenêtre ouverte" teste désormais l'attribut `Door open` plutôt que l'état principal du binary_sensor.
+  **Evolution :** Simplification — la branche « chauffage_action = Absent → HorsGel » est retirée : l'absence est désormais gérée par le HorsGel global (« Gestion du HorsGel », distance > 250 km) et `chauffage_action` ne vaut plus Absent. Sans porte ouverte, horsgel_rdc = false.
+  Précédente : Correction — les 4 détecteurs `binary_sensor.do_*` (Somfy Protexial) ont un état principal (on/off) qui ne reflète pas fiablement l'ouverture réelle (il peut rester bloqué sur une valeur alors que l'attribut `Door open` bascule correctement entre `open`/`closed`, cas déjà observé sur `binary_sensor.do_suite_parental`). La vérification "porte/fenêtre ouverte" teste désormais l'attribut `Door open` plutôt que l'état principal du binary_sensor.
 
   **Déclencheurs :**
   - Changement de `input_boolean.chauffage_horsgel`, `input_select.chauffage_mode_rdc`, `input_select.chauffage_action`
   - Changement d'état des détecteurs de portes RDC (avec délai 5 min)
 
   **Fonctionnement :**
-  1. Calcule `horsgel_rdc` selon le mode HorsGel global, l'état des portes (attribut `Door open`) et l'action chauffage.
+  1. Calcule `horsgel_rdc` selon le mode HorsGel global et l'état des portes (attribut `Door open`).
   2. En parallèle, ajuste la consigne RDC selon le mode (Confort+ / Confort / Réduit).
   3. Met à jour `input_boolean.chauffage_horsgel_rdc` et envoie un mail si changement de mode.
   4. Applique la consigne au thermostat du cellier (représentant le RDC) en activant si nécessaire.
@@ -101,36 +102,9 @@ actions:
                   - variables:
                       horsgel_rdc: true
                 else:
-                  - choose:
-                      - conditions:
-                          - condition: state
-                            entity_id: input_select.chauffage_action
-                            state: Repos
-                        sequence:
-                          - variables:
-                              horsgel_rdc: false
-                      - conditions:
-                          - condition: state
-                            entity_id: input_select.chauffage_action
-                            state: TéléTravail
-                        sequence:
-                          - variables:
-                              horsgel_rdc: false
-                      - conditions:
-                          - condition: state
-                            entity_id: input_select.chauffage_action
-                            state: Travail
-                        sequence:
-                          - variables:
-                              horsgel_rdc: false
-                      - conditions:
-                          - condition: state
-                            entity_id: input_select.chauffage_action
-                            state: Absent
-                        sequence:
-                          - variables:
-                              horsgel_rdc: true
-            note: HorsGel global OFF → allume le contacteur, vérifie portes ouvertes (attribut Door open) ou mode Absent pour horsgel_rdc
+                  - variables:
+                      horsgel_rdc: false
+            note: HorsGel global OFF → allume le contacteur ; horsgel_rdc = true si une porte est ouverte (attribut Door open), false sinon
       - choose:
           - conditions:
               - condition: state

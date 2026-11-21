@@ -1,37 +1,61 @@
 alias: Scénario coverAutomatic
 description: |-
   **Statut :** Finalisé
-  **Evolution :** Aucune
+  **Evolution :** Le scénario `vacation` n'est plus choisi pour une simple sortie : il faut l'alarme armée en mode absent ET une vraie absence (domicile Vacances, agenda Absent via `input_select.calendrier_action`, ou plus de 250 km via `binary_sensor.maison_absence_longue`). Ajout des déclencheurs correspondants. Volontairement indépendant de `input_boolean.chauffage_horsgel` (actif aussi l'été / > 22 °C).
+  Précédente : `vacation` dès que domicile Absent ou Vacances ET alarme armée en mode absent ; Ajout du déclencheur `alarm_control_panel.alarme` ; mode `restart` (armement de l'alarme puis changement du domicile rapprochés).
 
   **Déclencheurs :**
   - Changement de `input_select.volets_mode` (Eté / Hiver)
   - Changement de `input_select.domicile`
+  - Changement d'état de `alarm_control_panel.alarme`
+  - Changement de `input_select.calendrier_action` (agenda Absent)
+  - Changement de `binary_sensor.maison_absence_longue` (plus de 250 km)
 
   **Fonctionnement :**
   Sélectionne le scénario de l'intégration Cover Automatic via `select.cuisine_volet_de_la_cuisine_auto_scenario`, par ordre de priorité :
-  1. Domicile = Vacances → scénario `vacation`.
+  1. Alarme armée en mode absent ET (domicile = Vacances OU agenda Absent OU plus de 250 km) → scénario `vacation` (volets fermés).
   2. Sinon, volets en mode Eté → scénario `summer`.
   3. Sinon, volets en mode Hiver → scénario `winter`.
 
-  **Remarque :** seul le sélecteur de scénario du volet de la cuisine est piloté ici ; au retour de vacances, le scénario saisonnier est rétabli puisque le changement de `input_select.domicile` relance l'évaluation.
+  **Remarque :** seul le sélecteur de scénario du volet de la cuisine est piloté ici ; au retour, le désarmement de l'alarme et le passage du domicile à Présent relancent l'évaluation et rétablissent le scénario saisonnier.
 
   **Entités principales :**
   - `input_select.volets_mode` : mode saisonnier des volets
   - `input_select.domicile` : état du domicile
+  - `alarm_control_panel.alarme` : alarme Somfy Protexial
+  - `input_select.calendrier_action` : agenda Absent
+  - `binary_sensor.maison_absence_longue` : éloignement > 250 km
   - `select.cuisine_volet_de_la_cuisine_auto_scenario` : scénario Cover Automatic
 triggers:
   - trigger: state
     entity_id:
       - input_select.volets_mode
       - input_select.domicile
+      - alarm_control_panel.alarme
+      - input_select.calendrier_action
+  - trigger: state
+    entity_id: binary_sensor.maison_absence_longue
+    to:
+      - 'on'
+      - 'off'
 conditions: []
 actions:
   - choose:
       - conditions:
           - condition: state
-            entity_id: input_select.domicile
-            state:
-              - Vacances
+            entity_id: alarm_control_panel.alarme
+            state: armed_away
+          - condition: or
+            conditions:
+              - condition: state
+                entity_id: input_select.domicile
+                state: Vacances
+              - condition: state
+                entity_id: input_select.calendrier_action
+                state: Absent
+              - condition: state
+                entity_id: binary_sensor.maison_absence_longue
+                state: 'on'
         sequence:
           - action: select.select_option
             metadata: {}
@@ -39,7 +63,7 @@ actions:
               entity_id: select.cuisine_volet_de_la_cuisine_auto_scenario
             data:
               option: vacation
-        note: Domicile en Vacances → scénario vacation (prioritaire)
+        note: Alarme armée en mode absent ET vraie absence (domicile Vacances, agenda Absent ou plus de 250 km) → scénario vacation (prioritaire, volets fermés)
       - conditions:
           - condition: state
             entity_id: input_select.volets_mode
@@ -66,4 +90,4 @@ actions:
             data:
               option: winter
         note: Volets en mode Hiver → scénario winter
-mode: single
+mode: restart

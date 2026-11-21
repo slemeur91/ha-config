@@ -183,7 +183,7 @@ type            = 0x0F
 > Dépôt : `0656e7b8` — [GitHub](https://github.com/homebridge/homebridge)
 
 Support HomeKit pour les appareils non supportés nativement.
-- Plugin **[Homebridge Alexa Smart Home](https://github.com/joeyhage/homebridge-alexa-smarthome)** : donne à HA l'accès au module EMO Life du plancher chauffant, piloté par Alexa (marche/arrêt et température). Voir [Chauffage](automations/chauffage.md#-principe-du-chauffage).
+- Plugin **[Homebridge Alexa Smart Home](https://github.com/joeyhage/homebridge-alexa-smarthome)** : donne à HA l'accès au module EMO Life du plancher chauffant, piloté par Alexa (marche/arrêt et température). Voir [Climat](automations/climat.md#-principe-du-chauffage).
 
 ### Zigbee2MQTT
 > Dépôt : `45df7312` — [GitHub](https://github.com/zigbee2mqtt/hassio-zigbee2mqtt)

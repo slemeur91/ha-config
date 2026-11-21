@@ -1,0 +1,33 @@
+alias: Gestion d'un Réveil exceptionnel
+description: |-
+  **Statut :** Finalisé
+  **Evolution :** événements « toute la journée » ignorés (sinon réveil à minuit) ; active elle-même `input_boolean.reveil_exceptionnel` avant le réveil.
+
+  **Rôle :** Lance un réveil à une heure exceptionnelle, définie par un événement intitulé exactement « Réveil » dans l'agenda WebDAV (`calendar.agenda`).
+
+  **Fonctionnement :**
+  1. Au début d'un événement de `calendar.agenda` dont le titre est « Réveil » (et qui n'est pas « toute la journée ») → met `input_boolean.reveil_exceptionnel` à on, puis appelle « Gestion du Réveil » avec `exceptionnel: true`.
+  2. Le réveil standard du sous-agenda local est neutralisé par « Gestion du Réveil » car « Planification de l'Agenda » a mis `input_boolean.reveil_exceptionnel` à on (00:15, ou appui sur `input_button.planification_agenda` si l'événement est ajouté le jour même). Sans cet appui, le réveil standard est quand même ignoré s'il a lieu après le réveil exceptionnel.
+  3. Un événement « Pas de réveil » neutralise le réveil standard sans réveil de remplacement.
+
+  **Entités principales :**
+  - `calendar.agenda` : agenda WebDAV
+  - `script.gestion_du_reveil` : réveil musical
+  - `input_boolean.reveil_exceptionnel` : réveil standard remplacé aujourd'hui
+triggers:
+  - trigger: calendar
+    event: start
+    offset: 0:0:0
+    entity_id: calendar.agenda
+conditions:
+  - condition: template
+    value_template: '{{ trigger.calendar_event.summary == ''Réveil'' and not trigger.calendar_event.all_day }}'
+actions:
+  - action: input_boolean.turn_on
+    target:
+      entity_id: input_boolean.reveil_exceptionnel
+    note: Neutralise le réveil standard restant de la journée, même si l'événement a été ajouté après 00:15 sans relancer la Planification
+  - action: script.gestion_du_reveil
+    data:
+      exceptionnel: true
+mode: single

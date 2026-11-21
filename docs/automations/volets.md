@@ -2,57 +2,62 @@
 
 [← Retour README](../../README.md)
 
-> ℹ️ Le pilotage des volets, des velux et du store de la pergola est désormais assuré par l'intégration **[CoverAutomatic](../hacs.md)** (13 ouvrants, 10 façades). Les 12 automatisations par volet et velux, `Volets Ouvrir` et la suspension du volet de la Suite parentale ont été supprimées de Home Assistant. La catégorie contient l'automatisation qui sélectionne le scénario de l'intégration et la notification d'ouverture ou de fermeture des fenêtres.
+> ℹ️ Le pilotage des volets, des velux et du store de la pergola est désormais assuré par l'intégration **[CoverAutomatic](../hacs.md)** (13 ouvrants, 10 façades). Les 12 automatisations par volet et velux, `Volets Ouvrir` et la suspension du volet de la Suite parentale ont été supprimées de Home Assistant. La catégorie contient l'automatisation qui sélectionne le scénario de l'intégration et `Gestion du Soleil`, qui calcule le mode soleil.
 
 ---
 
-## `automation.notification_d_ouverture_ou_fermeture_des_fenetres` — Notification d'Ouverture ou Fermeture des fenêtres
-> [📄 Voir le YAML](../../automations/notification_d_ouverture_ou_fermeture_des_fenetres.yaml)
+## `automation.gestion_du_soleil` — Gestion du Soleil
+> [📄 Voir le YAML](../../automations/gestion_du_soleil.yaml)
 
-**Statut :** Finalisé | **Evolution :** Correction — les détecteurs `binary_sensor.do_*` (Somfy Protexial) ont un état principal (on/off) qui ne reflète pas fiablement l'ouverture réelle de la fenêtre (il peut rester bloqué sur "on" alors que l'attribut `Door open` bascule correctement entre `open`/`closed` en continu, cas observé sur `binary_sensor.do_suite_parental`). Toutes les vérifications d'ouverture/fermeture testent désormais l'attribut `Door open` plutôt que l'état principal du binary_sensor.
+**Statut :** Finalisé | **Evolution :** Aucune
 
 **Déclencheurs :**
-- Changement des températures intérieures/extérieure, de la prévision Météo-France, des consignes CoverAutomatic (froide/chaude A et B), de la consigne de pluie, du mode été/hiver, ou des indicateurs de pluie (prévision + pluviomètre)
-- Changement de `input_select.domicile`
-
-**Conditions :**
-- `input_select.domicile` = "Présent"
+- Lever et coucher du soleil
+- Température extérieure franchit un seuil (< 7°C ou > 20°C)
+- Changement de l'indice UV ou de la condition météo journalière
 
 **Fonctionnement :**
-1. Calcule pour chaque pièce (Bureau, Suite parentale, Cellier, Rez de chaussée = Cuisine+Salon+Séjour) si une annonce de fermeture ou d'ouverture de fenêtre est justifiée : détection d'ouverture via l'attribut `Door open` (`open`/`closed`) des `binary_sensor.do_*`, comparaison intérieur/extérieur avec hystérésis à deux seuils et mémoire de la dernière annonce ; pour l'ouverture, ajoute une garde anti-pluie (prévision + pas de pluie actuelle) et vérifie que le volet correspondant n'est pas fermé.
-2. Regroupe les pièces concernées en deux annonces vocales au maximum par déclenchement (une pour les fermetures, une pour les ouvertures), avec accord singulier/pluriel automatique (ex : "C'est le moment de fermer les fenêtres du Bureau, de la Suite parentale et du Rez de chaussée").
-3. Anti-répétition : chaque sens (fermer/ouvrir) est bloqué par pièce si la même annonce a déjà été faite il y a moins de 15 minutes (horodatage par pièce et par sens dans des helpers `input_datetime` dédiés, mis à jour uniquement pour les pièces citées).
-4. Choix assumé : l'annonce de fermeture est toujours prononcée, quel que soit `input_boolean.annonces_volets` (protection contre la chaleur ou le froid), alors que l'annonce d'ouverture n'est prononcée que si `input_boolean.annonces_volets` est à on. Dans les deux cas l'horodatage anti-répétition est mis à jour.
+1. Envoie un mail d'information au lever et au coucher du soleil.
+2. Recalcule en parallèle le compteur soleil (3 critères : température > 20°C, UV > 4, condition = Ensoleillé).
+3. Active `input_boolean.volets_soleil` si le compteur atteint au moins 2 critères, le désactive sinon.
+4. Positionne `input_select.volets_mode` selon la température : Hiver si < 7°C, Été si > 23°C.
 
-**Entités principales :**
-- `input_boolean.annonces_volets` : autorise l'annonce d'ouverture
-- `sensor.netatmo_*_temperature`, `sensor.detecteur_du_cellier_nodeid_29_temperature_air` : températures
-- `binary_sensor.do_*` (attribut `Door open`) : détecteurs d'ouverture
-- `number.information_volets_auto_consigne_froide_a/b` et `..._chaude_a/b` (CoverAutomatic) : consignes, profil A en mode Eté, profil B sinon
-- `input_number.volet_consigne_risque_de_pluie` : seuil de pluie
-- `input_datetime.annonce_fenetre_*` : anti-répétition par pièce/sens
-- `script.notification_vocale` : annonce
+**Entrées utilisées :**
+
+| Entrée | Type | Config |
+|---|---|---|
+| `counter.compteur_soleil` | counter | Incrément 1 |
+| `input_boolean.volets_soleil` | input_boolean | on/off |
+| `input_select.volets_mode` | input_select | Été, Hiver |
 
 ---
 
 ## `automation.scenario_coverautomatic` — Scénario coverAutomatic
 > [📄 Voir le YAML](../../automations/scenario_coverautomatic.yaml)
 
-**Statut :** Finalisé | **Evolution :** Aucune
+**Statut :** Finalisé | **Evolution :** Le scénario `vacation` n'est plus choisi pour une simple sortie : il faut l'alarme armée en mode absent ET une vraie absence (domicile Vacances, agenda Absent via `input_select.calendrier_action`, ou plus de 250 km via `binary_sensor.maison_absence_longue`). Ajout des déclencheurs correspondants. Volontairement indépendant de `input_boolean.chauffage_horsgel` (actif aussi l'été / > 22 °C).
+
+Précédente : `vacation` dès que domicile Absent ou Vacances ET alarme armée en mode absent ; Ajout du déclencheur `alarm_control_panel.alarme` ; mode `restart` (armement de l'alarme puis changement du domicile rapprochés).
 
 **Déclencheurs :**
 - Changement de `input_select.volets_mode` (Eté / Hiver)
 - Changement de `input_select.domicile`
+- Changement d'état de `alarm_control_panel.alarme`
+- Changement de `input_select.calendrier_action` (agenda Absent)
+- Changement de `binary_sensor.maison_absence_longue` (plus de 250 km)
 
 **Fonctionnement :**
 Sélectionne le scénario de l'intégration Cover Automatic via `select.cuisine_volet_de_la_cuisine_auto_scenario`, par ordre de priorité :
-1. Domicile = Vacances → scénario `vacation`.
+1. Alarme armée en mode absent ET (domicile = Vacances OU agenda Absent OU plus de 250 km) → scénario `vacation` (volets fermés).
 2. Sinon, volets en mode Eté → scénario `summer`.
 3. Sinon, volets en mode Hiver → scénario `winter`.
 
-**Remarque :** seul le sélecteur de scénario du volet de la cuisine est piloté ici ; au retour de vacances, le scénario saisonnier est rétabli puisque le changement de `input_select.domicile` relance l'évaluation.
+**Remarque :** seul le sélecteur de scénario du volet de la cuisine est piloté ici ; au retour, le désarmement de l'alarme et le passage du domicile à Présent relancent l'évaluation et rétablissent le scénario saisonnier.
 
 **Entités principales :**
 - `input_select.volets_mode` : mode saisonnier des volets
 - `input_select.domicile` : état du domicile
+- `alarm_control_panel.alarme` : alarme Somfy Protexial
+- `input_select.calendrier_action` : agenda Absent
+- `binary_sensor.maison_absence_longue` : éloignement > 250 km
 - `select.cuisine_volet_de_la_cuisine_auto_scenario` : scénario Cover Automatic

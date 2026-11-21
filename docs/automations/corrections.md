@@ -1,4 +1,4 @@
-# Corrections (11)
+# Corrections (10)
 
 [← Retour README](../../README.md)
 
@@ -223,27 +223,3 @@
 **Entités principales :**
 - `binary_sensor.netatmo_*_connectivite` (7 modules)
 - Intégration Netatmo
-
----
-
-## `automation.redemarrage_de_l_integration_otbr_sur_cpu_eleve` — Redémarrage de l'intégration OTBR sur CPU élevé
-> [📄 Voir le YAML](../../automations/redemarrage_de_l_integration_otbr_sur_cpu_eleve.yaml)
-
-**Statut :** Finalisé | **Evolution :** Aucune
-
-**Déclencheurs :**
-- Démarrage de Home Assistant — id: Démarrage
-- `sensor.system_monitor_utilisation_du_processeur` au-dessus de 30% pendant 2 minutes (à tout moment)
-
-**Conditions :**
-- `sensor.system_monitor_utilisation_du_processeur` dépasse 30% au moment du contrôle
-
-**Fonctionnement :**
-1. Si le déclencheur est le démarrage de HA, attend 4 minutes (laisse le temps aux apps/intégrations de se stabiliser).
-2. Si le CPU global dépasse 35% → redémarre l'app OpenThread Border Router (connue pour parfois rester bloquée à haute consommation CPU) puis envoie une notification persistante.
-
-**Remarque :** le texte de la notification mentionne '4 minutes après le démarrage de HA' même lorsque le déclencheur est le dépassement CPU en cours de fonctionnement.
-
-**Entités principales :**
-- `sensor.system_monitor_utilisation_du_processeur`
-- App `core_openthread_border_router`

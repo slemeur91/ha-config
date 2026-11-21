@@ -1,0 +1,101 @@
+alias: Gestion du HorsGel
+description: |-
+  **Statut :** Finalisé
+  **Evolution :** Ajout de déclencheurs sur la température extérieure (passage au-dessus / en dessous de 22 °C, sans délai) : la règle « > 22 °C » est désormais appliquée en cours de journée et plus seulement à 00:15.
+  Précédente : Règle d'absence : HorsGel si l'alarme est armée (absent) ET (agenda Absent OU éloignement > 250 km). Ajout du déclencheur `input_select.calendrier_action` (positionné par « Planification de l'Agenda » juste après 00:15).
+  Antérieure : Création — remplace le bloc HorsGel (retiré) de « Planification de l'Agenda », la condition d'absence « alarme armée absent ET calendrier Absent » est remplacée par « alarme armée absent ET éloignement de plus de 250 km ». Le positionnement de `input_select.domicile` n'est pas repris (déjà fait par « Gestion de l'Alarme »).
+
+  **Déclencheurs :**
+  - Chaque jour à 00:15
+  - Changement de `input_select.volets_mode` (Été / Hiver)
+  - Changement d'état de `alarm_control_panel.alarme`
+  - Changement de `binary_sensor.maison_absence_longue` (seuil 250 km, hystérésis 5 km, sur `sensor.maison_distance_avec_sylvain_le_meur` de l'intégration Proximity)
+  - Changement de `input_select.calendrier_action` (agenda Absent)
+  - `sensor.netatmo_exterieur_temperature` passe au-dessus ou en dessous de 22 °C
+
+  **Fonctionnement :**
+  HorsGel global (`input_boolean.chauffage_horsgel`) activé si l'une des conditions est vraie :
+  - période du 16 avril au 14 octobre ET `input_select.volets_mode` = Eté ;
+  - température extérieure > 22 °C ;
+  - `input_select.calendrier_action` = Absent ET alarme armée (absent) ;
+  - `binary_sensor.maison_absence_longue` actif (plus de 250 km) ET alarme armée (absent).
+  Désactivé sinon. Les automatisations « Gestion du Chauffage du RDC / de l'Etage » réagissent au changement et appliquent la consigne du mode en cours.
+
+  **Entités principales :**
+  - `input_boolean.chauffage_horsgel` : HorsGel global
+  - `binary_sensor.maison_absence_longue` : éloignement > 250 km
+  - `input_select.calendrier_action` : agenda Absent
+  - `alarm_control_panel.alarme` : alarme Somfy Protexial
+  - `sensor.netatmo_exterieur_temperature` : température extérieure
+  - `input_select.volets_mode` : saison Été / Hiver
+triggers:
+  - trigger: time
+    at: 00:15:00
+    id: Horaire
+  - trigger: state
+    entity_id: input_select.volets_mode
+    id: Saison
+  - trigger: state
+    entity_id: alarm_control_panel.alarme
+    to: null
+    id: Alarme
+  - trigger: state
+    entity_id: binary_sensor.maison_absence_longue
+    to:
+      - 'on'
+      - 'off'
+    id: Distance
+  - trigger: state
+    entity_id: input_select.calendrier_action
+    id: Agenda
+  - trigger: numeric_state
+    entity_id: sensor.netatmo_exterieur_temperature
+    above: 22
+    id: Température haute
+  - trigger: numeric_state
+    entity_id: sensor.netatmo_exterieur_temperature
+    below: 22
+    id: Température basse
+conditions: []
+actions:
+  - if:
+      - condition: or
+        conditions:
+          - condition: and
+            conditions:
+              - condition: template
+                value_template: '{{ now().month > 4 or (now().month == 4 and now().day > 15) }}'
+              - condition: template
+                value_template: '{{ now().month < 10 or (now().month == 10 and now().day < 15) }}'
+              - condition: state
+                entity_id: input_select.volets_mode
+                state: Eté
+          - condition: numeric_state
+            entity_id: sensor.netatmo_exterieur_temperature
+            above: 22
+          - condition: and
+            conditions:
+              - condition: state
+                entity_id: input_select.calendrier_action
+                state: Absent
+              - condition: state
+                entity_id: alarm_control_panel.alarme
+                state: armed_away
+          - condition: and
+            conditions:
+              - condition: state
+                entity_id: binary_sensor.maison_absence_longue
+                state: 'on'
+              - condition: state
+                entity_id: alarm_control_panel.alarme
+                state: armed_away
+    then:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.chauffage_horsgel
+    else:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.chauffage_horsgel
+    note: HorsGel → actif si (16 avril–14 octobre ET volets en mode Eté), ou température extérieure > 22 °C, ou (agenda Absent ET alarme armée absent), ou (à plus de 250 km ET alarme armée absent) ; désactivé sinon
+mode: restart

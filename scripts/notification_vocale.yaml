@@ -11,13 +11,13 @@ description: |-
   **Fonctionnement :**
   - Cible principale : `media_player.enceintes`, dont les membres sont gérés par l'automatisation « Gestion des enceintes » (Salon seul au repos).
   - Volume d'annonce : 40 en mode COUCHE (`input_select.sonos`), 60 sinon.
-  - En parallèle, si le Garage (`media_player.garage`, Sonos natif hors Music Assistant) est en lecture, il reçoit la même annonce, volume 40. Il n'est pas synchronisé avec le groupe.
+  - En parallèle, si le Garage est en lecture, il reçoit la même annonce, volume 40. Le Garage est joué par Music Assistant mais ne peut pas être intégré au groupe (probablement à cause de la couche Sonos) : l'annonce lui est envoyée séparément via Music Assistant (`media_player.garage_3`) et n'est pas synchronisée avec le groupe.
 
   Music Assistant joue l'annonce de façon synchronisée sur les enceintes du groupe, puis restaure le volume et la lecture.
 
   **Entités principales :**
   - media_player.enceintes
-  - media_player.garage : Sonos natif (réseau Wi-Fi séparé)
+  - media_player.garage_3 : Garage dans Music Assistant (hors groupe)
   - input_select.sonos : mode en cours (volume réduit en COUCHE)
 fields:
   message_corp:
@@ -43,21 +43,22 @@ sequence:
         note: Annonce sur le groupe Enceintes ; volume 40 en mode COUCHE, sinon 60
       - if:
           - condition: state
-            entity_id: media_player.garage
+            entity_id: media_player.garage_3
             state: playing
         then:
           - action: media_player.play_media
             target:
-              entity_id: media_player.garage
+              entity_id: media_player.garage_3
             data:
               announce: true
               extra:
-                volume: 40
+                announce_volume: 40
+                use_pre_announce: false
               media:
                 media_content_id: media-source://tts/tts.google_translate_en_com?message={{ message_corp | urlencode }}&language=fr&cache=true
                 media_content_type: music
                 metadata: {}
-        note: Garage en lecture → même annonce en Sonos natif (hors Music Assistant), volume d'annonce 40 comme dans l'ancien script
+        note: Garage en lecture → même annonce via Music Assistant (hors groupe, non synchronisée), volume d'annonce 40
     note: Annonce sur le groupe Enceintes et, en parallèle, sur le Garage s'il joue
   - delay:
       hours: 0

@@ -1,4 +1,4 @@
-# Snapshots (3)
+# Caméras (3)
 
 [← Retour README](../../README.md)
 
@@ -47,6 +47,7 @@
 ---
 
 ## `automation.notification_du_portier` — Notification du Portier
+> [📄 Voir le YAML](../../automations/notification_du_portier.yaml)
 
 **Statut :** Finalisé | **Evolution :** Aucune
 

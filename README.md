@@ -11,8 +11,9 @@
 | Domaines (types d'entités) | 47 |
 | Zones / Pièces | 23 |
 | Appareils connectés | **201** |
-| Automatisations | **68** |
-| Scripts | **22** |
+| Automatisations | **69** |
+| Scripts | **21** |
+| Entrées (helpers) | **180** — [détail par catégorie](docs/entrees.md) |
 | Modules complémentaires (Add-ons) | **18** |
 | Intégrations HACS | **37** (36 configurées) |
 | Cartes Lovelace HACS | **21** (15 utilisées) |
@@ -45,27 +46,30 @@
 
 ---
 
-## 🤖 Automations (68)
+## 🤖 Automations (69)
 
 | Catégorie | Nb | Détail |
 |---|---|---|
 | Alarme | 3 | [→ Détail](docs/automations/alarme.md) |
-| Automatisation | 14 | [→ Détail](docs/automations/automatisation.md) |
-| Batteries | 4 | [→ Détail](docs/automations/batteries.md) |
-| Chauffage | 4 | [→ Détail](docs/automations/chauffage.md) |
-| Corrections | 11 | [→ Détail](docs/automations/corrections.md) |
+| Automatisation | 4 | [→ Détail](docs/automations/automatisation.md) |
+| Batteries | 5 | [→ Détail](docs/automations/batteries.md) |
+| Caméras | 3 | [→ Détail](docs/automations/cameras.md) |
+| Climat | 9 | [→ Détail](docs/automations/climat.md) |
+| Corrections | 10 | [→ Détail](docs/automations/corrections.md) |
+| Électroménager | 4 | [→ Détail](docs/automations/electromenager.md) |
+| Énergie | 4 | [→ Détail](docs/automations/energie.md) |
 | HiFi | 3 | [→ Détail](docs/automations/hifi.md) |
 | Lumières | 8 | [→ Détail](docs/automations/lumieres.md) |
-| Machines | 3 | [→ Détail](docs/automations/machines.md) |
-| Notifications | 9 | [→ Détail](docs/automations/notifications.md) |
-| Snapshots | 3 | [→ Détail](docs/automations/snapshots.md) |
+| Notifications | 5 | [→ Détail](docs/automations/notifications.md) |
+| Planification | 2 | [→ Détail](docs/automations/planification.md) |
+| Présence | 3 | [→ Détail](docs/automations/presence.md) |
 | Surveillance HA | 4 | [→ Détail](docs/automations/surveillance_ha.md) |
 | Volets | 2 | [→ Détail](docs/automations/volets.md) |
 
 ### Résumé des automations actives
 
 <details>
-<summary>Voir la liste complète (68) — triée par catégorie puis alphabétiquement</summary>
+<summary>Voir la liste complète (69) — triée par catégorie puis alphabétiquement</summary>
 
 #### Alarme
 | Alias | Entity ID | Résumé |
@@ -79,34 +83,37 @@
 |---|---|---|
 | Gestion de l'activation de l'Arrosage | `automation.gestion_de_l_activation_de_l_arrosage` | Ouvre/ferme la vanne selon le timer et la pluviométrie |
 | Gestion de l'Activation de l'imprimante Canon MF650C | `automation.gestion_de_l_activation_de_l_imprimante_canon_mf650c` | Active/désactive l'intégration selon la présence réseau de l'imprimante |
-| Gestion de la charge batterie de l'iPad | `automation.gestion_de_la_charge_batterie_de_l_ipad` | Charge et cycle mensuel de décharge de la batterie |
 | Gestion de la Livebox W7 : désactivation du WiFi | `automation.gestion_de_la_livebox_w7_desactivation_du_wifi` | Coupe le WiFi de la Livebox W7 au démarrage ou si réactivé |
-| Gestion de la Présence dans les Pièces | `automation.gestion_de_la_presence_dans_les_pieces` | Met à jour la présence par pièce via capteurs Aqara FP2 |
-| Gestion de la Qualité de l'Air | `automation.gestion_de_la_qualite_de_l_air` | Active les purificateurs selon PM2.5/PM10/VOC/NO2 |
-| GAZPAR – Gestion des statistiques journalières (Réécriture) | `automation.gestion_des_statistiques_journalieres_de_gazpar_reecriture` | Injecte les données gaz dans les statistiques HA |
-| LINKY – Gestion des statistiques journalières (Réécriture) | `automation.gestion_des_statistiques_journalieres_du_linky_reecriture` | Réimporte les statistiques Linky avec les vraies dates Enedis |
-| Gestion du Domicile en fonction de la Présence | `automation.gestion_du_domicile_en_fonction_de_la_presence` | Actions selon la présence (Réveil/Arrivée/Couché/Extinction) |
-| Gestion du Poêle et de la Climatisation | `automation.gestion_du_poele_et_de_la_climatisation` | Gère les flags poêle/clim et le contacteur selon l'alarme |
 | Gestion du poste de télétravail | `automation.gestion_du_poste_de_teletravail` | Allume l'écran et la radio du Garage en télétravail, les coupe en fin de session *(en test)* |
-| Gestion du Soleil | `automation.gestion_du_soleil` | Calcule le mode soleil et positionne les volets en Été/Hiver |
-| Gestion emplacement Sylvain Domicile/Absent | `automation.gestion_emplacement_sylvain_domicile_absent` | Adapte l'interrogation de l'alarme et coupe/rallume des prises selon la présence de l'iPhone au domicile |
-| Planification de l'Agenda | `automation.planification_de_l_agenda` | Positionne les modes calendrier/chauffage selon l'agenda |
 
 #### Batteries
 | Alias | Entity ID | Résumé |
 |---|---|---|
+| Gestion de la charge batterie de l'iPad | `automation.gestion_de_la_charge_batterie_de_l_ipad` | Charge et cycle mensuel de décharge de la batterie |
 | Notification appareils en batterie faible | `automation.notification_appareils_en_batterie_faible` | Notifications persistantes batterie faible/restaurée |
 | Notification appareils en batterie faible - Hebdomadaire | `automation.notification_appareils_en_batterie_faible_hebdomadaire` | Vérification hebdomadaire batteries (vendredi 19h) |
 | Notification appareils en batterie faible - Mail hebdomadaire | `automation.notification_appareils_en_batterie_faible_mail_hebdomadaire` | Mail récapitulatif batteries faibles |
 | Notification de batterie remplacée | `automation.notification_de_batterie_remplacee` | Suggestion de marquer une batterie comme remplacée |
 
-#### Chauffage
+#### Caméras
+| Alias | Entity ID | Résumé |
+|---|---|---|
+| Notification de slm-camera5 | `automation.notification_de_slm_camera5` | Snapshot et vidéo de slm-camera5 par mail sur détection de personne, en absence ou alarme armée |
+| Notification de slm-camera6 | `automation.notification_de_slm_camera6` | Snapshot et vidéo de slm-camera6 par mail sur détection de personne, en absence ou alarme armée |
+| Notification du Portier | `automation.notification_du_portier` | Notifie par snapshot mail lors d'un appui sonnette/présence portier |
+
+#### Climat
 | Alias | Entity ID | Résumé |
 |---|---|---|
 | Gestion de l'intégration Daikin selon le Contacteur de la Climatisation | `automation.gestion_de_l_integration_daikin_selon_le_contacteur_de_la_climatisation` | Désactive / réactive l'intégration Daikin selon l'alimentation des climatisations |
 | Gestion de la Climatisation - Start en Boost / Stop | `automation.gestion_de_la_climatisation_start_en_boost_stop` | Lance ou arrête le mode boost sur les 4 climatisations en parallèle |
+| Gestion de la Qualité de l'Air | `automation.gestion_de_la_qualite_de_l_air` | Active les purificateurs selon PM2.5/PM10/VOC/NO2 |
 | Gestion du Chauffage de l'Etage | `automation.gestion_du_chauffage_de_l_etage` | Pilote les 5 thermostats Z-Wave de l'étage |
 | Gestion du Chauffage du RDC | `automation.gestion_du_chauffage_du_rdc` | Pilote le chauffage du rez-de-chaussée |
+| Gestion du HorsGel | `automation.gestion_du_horsgel` | Active ou lève le HorsGel selon l'absence, l'éloignement et la température extérieure |
+| Gestion du Poêle et de la Climatisation | `automation.gestion_du_poele_et_de_la_climatisation` | Gère les flags poêle/clim et le contacteur selon l'alarme |
+| Notification d'Ouverture ou Fermeture des fenêtres | `automation.notification_d_ouverture_ou_fermeture_des_fenetres` | Annonce vocale fermeture/ouverture selon températures intérieur/extérieur |
+| Notification de capteur déporté du chauffage désactivé | `automation.notification_de_capteur_deporte_du_chauffage_desactive` | Notifie quand une sonde de chauffage de l'étage passe à Non Détecté |
 
 #### Corrections
 | Alias | Entity ID | Résumé |
@@ -121,7 +128,22 @@
 | MAJ Auto Prises LL/SL (Zigbee2MQTT) | `automation.maj_auto_prises_ll_sl_zigbee2mqtt` | Force la relecture de la puissance des multiprises lave-linge/sèche-linge (contournement Zigbee2MQTT) |
 | Rechargement de l'intégration LocalTuya | `automation.rechargement_de_l_integration_localtuya` | Recharge LocalTuya 4 min après le démarrage de HA |
 | Rechargement de l'intégration Netatmo | `automation.rechargement_de_l_integration_netatmo` | Recharge Netatmo si tous les modules sont indisponibles |
-| Redémarrage de l'intégration OTBR sur CPU élevé | `automation.redemarrage_de_l_integration_otbr_sur_cpu_eleve` | Redémarre l'add-on OTBR si CPU > 25% au démarrage |
+
+#### Électroménager
+| Alias | Entity ID | Résumé |
+|---|---|---|
+| Gestion du Cycle du Lave Linge | `automation.gestion_du_cycle_du_lave_linge` | Suit début/fin de cycle et enregistre index d'énergie |
+| Gestion du Cycle du Lave Vaisselle | `automation.gestion_du_cycle_du_lave_vaisselle` | Suit début/fin de cycle et enregistre index d'énergie |
+| Gestion du Cycle du Sèche Linge | `automation.gestion_du_cycle_du_seche_linge` | Suit début/fin de cycle et enregistre index d'énergie |
+| Notification de défaut du réfrigérateur | `automation.notification_de_defaut_du_refrigerateur` | Alerte si températures frigo/congélateur hors plage |
+
+#### Énergie
+| Alias | Entity ID | Résumé |
+|---|---|---|
+| GAZPAR – Gestion des statistiques journalières (Réécriture) | `automation.gestion_des_statistiques_journalieres_de_gazpar_reecriture` | Injecte les données gaz dans les statistiques HA |
+| LINKY – Gestion des statistiques journalières (Réécriture) | `automation.gestion_des_statistiques_journalieres_du_linky_reecriture` | Réimporte les statistiques Linky avec les vraies dates Enedis |
+| Notification de coupure de courant EDF | `automation.notification_de_coupure_de_courant_edf` | Notifie sur coupure/rétablissement secteur via onduleur EcoFlow |
+| Notification des Alertes de défaut des Onduleurs - UPS | `automation.notification_des_alertes_de_defaut_des_onduleurs_ups` | Notifie les défauts des onduleurs réseau (Ups) et USB (Eaton) |
 
 #### HiFi
 | Alias | Entity ID | Résumé |
@@ -142,32 +164,27 @@
 | Gestion du Bouton Hue de l'Entrée | `automation.gestion_du_bouton_hue_de_l_entree` | En cours d'affectation |
 | Gestion du Bouton Hue de l'Etage | `automation.gestion_du_bouton_hue_de_l_etage` | En cours d'affectation |
 
-#### Machines
-| Alias | Entity ID | Résumé |
-|---|---|---|
-| Gestion du Cycle du Lave Linge | `automation.gestion_du_cycle_du_lave_linge` | Suit début/fin de cycle et enregistre index d'énergie |
-| Gestion du Cycle du Lave Vaisselle | `automation.gestion_du_cycle_du_lave_vaisselle` | Suit début/fin de cycle et enregistre index d'énergie |
-| Gestion du Cycle du Sèche Linge | `automation.gestion_du_cycle_du_seche_linge` | Suit début/fin de cycle et enregistre index d'énergie |
-
 #### Notifications
 | Alias | Entity ID | Résumé |
 |---|---|---|
-| Notification de capteur déporté du chauffage désactivé | `automation.notification_de_capteur_deporte_du_chauffage_desactive` | Notifie quand une sonde de chauffage de l'étage passe à Non Détecté |
-| Notification de coupure de courant EDF | `automation.notification_de_coupure_de_courant_edf` | Notifie sur coupure/rétablissement secteur via onduleur EcoFlow |
-| Notification de défaut du réfrigérateur | `automation.notification_de_defaut_du_refrigerateur` | Alerte si températures frigo/congélateur hors plage |
 | Notification de l'Horloge | `automation.notification_de_l_horloge` | Annonce vocale de l'heure toutes les heures |
 | Notification de la Boîte aux Lettres | `automation.notification_de_la_boite_aux_lettres` | Détecte dépôt courrier/colis via capteur P100 |
 | Notification des Alertes | `automation.gestion_des_alertes` | Détecte et notifie fuites, fumées, serveurs, brouillage |
-| Notification des Alertes de défaut des Onduleurs - UPS | `automation.notification_des_alertes_de_defaut_des_onduleurs_ups` | Notifie les défauts des onduleurs réseau (Ups) et USB (Eaton) |
 | Notification des Poubelles | `automation.notification_des_poubelles` | Rappels vocaux et SMS pour sortir/rentrer les poubelles |
 | Suspension des Notifications en Mode Invités | `automation.suspension_des_notifications_en_mode_invites` | Désactive les alertes vocales et sonnettes en mode invités |
 
-#### Snapshots
+#### Planification
 | Alias | Entity ID | Résumé |
 |---|---|---|
-| Notification de slm-camera5 | `automation.notification_de_slm_camera5` | Snapshot et vidéo de slm-camera5 par mail sur détection de personne, en absence ou alarme armée |
-| Notification de slm-camera6 | `automation.notification_de_slm_camera6` | Snapshot et vidéo de slm-camera6 par mail sur détection de personne, en absence ou alarme armée |
-| Notification du Portier | `automation.notification_du_portier` | Notifie par snapshot mail lors d'un appui sonnette/présence portier |
+| Gestion d'un Réveil exceptionnel | `automation.gestion_d_un_reveil_exceptionnel` | Lance le réveil à l'heure d'un événement « Réveil » de l'agenda WebDAV |
+| Planification de l'Agenda | `automation.planification_de_l_agenda` | Positionne les modes calendrier/chauffage selon l'agenda |
+
+#### Présence
+| Alias | Entity ID | Résumé |
+|---|---|---|
+| Gestion de la Présence dans les Pièces | `automation.gestion_de_la_presence_dans_les_pieces` | Met à jour la présence par pièce via capteurs Aqara FP2 |
+| Gestion du Domicile en fonction de la Présence | `automation.gestion_du_domicile_en_fonction_de_la_presence` | Actions selon la présence (Réveil/Arrivée/Couché/Extinction) |
+| Gestion emplacement Sylvain Domicile/Absent | `automation.gestion_emplacement_sylvain_domicile_absent` | Adapte l'interrogation de l'alarme et coupe/rallume des prises selon la présence de l'iPhone au domicile |
 
 #### Surveillance HA
 | Alias | Entity ID | Résumé |
@@ -180,7 +197,7 @@
 #### Volets
 | Alias | Entity ID | Résumé |
 |---|---|---|
-| Notification d'Ouverture ou Fermeture des fenêtres | `automation.notification_d_ouverture_ou_fermeture_des_fenetres` | Annonce vocale fermeture/ouverture selon températures intérieur/extérieur |
+| Gestion du Soleil | `automation.gestion_du_soleil` | Calcule le mode soleil et positionne les volets en Été/Hiver |
 | Scénario coverAutomatic | `automation.scenario_coverautomatic` | Sélectionne le scénario CoverAutomatic (vacation / summer / winter) selon le domicile et le mode des volets |
 
 > Le pilotage des volets, velux et store est assuré par l'intégration **CoverAutomatic** (voir [Volets](docs/automations/volets.md)).
@@ -189,7 +206,7 @@
 
 ---
 
-## 📜 Scripts (22)
+## 📜 Scripts (21)
 
 [Voir la documentation complète →](docs/scripts.md)
 
@@ -216,7 +233,6 @@
 | `notification_snapshot_des_cameras` | Captures 8 caméras par mail |
 | `notification_vocale` | Annonce vocale TTS sur les enceintes |
 | `reload_pyscript` | Recharge l'intégration pyscript |
-| `sonos_radio_sur_le_garage` | Radio Garage avec repli |
 
 ---
 

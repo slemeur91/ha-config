@@ -1,4 +1,4 @@
-# 📜 Scripts (22)
+# 📜 Scripts (21)
 
 [← Retour README](../README.md)
 
@@ -48,6 +48,19 @@
 
 ---
 
+### `script.entrees_a_conserver` — Entrées à conserver
+> [📄 Voir le YAML](../scripts/entrees_a_conserver.yaml)
+
+**Rôle :** script de référencement uniquement. Il ne fait rien : la première action arrête la séquence.
+
+Les actions suivantes ne servent qu'à référencer les entrées (helpers) à conserver, afin qu'elles n'apparaissent pas comme inutilisées alors qu'elles sont utilisées en dehors des automatisations et scripts.
+
+**Entrées référencées :**
+- Tarifs manuels de consommation, utilisés par le panneau Énergie : `input_number.prix_manuel_du_kwh_elec`, `input_number.prix_manuel_du_kwh_gaz`, `input_number.prix_manuel_du_m3_eau` (valeurs relevées à la création du script)
+- Entrées de volets, utilisées par l'intégration CoverAutomatic : `input_boolean.seul_a_la_maison`, `input_boolean.invites`,
+
+---
+
 ### `script.reload_pyscript` — Reload pyscript
 > [📄 Voir le YAML](../scripts/reload_pyscript.yaml)
 
@@ -63,37 +76,87 @@
 
 ---
 
-### `script.entrees_a_conserver` — Entrées à conserver
-> [📄 Voir le YAML](../scripts/entrees_a_conserver.yaml)
+## Caméras
 
-**Rôle :** script de référencement uniquement. Il ne fait rien : la première action arrête la séquence.
-
-Les actions suivantes ne servent qu'à référencer les entrées (helpers) à conserver, afin qu'elles n'apparaissent pas comme inutilisées alors qu'elles sont utilisées en dehors des automatisations et scripts.
-
-**Entrées référencées :**
-- Tarifs manuels de consommation, utilisés par le panneau Énergie : `input_number.prix_manuel_du_kwh_elec`, `input_number.prix_manuel_du_kwh_gaz`, `input_number.prix_manuel_du_m3_eau` (valeurs relevées à la création du script)
-- Entrées de volets, utilisées par l'intégration CoverAutomatic : `input_boolean.seul_a_la_maison`, `input_boolean.invites`,
-
----
-
-## Automatisation
-
-### `script.gestion_du_reveil` — Gestion du Réveil
-> [📄 Voir le YAML](../scripts/gestion_du_reveil.yaml)
+### `script.notification_snapshot_de_slm_camera5` — Notification Snapshot de slm-camera5
+> [📄 Voir le YAML](../scripts/notification_snapshot_de_slm_camera5.yaml)
 
 **Statut :** Finalisé | **Evolution :** Aucune
 
-**Rôle :** Déclenche le réveil musical SONOS et envoie un mail de confirmation.
+**Rôle :** Capture un snapshot et une vidéo de slm-camera5 et les envoie par mail avec le message et le type fournis en paramètres. Appelé par 'Notification de slm-camera5' via script.turn_on.
+
+**Paramètres :**
+- message_type : type du message (ex : 'slm-camera5')
+- message_corp : corps du message (ex : 'Détection sur slm-camera5')
 
 **Fonctionnement :**
-1. Si input_select.sonos_action est déjà en REVEIL → déclenche directement l'automation SONOS.
-2. Sinon → positionne l'action sur REVEIL (ce qui déclenchera l'automation via trigger).
-3. Envoie un mail d'information "Réveil".
+1. En parallèle : capture une image du flux haute résolution (camera.exterieur_slm_camera5_high_resolution_channel) dans /media/Snapshots/camera5.jpg et enregistre 30s de vidéo (10s de lookback) du flux fluide (camera.slm_camera5_fluide) dans /media/Video/camera5.mp4.
+2. Envoie un mail '[HA] ' suivi du type, avec l'image et la vidéo en pièces jointes et le message en corps (via smtp.send_message).
 
 **Entités principales :**
-- input_select.sonos_action : sélecteur d'action SONOS
-- automation.gestion_des_enceintes : automatisation déclenchée
-- script.notification_mail : envoi du mail
+- camera.exterieur_slm_camera5_high_resolution_channel : flux capturé en image
+- camera.slm_camera5_fluide : flux enregistré en vidéo
+- notify.email_slemeur_slm_srv_dscloud_me (smtp.send_message) : envoi du mail
+
+---
+
+### `script.notification_snapshot_de_slm_camera6` — Notification Snapshot de slm-camera6
+> [📄 Voir le YAML](../scripts/notification_snapshot_de_slm_camera6.yaml)
+
+**Statut :** Finalisé | **Evolution :** Aucune
+
+**Rôle :** Capture un snapshot et une vidéo de slm-camera6 et les envoie par mail avec le message et le type fournis en paramètres. Appelé par 'Notification de slm-camera6' via script.turn_on.
+
+**Paramètres :**
+- message_type : type du message (ex : 'slm-camera6')
+- message_corp : corps du message (ex : 'Détection sur slm-camera6')
+
+**Fonctionnement :**
+1. En parallèle : capture une image du flux haute résolution (camera.exterieur_slm_camera6_high_resolution_channel) dans /media/Snapshots/camera6.jpg et enregistre 30s de vidéo (10s de lookback) du flux fluide (camera.slm_camera6_fluide) dans /media/Video/camera6.mp4.
+2. Envoie un mail '[HA] ' suivi du type, avec l'image et la vidéo en pièces jointes et le message en corps (via smtp.send_message).
+
+**Entités principales :**
+- camera.exterieur_slm_camera6_high_resolution_channel : flux capturé en image
+- camera.slm_camera6_fluide : flux enregistré en vidéo
+- notify.email_slemeur_slm_srv_dscloud_me (smtp.send_message) : envoi du mail
+
+---
+
+### `script.notification_snapshot_des_cameras` — Notification Snapshot des Caméras
+> [📄 Voir le YAML](../scripts/notification_snapshot_des_cameras.yaml)
+
+**Statut :** Finalisé | **Evolution :** Aucune
+
+**Rôle :** Capture les images des 7 caméras et du portier, et les envoie par mail en cas d'alerte. Appelé par 'Alarme Déclenchement' et 'Alarme Sabotage' via script.turn_on.
+
+**Fonctionnement :**
+1. Capture en parallèle les caméras slm_camera1 à slm_camera7 et le portier (8 snapshots, dans /media/Snapshots/).
+2. Envoie un mail '[HA] Alerte' avec les 8 images en pièces jointes (smtp.send_message, médias locaux Snapshots/).
+
+**Entités principales :**
+- camera.slm_camera1 à camera.slm_camera7, camera.exterieur_slm_portier : caméras capturées
+- notify.email_slemeur_slm_srv_dscloud_me (smtp.send_message) : envoi du mail
+
+---
+
+### `script.notification_snapshot_du_portier` — Notification Snapshot du Portier
+> [📄 Voir le YAML](../scripts/notification_snapshot_du_portier.yaml)
+
+**Statut :** Finalisé | **Evolution :** Aucune
+
+**Rôle :** Capture un snapshot du portier et l'envoie par mail avec le message et le type fournis en paramètres. Appelé par 'Notification du Portier' via script.turn_on.
+
+**Paramètres :**
+- message_type : type du message (ex : 'Portier')
+- message_corp : corps du message (ex : 'Appuis sur la sonnette')
+
+**Fonctionnement :**
+1. Capture une image du flux haute résolution du portier (camera.exterieur_slm_portier_high_resolution_channel) dans /media/Snapshots/portier.jpg.
+2. Envoie un mail '[HA] ' suivi du type, avec l'image en pièce jointe et le message en corps (via smtp.send_message).
+
+**Entités principales :**
+- camera.exterieur_slm_portier_high_resolution_channel : flux capturé
+- notify.email_slemeur_slm_srv_dscloud_me (smtp.send_message) : envoi du mail
 
 ---
 
@@ -142,23 +205,6 @@ Les actions suivantes ne servent qu'à référencer les entrées (helpers) à co
 **Entités principales :**
 - media_player.apple_tv_du_salon : état vérifié, cible de l'allumage
 - remote.apple_tv_du_salon : cible du rechargement et de la commande d'extinction
-
----
-
-### `script.sonos_radio_sur_le_garage` — SONOS Radio sur le Garage
-> [📄 Voir le YAML](../scripts/sonos_radio_sur_le_garage.yaml)
-
-**Statut :** Finalisé | **Evolution :** Aucune
-
-**Rôle :** Lance la radio Voltage sur l'enceinte du garage avec repli automatique.
-
-**Fonctionnement :**
-1. Lance Voltage via les favoris Sonos.
-2. Attend 5 secondes.
-3. Si la lecture n'a pas démarré → repli sur le flux direct Radio Browser.
-
-**Entités principales :**
-- media_player.garage : enceinte SONOS ciblée
 
 ---
 
@@ -332,88 +378,6 @@ Les actions suivantes ne servent qu'à référencer les entrées (helpers) à co
 
 ---
 
-### `script.notification_snapshot_de_slm_camera5` — Notification Snapshot de slm-camera5
-> [📄 Voir le YAML](../scripts/notification_snapshot_de_slm_camera5.yaml)
-
-**Statut :** Finalisé | **Evolution :** Aucune
-
-**Rôle :** Capture un snapshot et une vidéo de slm-camera5 et les envoie par mail avec le message et le type fournis en paramètres. Appelé par 'Notification de slm-camera5' via script.turn_on.
-
-**Paramètres :**
-- message_type : type du message (ex : 'slm-camera5')
-- message_corp : corps du message (ex : 'Détection sur slm-camera5')
-
-**Fonctionnement :**
-1. En parallèle : capture une image du flux haute résolution (camera.exterieur_slm_camera5_high_resolution_channel) dans /media/Snapshots/camera5.jpg et enregistre 30s de vidéo (10s de lookback) du flux fluide (camera.slm_camera5_fluide) dans /media/Video/camera5.mp4.
-2. Envoie un mail '[HA] ' suivi du type, avec l'image et la vidéo en pièces jointes et le message en corps (via smtp.send_message).
-
-**Entités principales :**
-- camera.exterieur_slm_camera5_high_resolution_channel : flux capturé en image
-- camera.slm_camera5_fluide : flux enregistré en vidéo
-- notify.email_slemeur_slm_srv_dscloud_me (smtp.send_message) : envoi du mail
-
----
-
-### `script.notification_snapshot_de_slm_camera6` — Notification Snapshot de slm-camera6
-> [📄 Voir le YAML](../scripts/notification_snapshot_de_slm_camera6.yaml)
-
-**Statut :** Finalisé | **Evolution :** Aucune
-
-**Rôle :** Capture un snapshot et une vidéo de slm-camera6 et les envoie par mail avec le message et le type fournis en paramètres. Appelé par 'Notification de slm-camera6' via script.turn_on.
-
-**Paramètres :**
-- message_type : type du message (ex : 'slm-camera6')
-- message_corp : corps du message (ex : 'Détection sur slm-camera6')
-
-**Fonctionnement :**
-1. En parallèle : capture une image du flux haute résolution (camera.exterieur_slm_camera6_high_resolution_channel) dans /media/Snapshots/camera6.jpg et enregistre 30s de vidéo (10s de lookback) du flux fluide (camera.slm_camera6_fluide) dans /media/Video/camera6.mp4.
-2. Envoie un mail '[HA] ' suivi du type, avec l'image et la vidéo en pièces jointes et le message en corps (via smtp.send_message).
-
-**Entités principales :**
-- camera.exterieur_slm_camera6_high_resolution_channel : flux capturé en image
-- camera.slm_camera6_fluide : flux enregistré en vidéo
-- notify.email_slemeur_slm_srv_dscloud_me (smtp.send_message) : envoi du mail
-
----
-
-### `script.notification_snapshot_du_portier` — Notification Snapshot du Portier
-> [📄 Voir le YAML](../scripts/notification_snapshot_du_portier.yaml)
-
-**Statut :** Finalisé | **Evolution :** Aucune
-
-**Rôle :** Capture un snapshot du portier et l'envoie par mail avec le message et le type fournis en paramètres. Appelé par 'Notification du Portier' via script.turn_on.
-
-**Paramètres :**
-- message_type : type du message (ex : 'Portier')
-- message_corp : corps du message (ex : 'Appuis sur la sonnette')
-
-**Fonctionnement :**
-1. Capture une image du flux haute résolution du portier (camera.exterieur_slm_portier_high_resolution_channel) dans /media/Snapshots/portier.jpg.
-2. Envoie un mail '[HA] ' suivi du type, avec l'image en pièce jointe et le message en corps (via smtp.send_message).
-
-**Entités principales :**
-- camera.exterieur_slm_portier_high_resolution_channel : flux capturé
-- notify.email_slemeur_slm_srv_dscloud_me (smtp.send_message) : envoi du mail
-
----
-
-### `script.notification_snapshot_des_cameras` — Notification Snapshot des Caméras
-> [📄 Voir le YAML](../scripts/notification_snapshot_des_cameras.yaml)
-
-**Statut :** Finalisé | **Evolution :** Aucune
-
-**Rôle :** Capture les images des 7 caméras et du portier, et les envoie par mail en cas d'alerte. Appelé par 'Alarme Déclenchement' et 'Alarme Sabotage' via script.turn_on.
-
-**Fonctionnement :**
-1. Capture en parallèle les caméras slm_camera1 à slm_camera7 et le portier (8 snapshots, dans /media/Snapshots/).
-2. Envoie un mail '[HA] Alerte' avec les 8 images en pièces jointes (smtp.send_message, médias locaux Snapshots/).
-
-**Entités principales :**
-- camera.slm_camera1 à camera.slm_camera7, camera.exterieur_slm_portier : caméras capturées
-- notify.email_slemeur_slm_srv_dscloud_me (smtp.send_message) : envoi du mail
-
----
-
 ### `script.notification_vocale` — Notification Vocale
 > [📄 Voir le YAML](../scripts/notification_vocale.yaml)
 
@@ -427,20 +391,48 @@ Les actions suivantes ne servent qu'à référencer les entrées (helpers) à co
 **Fonctionnement :**
 - Cible principale : `media_player.enceintes`, dont les membres sont gérés par l'automatisation « Gestion des enceintes » (Salon seul au repos).
 - Volume d'annonce : 40 en mode COUCHE (`input_select.sonos`), 60 sinon.
-- En parallèle, si le Garage (`media_player.garage`, Sonos natif hors Music Assistant) est en lecture, il reçoit la même annonce, volume 40. Il n'est pas synchronisé avec le groupe.
+- En parallèle, si le Garage est en lecture, il reçoit la même annonce, volume 40. Le Garage est joué par Music Assistant mais ne peut pas être intégré au groupe (probablement à cause de la couche Sonos) : l'annonce lui est envoyée séparément via Music Assistant (`media_player.garage_3`) et n'est pas synchronisée avec le groupe.
 
 Music Assistant joue l'annonce de façon synchronisée sur les enceintes du groupe, puis restaure le volume et la lecture.
 
 **Entités principales :**
 - media_player.enceintes
-- media_player.garage : Sonos natif (réseau Wi-Fi séparé)
+- media_player.garage_3 : Garage dans Music Assistant (hors groupe)
 - input_select.sonos : mode en cours (volume réduit en COUCHE)
+
+---
+
+## Planification
+
+### `script.gestion_du_reveil` — Gestion du Réveil
+> [📄 Voir le YAML](../scripts/gestion_du_reveil.yaml)
+
+**Statut :** Finalisé | **Evolution :** mode `queued` (au lieu de `restart`) : un appel standard simultané ne peut plus interrompre un réveil exceptionnel en cours.
+
+Précédente : réveil exceptionnel : champ `exceptionnel` ; si `input_boolean.reveil_exceptionnel` est à on, l'appel standard (agenda local, sans `exceptionnel`) s'arrête, seul l'appel de l'automatisation « Gestion d'un Réveil exceptionnel » (exceptionnel = vrai) réveille.
+Précédente : ajout d'une condition en tête : rien n'est exécuté si `alarm_control_panel.alarme` est armée en mode absent (`armed_away`).
+
+**Rôle :** Déclenche le réveil musical SONOS et envoie un mail de confirmation.
+
+**Fonctionnement :**
+0. Si l'alarme est armée en mode absent → arrêt, rien n'est fait.
+0bis. Si `input_boolean.reveil_exceptionnel` est à on et que l'appel n'est pas exceptionnel → arrêt (réveil standard remplacé).
+1. Si input_select.sonos_action est déjà en REVEIL → déclenche directement l'automation SONOS.
+2. Sinon → positionne l'action sur REVEIL (ce qui déclenchera l'automation via trigger).
+3. Envoie un mail d'information "Réveil" (ou "Réveil exceptionnel").
+
+**Entités principales :**
+- input_select.sonos_action : sélecteur d'action SONOS
+- automation.gestion_des_enceintes : automatisation déclenchée
+- script.notification_mail : envoi du mail
+- input_boolean.reveil_exceptionnel : réveil standard remplacé aujourd'hui
+- alarm_control_panel.alarme : alarme (absent = pas de réveil)
 
 ---
 
 ## Scripts Pyscript
 
-> Les scripts pyscript sont dans `/config/pyscript/` et chargés par l'intégration **pyscript** (HACS). Ce ne sont pas des entités `script.*` : ils ne sont pas comptés dans les 22 scripts ci-dessus. 3 fichiers exposent 4 services.
+> Les scripts pyscript sont dans `/config/pyscript/` et chargés par l'intégration **pyscript** (HACS). Ce ne sont pas des entités `script.*` : ils ne sont pas comptés dans les 21 scripts ci-dessus. 3 fichiers exposent 4 services.
 
 | Service | Rôle | Appelé par | Source |
 |---|---|---|---|
