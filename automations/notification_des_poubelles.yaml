@@ -6,6 +6,9 @@ description: |-
   **Déclencheurs :**
   - Changement de `input_select.poubelles` (déclenché par le calendrier permanent)
 
+  **Conditions :**
+  - `input_select.domicile` différent de Vacances : en vacances, rien n'est envoyé et le sélecteur n'est pas remis à "Aucune"
+
   **Fonctionnement :**
   1. Selon l'option sélectionnée (Sortir/Rentrer Marron, Verte ou Jaune), compose le message vocal approprié.
   2. Diffuse la notification vocale et envoie un SMS.
@@ -13,6 +16,8 @@ description: |-
 
   **Entités principales :**
   - `input_select.poubelles` : sélecteur d'action poubelle piloté par l'agenda
+  - `input_select.domicile` : aucun rappel en mode Vacances
+  - `script.notification_vocale` / `script.notification_sms` : envoi du rappel
 triggers:
   - target:
       entity_id: input_select.poubelles

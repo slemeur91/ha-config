@@ -7,20 +7,18 @@
 ## `automation.gestion_de_la_charge_batterie_de_l_ipad` — Gestion de la Charge Batterie de l'iPad
 > [📄 Voir le YAML](../../automations/gestion_de_la_charge_batterie_de_l_ipad.yaml)
 
-**Statut :** En cours — inopérante en l'état, en attente d'une nouvelle prise pilotée pour l'iPad | **Evolution :** Prise en compte du capteur batterie (en fonction de l'application kiosk) pour affiner le pilotage de la charge. Les actions d'extinction et d'allumage de la prise sont à saisir à l'arrivée de la nouvelle prise : les blocs `if`/`then` des deux branches sont actuellement vides.
+**Statut :** Finalisé | **Evolution :** Prise en compte du capteur batterie (en fonction de l'application kiosk) pour affiner le pilotage de la charge
 
 **Déclencheurs :**
 - Le 1er de chaque mois à 1h00 (déclencheur template, aucun déclenchement les autres jours) — id: monthly
 - `sensor.ipad_battery_level` passe sous 20% — id: low
 
-**Fonctionnement prévu :**
-1. Le 1er du mois à 1h00 → éteindre la prise de l'iPad (si elle est allumée), pour forcer un cycle de décharge/recharge mensuel.
-2. Batterie < 20% → allumer la prise de l'iPad (si elle n'est pas déjà allumée).
-
-**État réel :** les deux branches ne contiennent aucune condition ni aucune action ; l'automatisation se déclenche mais ne pilote aucune prise.
+**Fonctionnement :**
+1. Le 1er du mois à 1h00 → éteint la prise de l'iPad si elle est allumée, pour forcer un cycle de décharge/recharge mensuel.
+2. Batterie < 20% → allume la prise de l'iPad si elle est éteinte.
 
 **Entités principales :**
-- Prise de l'iPad : à définir (nouvelle prise en attente)
+- `switch.adaptateur_ipad_left` : prise de l'iPad
 - `sensor.ipad_battery_level` : niveau de batterie de l'iPad
 
 ---
@@ -31,12 +29,16 @@
 **Statut :** Finalisé | **Evolution :** Aucune
 
 **Déclencheurs :**
-- `battery_notes_battery_threshold` (batterie passée sous le seuil)
-- `battery_notes_battery_threshold` (batterie revenue au-dessus du seuil)
+- Événement `battery_notes_battery_threshold` (batterie passée en dessous du seuil)
+- Événement `battery_notes_battery_threshold` (batterie revenue au-dessus du seuil)
 
 **Fonctionnement :**
-1. Batterie faible → crée une notification persistante (appareil, niveau, type de pile).
-2. Batterie OK → supprime la notification persistante.
+1. Batterie faible → appelle le script Notification HA (`script.notification_ha`) avec le nom de l'appareil, le niveau de batterie et le type de pile nécessaire, en passant un message_id stable.
+2. Batterie revenue à la normale → supprime automatiquement la notification persistante correspondante via `persistent_notification.dismiss` (même message_id).
+
+**Entités principales :**
+- Événement `battery_notes_battery_threshold` (intégration Battery Notes)
+- `script.notification_ha` : création des notifications
 
 **Entrées utilisées :** Aucune entrée helper.
 
@@ -47,10 +49,14 @@
 
 **Statut :** Finalisé | **Evolution :** Aucune
 
-**Déclencheurs :** Chaque vendredi à 19h00
+**Déclencheurs :**
+- Chaque vendredi à 19h00
 
 **Fonctionnement :**
-1. Lance `battery_notes.check_battery_low` pour forcer une vérification complète.
+1. Lance le service `battery_notes.check_battery_low` pour forcer une vérification hebdomadaire de toutes les batteries et générer les notifications manquantes.
+
+**Entités principales :**
+- `battery_notes.check_battery_low` : service de vérification forcée
 
 **Entrées utilisées :** Aucune entrée helper.
 
@@ -83,10 +89,13 @@
 **Statut :** Finalisé | **Evolution :** Aucune
 
 **Déclencheurs :**
-- `battery_notes_battery_increased` (niveau de batterie en hausse significative)
+- Événement `battery_notes_battery_increased` (niveau de batterie en hausse significative)
 
 **Fonctionnement :**
-1. Appelle `script.notification_ha` (fire-and-forget via `script.turn_on`) avec un message adapté selon le type de batterie : rechargeable ("rechargée") ou pile ("remplacée"), mentionnant le niveau avant/après.
-2. `message_id` stable par appareil (`battery_increased-device_id-source_entity_id`) pour éviter les doublons si l'évènement se répète.
+1. Envoie une notification HA (via `script.notification_ha`) suggérant de marquer la batterie comme remplacée dans Battery Notes.
+2. Le texte s'adapte selon le type de batterie (rechargeable ou pile, via trigger.event.data.battery_type).
+3. message_id stable (battery_increased-device_id-source_entity_id) pour éviter les notifications dupliquées si l'évènement se répète pour le même appareil.
 
-**Entités principales :** `script.notification_ha`, événement `battery_notes_battery_increased`
+**Entités principales :**
+- Événement `battery_notes_battery_increased` (intégration Battery Notes)
+- `script.notification_ha` : envoi de la notification

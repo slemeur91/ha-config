@@ -1,7 +1,7 @@
 alias: Notification des Alertes de défaut des Onduleurs - UPS
 description: |-
   **Statut :** Finalisé
-  **Evolution :** Correction du 11/10/2026 — la branche de l'onduleur réseau Ups notifiait 'Replace battery!' à chaque changement de son code d'état ; elle est désormais filtrée sur les flags anormaux, comme la branche Eaton_Usb.
+  **Evolution :** Aucune
 
   **Déclencheurs :**
   - Changement d'état de `sensor.ups_code_d_etat` (onduleur réseau Ups, code d'état NUT ups.status) — id: ups_reseau

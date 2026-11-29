@@ -10,13 +10,19 @@
 **Statut :** Finalisé | **Evolution :** Aucune
 
 **Déclencheurs :**
-- Toutes les heures (time_pattern)
+- Toutes les heures pile (time_pattern)
 
-**Conditions :** Après 10h30
+**Conditions :**
+- Après 10h30 seulement (jusqu'à minuit exclu) : les annonces ont donc lieu de 11h à 23h
 
 **Fonctionnement :**
-1. Compose le message vocal selon l'heure (midi, minuit, 1h, 21h, ou formule générique).
-2. Lance `script.notification_vocale`.
+1. Compose un message vocal adapté à l'heure : « Il est midi » à 12h, « Il est une heure » à 13h, « Il est vingt et une heure » à 21h ; sinon « Il est X heure ».
+2. Lance `script.notification_vocale` avec le message.
+
+**Remarque :** un message « Il est minuit » est prévu, mais il n'est jamais annoncé, car la condition « après 10h30 » bloque l'exécution à minuit.
+
+**Entités principales :**
+- `script.notification_vocale` : diffusion du message par Music Assistant (`media_player.enceintes`)
 
 **Entrées utilisées :** Aucune entrée helper.
 
@@ -25,7 +31,7 @@
 ## `automation.notification_de_la_boite_aux_lettres` — Notification de la Boîte aux Lettres
 > [📄 Voir le YAML](../../automations/notification_de_la_boite_aux_lettres.yaml)
 
-**Statut :** En test | **Evolution :** Correction du 11/10/2026 — l'envoi dépendait d'un test sur la variable `message_courrier`, jamais définie ; l'envoi est désormais fait directement dans chaque branche.
+**Statut :** En test | **Evolution :** Aucune
 
 **Convention des capteurs :** les deux contacts sont à `on` au repos (fermé) et passent brièvement à `off` à l'ouverture.
 
@@ -51,16 +57,25 @@
 **Statut :** Finalisé | **Evolution :** Aucune
 
 **Déclencheurs :**
-- Température/luminosité armoire de brassage et grenier
-- Détecteurs d'eau (SdB, Cuisine, Cellier)
-- Serveurs réseau (slm-disk3, slm-disk4, ZappitiNAS, Livebox)
-- Brouillage RF (`binary_sensor.jamming_0_detector`)
-- Détecteurs de fumée (Séjour, Cellier, Étage) — montée et descente
+- Changement de température ou de luminosité dans l'armoire de brassage
+- Changement de luminosité dans le grenier
+- Changement d'état des détecteurs d'eau (SdB, Cuisine, Cellier)
+- Changement d'état des serveurs réseau (slm-disk3, slm-disk4, ZappitiNAS depuis 5 min) et de la connexion Internet de la Livebox
+- Début ou fin de brouillage RF (passage du capteur à `on` ou `off`)
+- Changement d'état des détecteurs de fumée (Séjour, Cellier, Étage) — montée et descente
 
 **Fonctionnement :**
-1. Chaque alerte compose un message via un `input_boolean` garde-fou anti-doublon.
-2. Fuite d'eau → ferme/ouvre automatiquement la vanne d'arrivée d'eau.
-3. Si message → notifie via vocal + mail + SMS.
+1. Chaque déclencheur identifié par son ID compose un message d'alerte spécifique (début ou retour à la normale).
+2. Un `input_boolean` garde-fou évite les doublons pour l'armoire, le grenier, les fuites d'eau, ZappitiNAS, le brouillage RF et la fumée. Il n'y en a pas pour slm-disk3, slm-disk4 et la Livebox : chaque changement reçu envoie un message.
+3. En cas de fuite d'eau → ferme automatiquement la vanne d'arrivée d'eau ; lorsque plus aucun détecteur ne signale de fuite → rouvre la vanne.
+4. Si un message a été composé → envoie simultanément : notification vocale, mail et SMS.
+
+**Entités principales :**
+- `valve.vanne_d_arrivee_d_eau_nodeid_25_switch` : coupure automatique eau
+- `input_boolean.fuite_*`, `input_boolean.temperature_armoire`, `input_boolean.luminosite_armoire`, `input_boolean.luminosite_grenier`, `input_boolean.etat_zapittinas`, `input_boolean.brouillage_reseau`, `input_boolean.detection_fumee` : garde-fous anti-doublon
+- `binary_sensor.*_water_alarm` / `binary_sensor.*_fumee` : capteurs d'alerte
+- `binary_sensor.jamming_0_detector` : détection du brouillage RF
+- `script.notification_vocale`, `script.notification_mail`, `script.notification_sms` : envoi des alertes
 
 **Entrées utilisées :**
 
@@ -84,12 +99,20 @@
 **Statut :** Finalisé | **Evolution :** Aucune
 
 **Déclencheurs :**
-- Changement de `input_select.poubelles` (déclenché par calendrier permanent)
+- Changement de `input_select.poubelles` (déclenché par le calendrier permanent)
+
+**Conditions :**
+- `input_select.domicile` différent de Vacances : en vacances, rien n'est envoyé et le sélecteur n'est pas remis à "Aucune"
 
 **Fonctionnement :**
-1. Compose le message selon l'option (Sortir/Rentrer Marron/Verte/Jaune).
-2. Notification vocale + SMS.
-3. Remet le sélecteur à "Aucune".
+1. Selon l'option sélectionnée (Sortir/Rentrer Marron, Verte ou Jaune), compose le message vocal approprié.
+2. Diffuse la notification vocale et envoie un SMS.
+3. Remet automatiquement le sélecteur à "Aucune" après notification.
+
+**Entités principales :**
+- `input_select.poubelles` : sélecteur d'action poubelle piloté par l'agenda
+- `input_select.domicile` : aucun rappel en mode Vacances
+- `script.notification_vocale` / `script.notification_sms` : envoi du rappel
 
 **Entrées utilisées :**
 
@@ -109,9 +132,9 @@
 - `input_boolean.invites` passe à "off"
 
 **Fonctionnement :**
-1. Invités actifs → désactive `automation.gestion_des_alertes` et `automation.notification_d_ouverture_ou_fermeture_des_fenetres`.
-2. Fin mode invités → réactive ces deux automatisations.
+1. Si invités passe à on → désactive `automation.gestion_des_alertes` (Notification des Alertes) et `automation.notification_d_ouverture_ou_fermeture_des_fenetres`.
+2. Si invités passe à off → réactive ces deux mêmes automatisations.
 
 **Entités principales :**
-- `input_boolean.invites` : déclencheur mode invités
-- `automation.gestion_des_alertes`, `automation.notification_d_ouverture_ou_fermeture_des_fenetres` : cibles
+- `input_boolean.invites` : déclencheur
+- `automation.gestion_des_alertes`, `automation.notification_d_ouverture_ou_fermeture_des_fenetres` : cibles activées/désactivées

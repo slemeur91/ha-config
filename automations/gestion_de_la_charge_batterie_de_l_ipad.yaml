@@ -1,20 +1,18 @@
 alias: Gestion de la charge batterie de l'iPad
 description: |-
-  **Statut :** En cours — inopérante en l'état, en attente d'une nouvelle prise pilotée pour l'iPad
-  **Evolution :** Prise en compte du capteur batterie (en fonction de l'application kiosk) pour affiner le pilotage de la charge. Les actions d'extinction et d'allumage de la prise sont à saisir à l'arrivée de la nouvelle prise : les blocs `if`/`then` des deux branches sont actuellement vides.
+  **Statut :** Finalisé
+  **Evolution :** Prise en compte du capteur batterie (en fonction de l'application kiosk) pour affiner le pilotage de la charge
 
   **Déclencheurs :**
   - Le 1er de chaque mois à 1h00 (déclencheur template, aucun déclenchement les autres jours) — id: monthly
   - `sensor.ipad_battery_level` passe sous 20% — id: low
 
-  **Fonctionnement prévu :**
-  1. Le 1er du mois à 1h00 → éteindre la prise de l'iPad (si elle est allumée), pour forcer un cycle de décharge/recharge mensuel.
-  2. Batterie < 20% → allumer la prise de l'iPad (si elle n'est pas déjà allumée).
-
-  **État réel :** les deux branches ne contiennent aucune condition ni aucune action ; l'automatisation se déclenche mais ne pilote aucune prise.
+  **Fonctionnement :**
+  1. Le 1er du mois à 1h00 → éteint la prise de l'iPad si elle est allumée, pour forcer un cycle de décharge/recharge mensuel.
+  2. Batterie < 20% → allume la prise de l'iPad si elle est éteinte.
 
   **Entités principales :**
-  - Prise de l'iPad : à définir (nouvelle prise en attente)
+  - `switch.adaptateur_ipad_left` : prise de l'iPad
   - `sensor.ipad_battery_level` : niveau de batterie de l'iPad
 triggers:
   - trigger: template
@@ -33,15 +31,35 @@ actions:
             id: monthly
         sequence:
           - note: 'Coupure mensuelle : n''éteint que si la prise est actuellement allumée'
-            if: []
-            then: []
+            if:
+              - condition: switch.is_on
+                target:
+                  entity_id: switch.adaptateur_ipad_left
+                options:
+                  behavior: any
+                  for: 00:00:00
+            then:
+              - action: switch.turn_off
+                metadata: {}
+                target:
+                  entity_id: switch.adaptateur_ipad_left
+                data: {}
       - conditions:
           - condition: trigger
             id: low
         sequence:
           - if:
-              - condition: not
-                conditions: []
-            then: []
+              - condition: switch.is_off
+                target:
+                  entity_id: switch.adaptateur_ipad_left
+                options:
+                  behavior: any
+                  for: 00:00:00
+            then:
+              - action: switch.turn_on
+                metadata: {}
+                target:
+                  entity_id: switch.adaptateur_ipad_left
+                data: {}
             note: N'allume que si la prise n'est pas déjà allumée
 mode: single

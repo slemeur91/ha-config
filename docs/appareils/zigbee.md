@@ -1,4 +1,4 @@
-# Zigbee (24 appareils)
+# Zigbee (26 appareils)
 
 [← Retour README](../../README.md)
 
@@ -12,6 +12,14 @@
 | 1 | UseeLink | 4 gang switch with USB | Multiprise du Salon droite | Salon | — |
 | 2 | Shelly | Power strip 4 Gen4 | Multiprise du Séjour, Multiprise de la Salle de bain | Séjour, Salle de bain | [📄 Manuel](<../hardware/Shelly Power Strip Gen4 multilingual printed user and safety guide.pdf>) |
 | 1 | SONOFF | S60ZBTPF Zigbee smart plug | Prise du Lave Vaisselle | Cuisine | — |
+
+### Adaptateur (1 appareil)
+
+| Nb | Fabricant | Modèle | Nom HA | Localisation | Documentation |
+|---|---|---|---|---|---|
+| 1 | Tuya | TS0003 — 3 gang switch | Adaptateur iPad | Cuisine | — |
+
+> Trois sorties : `switch.adaptateur_ipad_left`, `switch.adaptateur_ipad_center` et `switch.adaptateur_ipad_right`. La sortie `left` pilote la charge de l'iPad, voir [Gestion de la Charge Batterie de l'iPad](../automations/batteries.md). Les deux autres ne sont utilisées par aucune automatisation ni aucun script.
 
 ### Contacteurs DIN (3 appareils)
 
@@ -34,6 +42,16 @@
 | Nb | Fabricant | Modèle | Description | Localisation | Documentation |
 |---|---|---|---|---|---|
 | 1 | Aqara | P100 Multi-state sensor | Capteur boîte aux lettres (posture/contact) | Extérieur | [📄 Manuel](../hardware/Multi-State_Sensor_P100_User_Manual_FR.pdf) |
+
+### Station météo (1 appareil)
+
+| Nb | Fabricant | Modèle | Nom HA | Localisation | Documentation |
+|---|---|---|---|---|---|
+| 1 | Shelly | WS90 — Weather station | Station Météo | Météo | — |
+
+> Mesures : température, humidité, pression atmosphérique, éclairement, indice UV, vent (vitesse, rafales, direction) et pluie (détection, cumul, intensité), sous la forme `sensor.station_meteo_*` et `binary_sensor.station_meteo_rain_status`.
+> Valeurs dérivées : point de rosée, refroidissement éolien, humidex, température ressentie, stress thermique, tendance de la pression et conditions météo.
+> Alimentation : niveau de batterie, tension et tension du condensateur.
 
 ### Capteurs divers (2 appareils)
 

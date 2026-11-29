@@ -1,9 +1,9 @@
 alias: Allumer/Éteindre Apple TV du Salon
 description: |-
-  **Statut :** Finalisé — plus appelé par 'Gestion de la HiFi'
+  **Statut :** Finalisé
   **Evolution :** Aucune
 
-  **Rôle :** Allume ou éteint l'Apple TV du Salon en fiabilisant la commande (rechargement de l'intégration puis vérification de l'état atteint). Dans 'Gestion de la HiFi', l'appel à ce script est actuellement désactivé au profit d'un `media_player.turn_on` / `turn_off` direct ; le script reste disponible pour un appel manuel.
+  **Rôle :** Allume ou éteint l'Apple TV du Salon en fiabilisant la commande (rechargement de l'intégration puis vérification de l'état atteint). Aucun script ni automatisation ne l'appelle : 'Gestion de la HiFi' pilote l'Apple TV directement (`media_player.turn_on` / `turn_off`) ; le script reste disponible pour un appel manuel.
 
   **Paramètres :**
   - action : 'on' ou 'off'

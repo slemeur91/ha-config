@@ -1,7 +1,7 @@
 alias: Gestion du Bouton Hue de l'Entrée
 description: |-
-  **Statut :** Finalisé
-  **Evolution :** En cours d'affectation des actions
+  **Statut :** En cours
+  **Evolution :** Affecter des actions aux boutons et à la molette
 
   **Déclencheurs :**
   - Appui sur les 4 boutons du Tap Dial côté Entrée (événements Hue)

@@ -1,12 +1,17 @@
 alias: Entrées à conserver
 description: |-
-  **Rôle :** script de référencement uniquement. Il ne fait rien : la première action arrête la séquence.
+  **Statut :** Finalisé
+  **Evolution :** Aucune
 
-  Les actions suivantes ne servent qu'à référencer les entrées (helpers) à conserver, afin qu'elles n'apparaissent pas comme inutilisées alors qu'elles sont utilisées en dehors des automatisations et scripts.
+  **Rôle :** script de référencement uniquement, sans aucun effet. Il référence les entrées (helpers) à conserver, afin qu'elles n'apparaissent pas comme inutilisées alors qu'elles servent en dehors des automatisations et scripts.
 
-  **Entrées référencées :**
-  - Tarifs manuels de consommation, utilisés par le panneau Énergie : `input_number.prix_manuel_du_kwh_elec`, `input_number.prix_manuel_du_kwh_gaz`, `input_number.prix_manuel_du_m3_eau` (valeurs relevées à la création du script)
-  - Entrées de volets, utilisées par l'intégration CoverAutomatic : `input_boolean.seul_a_la_maison`, `input_boolean.invites`,
+  **Fonctionnement :**
+  1. La première action arrête la séquence : les actions suivantes ne sont jamais exécutées.
+  2. Ces actions ne servent qu'à référencer les 5 entrées ci-dessous.
+
+  **Entités principales :**
+  - `input_number.prix_manuel_du_kwh_elec`, `input_number.prix_manuel_du_kwh_gaz`, `input_number.prix_manuel_du_m3_eau` : tarifs manuels de consommation, utilisés par le panneau Énergie (valeurs relevées à la création du script)
+  - `input_boolean.seul_a_la_maison`, `input_boolean.invites` : utilisées par l'intégration CoverAutomatic, et aussi par des automatisations
 sequence:
   - stop: 'Script de référencement uniquement : aucune action exécutée.'
   - action: input_number.set_value

@@ -7,14 +7,15 @@ description: |-
   - `binary_sensor.boitier` passe à ON (sabotage du boîtier d'alarme)
   - Fin de `timer.alarme_sabotage`
 
-  **Condition :** l'alarme ne doit pas être désarmée (aucune action si elle l'est).
+  **Conditions :**
+  - L'alarme ne doit pas être désarmée (aucune action si elle l'est).
 
   **Fonctionnement :**
   1. Sabotage initial → remet le compteur à zéro, envoie vocal + mail + SMS, démarre l'enregistrement des caméras 1/2/4, lance `script.notification_snapshot_des_cameras`, démarre le timer pour 1 minute.
   2. Timer terminé et compteur ≤ 8 → incrémente le compteur, envoie de nouveaux snapshots, relance le timer pour 1 minute.
   3. Timer terminé et compteur > 8, ou alarme revenue en armé → snapshot final, notifications de fin, arrêt de l'enregistrement des caméras 1/2/4 si l'alarme est en mode nuit.
 
-  **Cycle de répétition (corrigé le 11/10/2026) :** le sabotage initial démarre `timer.alarme_sabotage` pour 1 minute ; chaque fin de timer envoie un snapshot et relance le timer, soit un snapshot par minute pendant 10 minutes (11 mails au total, snapshot initial et final compris), puis les notifications de fin. Le cycle s'arrête plus tôt, dès la première fin de timer, si la centrale est à l'état armé (et non déclenché). Mode `restart` : un nouveau sabotage pendant le cycle le reprend à zéro.
+  **Cycle de répétition :** le sabotage initial démarre `timer.alarme_sabotage` pour 1 minute ; chaque fin de timer envoie un snapshot et relance le timer, soit un snapshot par minute pendant 10 minutes (11 mails au total, snapshot initial et final compris), puis les notifications de fin. Le cycle s'arrête plus tôt, dès la première fin de timer, si la centrale est à l'état armé (et non déclenché). Mode `restart` : un nouveau sabotage pendant le cycle le reprend à zéro.
 
   **Entités principales :**
   - `counter.compteur_sabotage` : comptage des cycles (environ 10 min)

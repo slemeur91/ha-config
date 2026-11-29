@@ -5,7 +5,7 @@ description: |-
 
   **Déclencheurs :**
   - Lever et coucher du soleil
-  - Température extérieure franchit un seuil (< 7°C ou > 20°C)
+  - Température extérieure franchit un seuil (< 7°C ou > 23°C)
   - Changement de l'indice UV ou de la condition météo journalière
 
   **Fonctionnement :**

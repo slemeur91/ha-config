@@ -1,25 +1,27 @@
 alias: Gestion du Réveil
 description: |-
   **Statut :** Finalisé
-  **Evolution :** mode `queued` (au lieu de `restart`) : un appel standard simultané ne peut plus interrompre un réveil exceptionnel en cours.
-  Précédente : réveil exceptionnel : champ `exceptionnel` ; si `input_boolean.reveil_exceptionnel` est à on, l'appel standard (agenda local, sans `exceptionnel`) s'arrête, seul l'appel de l'automatisation « Gestion d'un Réveil exceptionnel » (exceptionnel = vrai) réveille.
-  Précédente : ajout d'une condition en tête : rien n'est exécuté si `alarm_control_panel.alarme` est armée en mode absent (`armed_away`).
+  **Evolution :** Aucune
 
-  **Rôle :** Déclenche le réveil musical SONOS et envoie un mail de confirmation.
+  **Rôle :** Déclenche le réveil musical sur les enceintes (automatisation « Gestion des enceintes ») et envoie un mail de confirmation.
+
+  **Paramètres :**
+  - exceptionnel (facultatif, faux par défaut) : vrai quand l'appel vient de l'automatisation « Gestion d'un Réveil exceptionnel »
 
   **Fonctionnement :**
-  0. Si l'alarme est armée en mode absent → arrêt, rien n'est fait.
-  0bis. Si `input_boolean.reveil_exceptionnel` est à on et que l'appel n'est pas exceptionnel → arrêt (réveil standard remplacé).
-  1. Si input_select.sonos_action est déjà en REVEIL → déclenche directement l'automation SONOS.
-  2. Sinon → positionne l'action sur REVEIL (ce qui déclenchera l'automation via trigger).
-  3. Envoie un mail d'information "Réveil" (ou "Réveil exceptionnel").
+  1. Si l'alarme est armée en mode absent (`armed_away`) → arrêt : ni musique, ni mail.
+  2. Si `input_boolean.reveil_exceptionnel` est à on et que l'appel n'est pas exceptionnel → arrêt (réveil standard remplacé).
+  3. Si `input_select.sonos_action` est déjà en REVEIL → déclenche directement « Gestion des enceintes ». Sinon → positionne l'action sur REVEIL, ce qui déclenche cette automatisation.
+  4. Envoie un mail d'information "Réveil" (ou "Réveil exceptionnel").
+
+  **Remarque :** en mode `queued`, un appel standard simultané ne peut pas interrompre un réveil exceptionnel en cours.
 
   **Entités principales :**
-  - input_select.sonos_action : sélecteur d'action SONOS
-  - automation.gestion_des_enceintes : automatisation déclenchée
-  - script.notification_mail : envoi du mail
-  - input_boolean.reveil_exceptionnel : réveil standard remplacé aujourd'hui
-  - alarm_control_panel.alarme : alarme (absent = pas de réveil)
+  - `input_select.sonos_action` : sélecteur d'action des enceintes
+  - `automation.gestion_des_enceintes` : automatisation déclenchée
+  - `script.notification_mail` : envoi du mail
+  - `input_boolean.reveil_exceptionnel` : réveil standard remplacé aujourd'hui
+  - `alarm_control_panel.alarme` : alarme (absent = pas de réveil)
 fields:
   exceptionnel:
     name: Réveil exceptionnel

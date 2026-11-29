@@ -1,7 +1,7 @@
 alias: Gestion de la Lumière du WC du RDC
 description: |-
   **Statut :** Finalisé
-  **Evolution :** Durée minimale d'allumage de 30 s (2026-10-25)
+  **Evolution :** Aucune
 
   **Déclencheurs :**
   - Présence détectée / plus détectée sur `binary_sensor.presence_dans_le_wc_du_rdc_presence`

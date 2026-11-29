@@ -10,7 +10,10 @@ description: |-
   1. Présent → lance les SONOS en mode ON (sauf s'ils sont en REVEIL), arrête la climatisation (`input_button.climatisation_stop`), éteint la prise de l'entrée, allume les prises habituelles (hotte, four, alimentation Apple, terrasse).
   2. Réveil → déverrouille la serrure du garage, allume escalier/palier/cuisine/séjour s'il fait encore sombre (jusqu'à 30 min après le lever du soleil), allume les prises habituelles + purificateur + ventilateur + machine à café, éteint la prise de l'entrée, arrête la climatisation.
   3. Arrivée → déverrouille la serrure du garage, allume l'entrée si période sombre, allume les prises purificateur + ventilateur, puis bascule en mode Présent.
-  4. Extinction / Couché → éteint la HiFi, verrouille les deux serrures, éteint les lumières et prises non essentielles (garage, bureau, Apple, terrasse, hotte, four, TV suite parentale) ; les lumières des pièces de vie ne sont éteintes que si l'alarme est armée (absent) ou si la pièce est notée Absent.
+  4. Extinction / Couché → éteint la HiFi, verrouille les deux serrures, éteint les lumières et prises non essentielles (garage, bureau, Apple, terrasse, hotte, four, TV suite parentale). Les lumières des autres pièces sont éteintes selon les règles suivantes :
+     - Séjour et salon : alarme armée (absent), ou `input_boolean.seul_a_la_maison` actif, ou salon noté Absent.
+     - Suite parentale : alarme armée (absent) ET (suite parentale notée Absent ou `input_boolean.seul_a_la_maison` actif).
+     - Bureau, chambre : alarme armée (absent) ou pièce notée Absent.
      - Alarme armée (absent) : éteint en plus les lumières de circulation et des salles d'eau, ouvre le store pergola s'il n'est pas complètement ouvert, coupe les prises purificateur/ventilateur si aucune purification n'est en cours.
      - Couché : allume les veilleuses (entrée, escalier, palier, suite parentale) avant 02:00 ou après le coucher du soleil, allume la prise de l'entrée, lance les SONOS en mode COUCHE puis remonte le volume suite parentale + salle d'eau après 10 s.
 
@@ -18,6 +21,7 @@ description: |-
   - `input_select.presence_action` : commande entrante (alimentée par `Gestion de l'Alarme`)
   - `lock.serrure_de_l_entree` / `lock.serrure_du_garage` : verrouillage automatique
   - `input_select.sonos_action` / `input_select.hifi_action` : coordination AV
+  - `input_boolean.seul_a_la_maison` et `input_select.presence_salon` / `presence_suite_parentale` / `presence_bureau` / `presence_chambre` : choix des lumières à éteindre
   - `input_button.climatisation_stop` : arrêt de la climatisation
   - `cover.store_pergola` : ouverture automatique en cas d'absence
   - `switch.machine_a_cafe_100_automatique` : démarrage café au réveil

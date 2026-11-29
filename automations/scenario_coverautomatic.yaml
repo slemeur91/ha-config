@@ -1,8 +1,7 @@
 alias: Scénario coverAutomatic
 description: |-
   **Statut :** Finalisé
-  **Evolution :** Le scénario `vacation` n'est plus choisi pour une simple sortie : il faut l'alarme armée en mode absent ET une vraie absence (domicile Vacances, agenda Absent via `input_select.calendrier_action`, ou plus de 250 km via `binary_sensor.maison_absence_longue`). Ajout des déclencheurs correspondants. Volontairement indépendant de `input_boolean.chauffage_horsgel` (actif aussi l'été / > 22 °C).
-  Précédente : `vacation` dès que domicile Absent ou Vacances ET alarme armée en mode absent ; Ajout du déclencheur `alarm_control_panel.alarme` ; mode `restart` (armement de l'alarme puis changement du domicile rapprochés).
+  **Evolution :** Aucune
 
   **Déclencheurs :**
   - Changement de `input_select.volets_mode` (Eté / Hiver)
@@ -17,7 +16,7 @@ description: |-
   2. Sinon, volets en mode Eté → scénario `summer`.
   3. Sinon, volets en mode Hiver → scénario `winter`.
 
-  **Remarque :** seul le sélecteur de scénario du volet de la cuisine est piloté ici ; au retour, le désarmement de l'alarme et le passage du domicile à Présent relancent l'évaluation et rétablissent le scénario saisonnier.
+  **Remarque :** seul le sélecteur de scénario du volet de la cuisine est piloté ici ; au retour, le désarmement de l'alarme et le passage du domicile à Présent relancent l'évaluation et rétablissent le scénario saisonnier. Une simple sortie ne suffit pas pour passer en `vacation`. Cette automatisation est volontairement indépendante de `input_boolean.chauffage_horsgel`, qui est aussi actif l'été ou au-dessus de 22 °C. Le mode `restart` tient compte d'un armement de l'alarme et d'un changement du domicile rapprochés.
 
   **Entités principales :**
   - `input_select.volets_mode` : mode saisonnier des volets

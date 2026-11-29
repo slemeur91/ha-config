@@ -28,6 +28,8 @@ La musique d'ambiance, le réveil et le coucher passent par **Music Assistant** 
 
 **Cas du Garage :** l'enceinte du Garage est elle aussi pilotée par Music Assistant (`media_player.garage_3`), mais elle ne peut pas être intégrée au groupe, probablement à cause de la couche Sonos. Elle reçoit donc la radio séparément, sans synchronisation avec les autres pièces. Elle est arrêtée à chaque changement de mode, sauf au réveil. En mode ON, elle est lancée en plus du groupe si l'écran du bureau est allumé (télétravail) ; `Gestion du poste de télétravail` la lance et l'arrête aussi au début et à la fin de la session de télétravail. Elle reçoit les annonces vocales, elles aussi via Music Assistant mais séparément du groupe, seulement si elle est en lecture.
 
+**Retour au domicile :** les prises des enceintes coupées pendant l'absence sont rallumées par [`Gestion emplacement Sylvain Domicile/Absent`](presence.md). Elle attend que le Salon et la Suite parentale répondent côté Sonos (5 min au plus), puis recharge l'intégration Sonos de Music Assistant (`rest_command.ma_recharger_sonos`), qui peut sinon mettre des heures à retrouver les enceintes.
+
 ### Qui déclenche quoi
 
 ```
@@ -63,7 +65,7 @@ Boutons Hue, télécommande HiFi, input_button.sonos ──► sonos_action (man
 2. Action ON → s'arrête sans rien faire avant 10:30 (et selon présence salon/bureau la nuit) ; sinon, si l'iPhone de Sylvain est au domicile, sélectionne la source BluRay et passe en SOURCE ; sinon attend 1 min et réessaie une fois.
 3. Action SOURCE → notification vocale, puis en parallèle : SONOS OFF, allumage du Zappiti ou de slm-media4 selon la source, TV sur HDMI3, ampli Rotel (`script.allumer_eteindre_amplificateur_rotel`, action on), Apple TV (`media_player.turn_on` direct), lumière du salon à partir de 30 min avant le coucher du soleil, synchronisation des lumières de la Sync Box sur la sortie HDMI 4. Enfin `input_select.hifi` prend la valeur de la source.
 
-**Remarque :** l'appel groupé à `script.allumer_eteindre_apple_tv_salon` est désactivé dans les deux branches ; l'Apple TV est pilotée directement via `media_player.apple_tv_du_salon`.
+**Remarque :** l'Apple TV est pilotée directement via `media_player.apple_tv_du_salon`, sans passer par `script.allumer_eteindre_apple_tv_salon`.
 
 **Entités principales :**
 - `input_select.hifi` : état courant de la HiFi
@@ -97,13 +99,18 @@ Boutons Hue, télécommande HiFi, input_button.sonos ──► sonos_action (man
 **Statut :** Finalisé | **Evolution :** Aucune
 
 **Déclencheurs :**
-- Changement des capteurs de scène Z-Wave (boutons 1 à 4)
+- Changement d'état des capteurs de scène de la télécommande Z-Wave (boutons 1 à 4)
 
 **Fonctionnement :**
-- Bouton 1 (court) → Source BluRay / HiFi SOURCE
-- Bouton 2 (court) → SONOS ON
-- Bouton 3 (court) → HiFi OFF
-- Bouton 4 (court) → SONOS OFF
+1. Bouton 1 appui court (valeur 0) → sélectionne la source BluRay et déclenche la HiFi en mode SOURCE.
+2. Bouton 2 appui court → lance les SONOS en mode ON.
+3. Bouton 3 appui court → éteint la HiFi (action OFF).
+4. Bouton 4 appui court → éteint les SONOS (action OFF).
+(Les valeurs 1, 2, 3 de chaque bouton ne sont pas encore affectées.)
+
+**Entités principales :**
+- `sensor.telecommande_du_salon_nodeid_21_scene_state_scene_00*` : capteurs scène Z-Wave
+- `input_select.hifi_action` / `input_select.sonos_action` : coordination AV
 
 **Entrées utilisées :**
 
@@ -118,20 +125,42 @@ Boutons Hue, télécommande HiFi, input_button.sonos ──► sonos_action (man
 ## `automation.gestion_des_enceintes` — Gestion des enceintes
 > [📄 Voir le YAML](../../automations/gestion_des_enceintes.yaml)
 
-**Statut :** En test | **Evolution :** Remplace « Gestion des SONOS » et les scripts « SONOS Radio sur … »
+**Statut :** En test | **Evolution :** Aucune
 
-Un seul groupe Music Assistant à membres dynamiques, `media_player.enceintes`, rempli selon le mode. Au repos, il ne contient que le Salon.
-- ON → Salon, Voltage ; Garage aussi sur Voltage si l'écran du bureau est allumé (télétravail)
-- COUCHE → Suite parentale + Salle d'eau, Voltage entre 4h et 20h30, sinon Évasion FM, timer 90 min
-- REVEIL → Salon + Suite parentale + Salle d'eau, Voltage ; timer 80 min (TéléTravail) / 135 min. Le Garage n'est pas touché par le réveil
-- OFF → arrêt, le groupe revient au Salon seul
+**Principe :** un seul groupe Music Assistant à membres dynamiques, `media_player.enceintes`, rempli selon le mode. Au repos, il ne contient que le Salon.
 
-**Déclencheurs :** `input_select.sonos_action`, fin de `timer.sonos_timer`, `input_button.sonos`.
+**Déclencheurs :**
+- Changement de `input_select.sonos_action` (ON / OFF / COUCHE / REVEIL)
+- Fin de `timer.sonos_timer` — id: Sonos_Timer
+- Appui sur `input_button.sonos`
 
-**Fonctionnement :** à chaque changement de mode : arrêt de la lecture, remise de TOUTES les enceintes à leur volume par défaut (base `input_number.volume_sonos_base` ; Garage -0.04 ; Salon et Suite parentale +0.01 ; Salle d'eau et Salle de bain = base) avec sourdine désactivée, composition du groupe (ajout des enceintes voulues, pause de 2 s, puis retrait des autres), lancement de la radio sur le groupe avec une nouvelle tentative après 5 s.
+**Conditions (par branche) :**
+- COUCHE et REVEIL sont ignorés si l'iPhone de Sylvain est absent (`not_home`). ON et OFF ne dépendent pas de l'iPhone.
 
-**Garage :** piloté par Music Assistant (`media_player.garage_3`), mais il ne peut pas être intégré au groupe, probablement à cause de la couche Sonos. Il reçoit donc la radio séparément, sans synchronisation avec les autres pièces. Il est arrêté à chaque changement de mode (sauf REVEIL, qui ne le touche pas).
+**Fonctionnement :**
+1. À chaque déclenchement, annule `timer.sonos_timer` s'il est actif.
+2. Fin du timer → si l'état est COUCHE ou REVEIL, applique l'action différée : OFF après COUCHE, ON après REVEIL.
+3. ON → Salon, Voltage ; Garage aussi sur Voltage si l'écran du bureau est allumé (télétravail).
+4. OFF → arrêt, le groupe revient au Salon seul ; aucune radio n'est lancée.
+5. COUCHE → Suite parentale + Salle d'eau, Voltage entre 4h et 20h30, sinon Évasion FM ; timer de 90 min.
+6. REVEIL → Salon + Suite parentale + Salle d'eau, Voltage ; timer de 80 min (TéléTravail) ou 135 min. Si l'état est déjà REVEIL, seul le timer est relancé : l'arrêt, les volumes, le groupe et la radio ne sont pas modifiés.
+
+**Déroulement commun :**
+- Arrête la lecture, remet les enceintes à leur volume par défaut (base `input_number.volume_sonos_base` ; Garage -0.04 ; Salon et Suite parentale +0.01 ; Salle d'eau et Salle de bain = base) et désactive leur sourdine. REVEIL ne touche pas au Garage.
+- Compose le groupe : ajout des enceintes voulues, pause de 2 s, puis retrait des autres.
+- Pour ON, COUCHE et REVEIL, lance la radio sur le groupe, avec une nouvelle tentative après 5 s.
+
+**Garage :** piloté par Music Assistant (`media_player.garage_3`), mais il ne peut pas être intégré au groupe, probablement à cause de la couche Sonos. Il reçoit donc la radio séparément, sans synchronisation avec les autres pièces. ON, OFF et COUCHE l'arrêtent ; REVEIL ne le touche pas.
 
 **Prérequis :** les enceintes ne doivent appartenir à aucun autre groupe Music Assistant, sinon le retrait (`media_player.unjoin`) est redirigé vers cet autre groupe.
 
-**Entités principales :** `media_player.enceintes`, `media_player.salon_3`, `media_player.garage_3` (hors groupe), `media_player.suite_parentale_3`, `media_player.salle_d_eau_3`, `media_player.salle_de_bain_3`, `input_select.sonos`, `input_select.sonos_action`, `input_select.sonos_delay_action`, `input_select.calendrier`, `input_number.volume_sonos_base`, `timer.sonos_timer`, `device_tracker.iphone_de_sylvain_le_meur`
+**Entités principales :**
+- `media_player.enceintes` : groupe Music Assistant
+- `media_player.salon_3`, `media_player.suite_parentale_3`, `media_player.salle_d_eau_3`, `media_player.salle_de_bain_3` : enceintes du groupe
+- `media_player.garage_3` : Garage (hors groupe)
+- `input_select.sonos_action` / `input_select.sonos` : action demandée et état courant
+- `input_select.sonos_delay_action`, `timer.sonos_timer` : action différée
+- `input_number.volume_sonos_base` : volume de base
+- `input_select.calendrier` : durée du timer de réveil
+- `switch.bureau_multiprise_du_bureau_4_moniteur` : écran du bureau (télétravail)
+- `device_tracker.iphone_de_sylvain_le_meur` : présence pour COUCHE et REVEIL

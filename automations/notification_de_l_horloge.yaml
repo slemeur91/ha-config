@@ -7,14 +7,16 @@ description: |-
   - Toutes les heures pile (time_pattern)
 
   **Conditions :**
-  - Après 10h30 seulement
+  - Après 10h30 seulement (jusqu'à minuit exclu) : les annonces ont donc lieu de 11h à 23h
 
   **Fonctionnement :**
-  1. Compose un message vocal adapté à l'heure (midi, minuit, 1h, 21h ; sinon formule générique).
+  1. Compose un message vocal adapté à l'heure : « Il est midi » à 12h, « Il est une heure » à 13h, « Il est vingt et une heure » à 21h ; sinon « Il est X heure ».
   2. Lance `script.notification_vocale` avec le message.
 
+  **Remarque :** un message « Il est minuit » est prévu, mais il n'est jamais annoncé, car la condition « après 10h30 » bloque l'exécution à minuit.
+
   **Entités principales :**
-  - `script.notification_vocale` : diffusion du message sur les enceintes SONOS actives
+  - `script.notification_vocale` : diffusion du message par Music Assistant (`media_player.enceintes`)
 triggers:
   - hours: '*'
     minutes: '00'

@@ -1,7 +1,7 @@
 alias: Notification de la Boîte aux Lettres
 description: |-
   **Statut :** En test
-  **Evolution :** Correction du 11/10/2026 — l'envoi dépendait d'un test sur la variable `message_courrier`, jamais définie ; l'envoi est désormais fait directement dans chaque branche.
+  **Evolution :** Aucune
 
   **Convention des capteurs :** les deux contacts sont à `on` au repos (fermé) et passent brièvement à `off` à l'ouverture.
 

@@ -7,10 +7,10 @@
 | Élément | Valeur |
 |---|---|
 | Version HA | 2026.x.x |
-| Entités totales | 3 163 |
+| Entités totales | 3 327 |
 | Domaines (types d'entités) | 47 |
 | Zones / Pièces | 23 |
-| Appareils connectés | **194** |
+| Appareils connectés | **196** |
 | Automatisations | **69** |
 | Scripts | **21** |
 | Entrées (helpers) | **180** — [détail par catégorie](docs/entrees.md) |
@@ -34,12 +34,12 @@
 
 ---
 
-### 🔌 Appareils par technologie (194)
+### 🔌 Appareils par technologie (196)
 
 | Technologie | Appareils | Mode | Détail |
 |---|---|---|---|
 | Z-Wave | **22** | ✅ Local | [→ Détail](docs/appareils/zwave.md) |
-| Zigbee | **24** | ✅ Local | [→ Détail](docs/appareils/zigbee.md) |
+| Zigbee | **26** | ✅ Local | [→ Détail](docs/appareils/zigbee.md) |
 | EnOcean | **4** | ✅ Local | [→ Détail](docs/appareils/enocean.md) |
 | Intégrations (WiFi, Ethernet RJ45 & Autres) | **143** | ✅ Local + ☁️ Cloud | [→ Détail](docs/appareils/integrations.md) |
 | Thread / Matter | **1** | ✅ Local | [→ Détail](docs/appareils/matter.md) |
@@ -120,10 +120,10 @@
 |---|---|---|
 | Correction de l'Onduleur | `automation.correction_de_l_onduleur` | Redémarre l'add-on NUT si l'onduleur est indisponible |
 | Correction du Mi Air Purifier | `automation.correction_du_mi_air_purifier` | Cycle d'alimentation du purificateur si indisponible |
-| Corrections des Appareils EcoFlow | `automation.corrections_des_appareils_ecoflow` | Redémarre les intégrations EcoFlow si hors ligne |
+| Corrections des Appareils EcoFlow | `automation.corrections_des_appareils_ecoflow` | Désactive puis réactive les appareils EcoFlow hors ligne |
 | KLF200 - Filet de sécurité de la prise | `automation.klf200_filet_de_securite_de_la_prise` | Rallume la prise du KLF200 si elle reste éteinte 5 mn, puis recharge l'intégration Velux |
-| KLF200 - Redémarrage de la passerelle à l'arrêt de HA | `automation.klf200_redemarrage_de_la_passerelle_a_l_arret_de_ha` | Redémarre la passerelle KLF200 à l'arrêt de HA *(désactivée, en validation)* |
-| KLF200 - Surveillance et réparation graduée | `automation.klf200_surveillance_et_reparation_graduee` | Détecte les défauts KLF200 et répare par étapes : rechargement, redémarrage, coupure de la prise *(désactivée, en validation)* |
+| KLF200 - Redémarrage de la passerelle à l'arrêt de HA | `automation.klf200_redemarrage_de_la_passerelle_a_l_arret_de_ha` | Redémarre la passerelle KLF200 à l'arrêt de HA |
+| KLF200 - Surveillance et réparation graduée | `automation.klf200_surveillance_et_reparation_graduee` | Détecte les défauts KLF200 et répare par étapes : rechargement de l'intégration, puis coupures de la prise suivies de rechargements |
 | Maintien des Prises et Appareils allumés | `automation.maintien_des_prises_et_appareils_allumes` | Garde les prises critiques allumées et surveille les serveurs |
 | MAJ Auto Prises LL/SL (Zigbee2MQTT) | `automation.maj_auto_prises_ll_sl_zigbee2mqtt` | Force la relecture de la puissance des multiprises lave-linge/sèche-linge (contournement Zigbee2MQTT) |
 | Rechargement de l'intégration LocalTuya | `automation.rechargement_de_l_integration_localtuya` | Recharge LocalTuya 4 min après le démarrage de HA |
@@ -167,7 +167,7 @@
 #### Notifications
 | Alias | Entity ID | Résumé |
 |---|---|---|
-| Notification de l'Horloge | `automation.notification_de_l_horloge` | Annonce vocale de l'heure toutes les heures |
+| Notification de l'Horloge | `automation.notification_de_l_horloge` | Annonce vocale de l'heure, de 11h à 23h |
 | Notification de la Boîte aux Lettres | `automation.notification_de_la_boite_aux_lettres` | Détecte dépôt courrier/colis via capteur P100 |
 | Notification des Alertes | `automation.gestion_des_alertes` | Détecte et notifie fuites, fumées, serveurs, brouillage |
 | Notification des Poubelles | `automation.notification_des_poubelles` | Rappels vocaux et SMS pour sortir/rentrer les poubelles |
@@ -184,7 +184,7 @@
 |---|---|---|
 | Gestion de la Présence dans les Pièces | `automation.gestion_de_la_presence_dans_les_pieces` | Met à jour la présence par pièce via capteurs Aqara FP2 |
 | Gestion du Domicile en fonction de la Présence | `automation.gestion_du_domicile_en_fonction_de_la_presence` | Actions selon la présence (Réveil/Arrivée/Couché/Extinction) |
-| Gestion emplacement Sylvain Domicile/Absent | `automation.gestion_emplacement_sylvain_domicile_absent` | Adapte l'interrogation de l'alarme et coupe/rallume des prises selon la présence de l'iPhone au domicile |
+| Gestion emplacement Sylvain Domicile/Absent | `automation.gestion_emplacement_sylvain_domicile_absent` | Adapte l'interrogation de l'alarme, coupe/rallume des prises selon la présence de l'iPhone et relance Sonos dans Music Assistant au retour |
 
 #### Surveillance HA
 | Alias | Entity ID | Résumé |
@@ -262,7 +262,7 @@
 | Terminal & SSH | — | Accès terminal | [home-assistant/addons](https://github.com/home-assistant/addons/tree/master/ssh) | 🏠 Officiel HA |
 | Z-Wave JS | — | Réseau Z-Wave *(désactivé — remplacé par Z-Wave JS UI)* | [home-assistant/addons](https://github.com/home-assistant/addons/tree/master/zwave_js) | 🏠 Officiel HA |
 | Z-Wave JS UI | 25 | Interface Z-Wave JS complète + publication MQTT | [hassio-addons/addon-zwave-js-ui](https://github.com/hassio-addons/addon-zwave-js-ui) | 📦 Communauté |
-| Zigbee2MQTT | 22 | Réseau Zigbee | [zigbee2mqtt/hassio-zigbee2mqtt](https://github.com/zigbee2mqtt/hassio-zigbee2mqtt) | 📦 Communauté |
+| Zigbee2MQTT | 26 | Réseau Zigbee | [zigbee2mqtt/hassio-zigbee2mqtt](https://github.com/zigbee2mqtt/hassio-zigbee2mqtt) | 📦 Communauté |
 
 ---
 

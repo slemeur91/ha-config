@@ -139,14 +139,17 @@ f=/homebridge/node_modules/homebridge-alexa-smarthome/dist/accessory/thermostat-
 ## `automation.gestion_de_l_integration_daikin_selon_le_contacteur_de_la_climatisation` — Gestion de l'intégration Daikin selon le Contacteur de la Climatisation
 > [📄 Voir le YAML](../../automations/gestion_de_l_integration_daikin_selon_le_contacteur_de_la_climatisation.yaml)
 
+**Statut :** Finalisé | **Evolution :** Aucune
+
 **Déclencheurs :**
 - `switch.contacteur_de_la_climatisation` passe à OFF
 - `switch.contacteur_de_la_climatisation` passe à ON
 - Démarrage de Home Assistant (resynchronisation)
 
-**Fonctionnement :**
-- Contacteur OFF → désactive toutes les entrées de l'intégration Daikin (les unités ne sont plus alimentées, évite les erreurs de connexion).
-- Contacteur ON → réactive toutes les entrées de l'intégration Daikin.
+**Fonctionnement :** l'action dépend de l'état réel du contacteur, et non du déclencheur.
+1. Contacteur OFF → désactive toutes les entrées de l'intégration Daikin (les unités ne sont plus alimentées, évite les erreurs de connexion).
+2. Contacteur ON → réactive toutes les entrées de l'intégration Daikin.
+3. Contacteur indisponible ou inconnu (`unavailable` / `unknown`) → ne fait rien.
 
 **Entités principales :**
 - `switch.contacteur_de_la_climatisation` : alimentation physique de la clim
@@ -164,7 +167,7 @@ f=/homebridge/node_modules/homebridge-alexa-smarthome/dist/accessory/thermostat-
 - Appui sur `input_button.climatisation_stop`
 
 **Fonctionnement :**
-1. Boost : pour chacune des 4 clim (Chambre, Suite parentale, Bureau, Séjour), l'allume si éteinte puis (re)lance le préréglage "boost" (même si déjà en boost), en parallèle.
+1. Boost : pour chacune des 4 clim (Chambre, Suite parentale, Bureau, Séjour), l'allume si elle est éteinte puis (re)lance systématiquement le préréglage "boost" (même si déjà en boost), en parallèle sur les 4.
 2. Stop : éteint chaque clim encore allumée parmi les 4, en parallèle.
 
 **Entités principales :**
@@ -181,9 +184,7 @@ f=/homebridge/node_modules/homebridge-alexa-smarthome/dist/accessory/thermostat-
 **Déclencheurs :**
 - Tout changement de valeur de l'un des 6 capteurs : PM2.5 (moniteur Xiaomi, purificateur Mi Air, Dyson Salon), PM10, VOC et NO2 du Dyson
 
-**Correction du 11/10/2026 :** les déclencheurs étaient des `numeric_state` avec `above: 0`, qui ne s'activaient qu'au passage de 0 à une valeur positive (donc jamais pour le moniteur Xiaomi, le Mi Air et le VOC, qui ne retombent pas à 0). Les seuils sont désormais réévalués à chaque nouvelle mesure.
-
-**Conséquence :** un purificateur allumé à la main alors que l'air est propre est éteint dès la mesure suivante.
+**Conséquence :** les seuils sont réévalués à chaque nouvelle mesure ; un purificateur allumé à la main alors que l'air est propre est éteint dès la mesure suivante.
 
 **Fonctionnement :**
 1. Si seuils de pollution dépassés (PM2.5 > 40, PM10 > 60, VOC > 6 ou NO2 > 6) → allume les purificateurs (Mi Air + Dyson Salon) s'ils sont éteints, active le flag purification.
@@ -205,23 +206,23 @@ f=/homebridge/node_modules/homebridge-alexa-smarthome/dist/accessory/thermostat-
 ## `automation.gestion_du_chauffage_de_l_etage` — Chauffage de l'Étage
 > [📄 Voir le YAML](../../automations/gestion_du_chauffage_de_l_etage.yaml)
 
-**Statut :** Finalisé | **Evolution :** Simplification — la branche « chauffage_action = Absent → HorsGel » est retirée : l'absence est désormais gérée par le HorsGel global (« Gestion du HorsGel », distance > 250 km) et `chauffage_action` ne vaut plus Absent. Sans porte ni velux ouvert, horsgel_etage = false.
-
-Précédente : Robustesse — la commande du switch chaudière est envoyée dès que son état n'est pas déjà celui voulu (« différent de on » / « différent de off ») au lieu d'exiger exactement off / on : un état `unknown` (après redémarrage de HA ou de la passerelle EnOcean) ne bloque plus la commande. Ajout d'un déclencheur au retour du switch chaudière (passage de `unavailable`/`unknown` à `on`/`off` stable 15 s) pour recalculer et renvoyer la commande perdue pendant une coupure de la passerelle EnOcean ou un redémarrage.
-Antérieure : Correction — `binary_sensor.do_bureau` et `binary_sensor.do_suite_parental` (Somfy Protexial) ont un état principal (on/off) qui ne reflète pas fiablement l'ouverture réelle (il peut rester bloqué sur une valeur alors que l'attribut `Door open` bascule correctement entre `open`/`closed`, cas déjà observé sur `binary_sensor.do_suite_parental`). Leur vérification "porte ouverte" teste désormais l'attribut `Door open` plutôt que l'état principal du binary_sensor. Les 3 velux (`cover.velux_*`) n'ont pas cet attribut et gardent donc leur vérification d'état classique (`open`/`closed`).
+**Statut :** Finalisé | **Evolution :** Aucune
 
 **Déclencheurs :**
 - Changement de `input_boolean.chauffage_horsgel`, `input_select.chauffage_mode_etage`, `input_select.chauffage_action`
 - Fin de `timer.chauffage_timer_etage`
 - Changement de température courante d'un des 5 thermostats Z-Wave de l'étage
-- Changement d'état des velux ou des détecteurs de portes (avec délai 5 min)
+- Changement d'état d'un des 3 velux depuis 5 min
+- Changement de l'attribut `Door open` (`open` / `closed`) des détecteurs du bureau ou de la suite parentale depuis 5 min
 - Retour du switch chaudière après indisponibilité (`unavailable`/`unknown` → `on`/`off` depuis 15 s)
 
 **Fonctionnement :**
-1. Calcule en parallèle la variable `horsgel_etage` (vrai si mode HorsGel global ou portes (attribut `Door open`)/velux ouverts) et ajuste les consignes de chaque pièce selon le mode (Confort / Réduit / TéléTravail).
+1. Calcule en parallèle la variable `horsgel_etage` (vrai si mode HorsGel global ou portes (attribut `Door open`)/velux ouverts, faux sinon) et ajuste les consignes de chaque pièce selon le mode (Confort / Réduit) ; en TéléTravail, le bureau reçoit la consigne de confort de l'étage (en mode Réduit, seulement de 8 h à 19 h).
 2. Met à jour `input_boolean.chauffage_horsgel_etage` et envoie un mail si changement de mode.
 3. Applique la consigne calculée à chacun des 5 thermostats Z-Wave (Bureau, Chambre, Suite parentale, SdE, SdB) ; si au moins un thermostat a été mis à jour, démarre le timer de vérification.
-4. Calcule avec hystérésis si la chaudière doit chauffer (comparaison température courante vs consigne sur les 5 zones) et pilote le switch chaudière en conséquence.
+4. Calcule avec hystérésis si la chaudière doit chauffer (comparaison température courante vs consigne sur les 5 zones) et pilote le switch chaudière dès que son état n'est pas celui voulu, y compris lorsqu'il est `unknown`.
+
+**Remarque :** l'état principal (on/off) des détecteurs Somfy Protexial peut rester bloqué ; les déclencheurs et les conditions utilisent donc leur attribut `Door open`. Les velux n'ont pas cet attribut : leur état `open` / `closed` est utilisé. Le déclencheur de retour du switch chaudière permet de renvoyer une commande perdue pendant une coupure de la passerelle EnOcean ou un redémarrage.
 
 **Entités principales :**
 - `climate.chauffage_du_bureau/chambre/suite_parentale/salle_d_eau/salle_de_bain_nodeid_*` : thermostats Z-Wave
@@ -258,19 +259,19 @@ Antérieure : Correction — `binary_sensor.do_bureau` et `binary_sensor.do_suit
 ## `automation.gestion_du_chauffage_du_rdc` — Chauffage du RDC
 > [📄 Voir le YAML](../../automations/gestion_du_chauffage_du_rdc.yaml)
 
-**Statut :** Finalisé | **Evolution :** Simplification — la branche « chauffage_action = Absent → HorsGel » est retirée : l'absence est désormais gérée par le HorsGel global (« Gestion du HorsGel », distance > 250 km) et `chauffage_action` ne vaut plus Absent. Sans porte ouverte, horsgel_rdc = false.
-
-Précédente : Correction — les 4 détecteurs `binary_sensor.do_*` (Somfy Protexial) ont un état principal (on/off) qui ne reflète pas fiablement l'ouverture réelle (il peut rester bloqué sur une valeur alors que l'attribut `Door open` bascule correctement entre `open`/`closed`, cas déjà observé sur `binary_sensor.do_suite_parental`). La vérification "porte/fenêtre ouverte" teste désormais l'attribut `Door open` plutôt que l'état principal du binary_sensor.
+**Statut :** Finalisé | **Evolution :** Aucune
 
 **Déclencheurs :**
 - Changement de `input_boolean.chauffage_horsgel`, `input_select.chauffage_mode_rdc`, `input_select.chauffage_action`
-- Changement d'état des détecteurs de portes RDC (avec délai 5 min)
+- Changement de l'attribut `Door open` (`open` / `closed`) d'un des 4 détecteurs de portes du RDC depuis 5 min
 
 **Fonctionnement :**
-1. Calcule `horsgel_rdc` selon le mode HorsGel global et l'état des portes (attribut `Door open`).
+1. Si le HorsGel global est actif → éteint `switch.contacteur_de_la_chaudiere` s'il est allumé et `horsgel_rdc` = vrai. Sinon → rallume le contacteur s'il est éteint ; `horsgel_rdc` est vrai si une porte est ouverte (attribut `Door open`), faux sinon.
 2. En parallèle, ajuste la consigne RDC selon le mode (Confort+ / Confort / Réduit).
 3. Met à jour `input_boolean.chauffage_horsgel_rdc` et envoie un mail si changement de mode.
-4. Applique la consigne au thermostat du cellier (représentant le RDC) en activant si nécessaire.
+4. Envoie la consigne (HorsGel ou RDC) au thermostat du cellier (représentant le RDC) si elle est différente de sa consigne actuelle ; le thermostat n'est pas rallumé automatiquement.
+
+**Remarque :** l'état principal (on/off) des détecteurs Somfy Protexial peut rester bloqué ; le déclencheur et les conditions utilisent donc leur attribut `Door open`.
 
 **Entités principales :**
 - `climate.cellier` : thermostat RDC
@@ -297,10 +298,7 @@ Précédente : Correction — les 4 détecteurs `binary_sensor.do_*` (Somfy Prot
 ## `automation.gestion_du_horsgel` — Gestion du HorsGel
 > [📄 Voir le YAML](../../automations/gestion_du_horsgel.yaml)
 
-**Statut :** Finalisé | **Evolution :** Ajout de déclencheurs sur la température extérieure (passage au-dessus / en dessous de 22 °C, sans délai) : la règle « > 22 °C » est désormais appliquée en cours de journée et plus seulement à 00:15.
-
-Précédente : Règle d'absence : HorsGel si l'alarme est armée (absent) ET (agenda Absent OU éloignement > 250 km). Ajout du déclencheur `input_select.calendrier_action` (positionné par « Planification de l'Agenda » juste après 00:15).
-Antérieure : Création — remplace le bloc HorsGel (retiré) de « Planification de l'Agenda », la condition d'absence « alarme armée absent ET calendrier Absent » est remplacée par « alarme armée absent ET éloignement de plus de 250 km ». Le positionnement de `input_select.domicile` n'est pas repris (déjà fait par « Gestion de l'Alarme »).
+**Statut :** Finalisé | **Evolution :** Aucune
 
 **Déclencheurs :**
 - Chaque jour à 00:15
@@ -317,6 +315,8 @@ HorsGel global (`input_boolean.chauffage_horsgel`) activé si l'une des conditio
 - `input_select.calendrier_action` = Absent ET alarme armée (absent) ;
 - `binary_sensor.maison_absence_longue` actif (plus de 250 km) ET alarme armée (absent).
 Désactivé sinon. Les automatisations « Gestion du Chauffage du RDC / de l'Etage » réagissent au changement et appliquent la consigne du mode en cours.
+
+**Remarque :** le déclencheur `input_select.calendrier_action` prend en compte l'agenda Absent, positionné par « Planification de l'Agenda » juste après 00:15. `input_select.domicile` est géré par « Gestion de l'Alarme ».
 
 **Entités principales :**
 - `input_boolean.chauffage_horsgel` : HorsGel global
@@ -366,7 +366,7 @@ Désactivé sinon. Les automatisations « Gestion du Chauffage du RDC / de l'Eta
 ## `automation.notification_d_ouverture_ou_fermeture_des_fenetres` — Notification d'Ouverture ou Fermeture des fenêtres
 > [📄 Voir le YAML](../../automations/notification_d_ouverture_ou_fermeture_des_fenetres.yaml)
 
-**Statut :** Finalisé | **Evolution :** Correction — les détecteurs `binary_sensor.do_*` (Somfy Protexial) ont un état principal (on/off) qui ne reflète pas fiablement l'ouverture réelle de la fenêtre (il peut rester bloqué sur "on" alors que l'attribut `Door open` bascule correctement entre `open`/`closed` en continu, cas observé sur `binary_sensor.do_suite_parental`). Toutes les vérifications d'ouverture/fermeture testent désormais l'attribut `Door open` plutôt que l'état principal du binary_sensor.
+**Statut :** Finalisé | **Evolution :** Aucune
 
 **Déclencheurs :**
 - Changement des températures intérieures/extérieure, de la prévision Météo-France, des consignes CoverAutomatic (froide/chaude A et B), de la consigne de pluie, du mode été/hiver, ou des indicateurs de pluie (prévision + pluviomètre)
@@ -380,6 +380,8 @@ Désactivé sinon. Les automatisations « Gestion du Chauffage du RDC / de l'Eta
 2. Regroupe les pièces concernées en deux annonces vocales au maximum par déclenchement (une pour les fermetures, une pour les ouvertures), avec accord singulier/pluriel automatique (ex : "C'est le moment de fermer les fenêtres du Bureau, de la Suite parentale et du Rez de chaussée").
 3. Anti-répétition : chaque sens (fermer/ouvrir) est bloqué par pièce si la même annonce a déjà été faite il y a moins de 15 minutes (horodatage par pièce et par sens dans des helpers `input_datetime` dédiés, mis à jour uniquement pour les pièces citées).
 4. Choix assumé : l'annonce de fermeture est toujours prononcée, quel que soit `input_boolean.annonces_volets` (protection contre la chaleur ou le froid), alors que l'annonce d'ouverture n'est prononcée que si `input_boolean.annonces_volets` est à on. Dans les deux cas l'horodatage anti-répétition est mis à jour.
+
+**Remarque :** l'état principal (on/off) des détecteurs Somfy Protexial peut rester bloqué ; l'ouverture est donc toujours lue dans leur attribut `Door open`.
 
 **Entités principales :**
 - `input_boolean.annonces_volets` : autorise l'annonce d'ouverture
@@ -395,28 +397,16 @@ Désactivé sinon. Les automatisations « Gestion du Chauffage du RDC / de l'Eta
 ## `automation.notification_de_capteur_deporte_du_chauffage_desactive` — Notification de capteur déporté du chauffage désactivé
 > [📄 Voir le YAML](../../automations/notification_du_capteur_deporte_du_chauffage_desactive.yaml)
 
-**Statut :** Finalisé
-
-**Evolution :** Aucune
+**Statut :** Finalisé | **Evolution :** Aucune
 
 **Déclencheurs :**
-
-- L'un des 5 capteurs de sonde de température des chauffages de l'étage passe
-à « Non Détecté » (off)
-
+- L'un des 5 capteurs de sonde de température des chauffages de l'étage passe à « Non Détecté » (off)
 - Planification hebdomadaire tous les vendredis à 08h00
-
 - Déclenchement manuel
 
 **Fonctionnement :**
-
-1. Quel que soit le déclencheur → vérifie les 5 capteurs et crée une
-notification pour chacun actuellement à off. Le `message_id` évite les
-doublons dans l'interface.
+1. Quel que soit le déclencheur → vérifie les 5 capteurs et crée une notification pour chacun actuellement à off. Le `message_id` évite les doublons dans l'interface.
 
 **Entités principales :**
-
-- 5 `binary_sensor.*_temperature_sensor` : sondes des chauffages Bureau,
-Chambre, Suite parentale, Salle d'eau, Salle de bain
-
+- 5 `binary_sensor.*_temperature_sensor` : sondes des chauffages Bureau, Chambre, Suite parentale, Salle d'eau, Salle de bain
 - `script.notification_ha` : création de la notification persistante

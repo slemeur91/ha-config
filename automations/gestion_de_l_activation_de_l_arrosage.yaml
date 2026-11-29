@@ -9,13 +9,15 @@ description: |-
 
   **Fonctionnement :**
   1. Si le timer se termine → ferme la vanne d'arrosage, remet le sélecteur à "Inactif", envoie un mail de confirmation.
-  2. Si l'arrosage est activé → vérifie la pluviométrie (Netatmo) : arrête si précipitations > 2mm aujourd'hui ou en cours.
-  3. Sinon, ouvre la vanne, lance le timer, envoie un mail de déclenchement.
+  2. Si l'arrosage est activé → vérifie la pluviométrie (Netatmo) : s'arrête sans ouvrir la vanne si les précipitations en cours ou celles d'aujourd'hui dépassent 2 mm. Dans ce cas, le sélecteur est remis à "Inactif" et aucun mail n'est envoyé.
+  3. Sinon, ouvre la vanne, relance le timer, envoie un mail de déclenchement.
 
   **Entités principales :**
+  - `input_select.arrosage` : commande de l'arrosage
   - `valve.arrosage` : vanne d'arrosage
   - `timer.arrosage_timer` : durée d'arrosage
-  - `sensor.netatmo_pluviometre_precipitation` : contrôle anti-pluie
+  - `sensor.netatmo_pluviometre_precipitation` (en cours) et `sensor.netatmo_pluviometre_precipitation_aujourd_hui` (cumul du jour) : contrôle anti-pluie
+  - `script.notification_mail` : mails de déclenchement et d'arrêt
 triggers:
   - entity_id:
       - input_select.arrosage
@@ -69,6 +71,12 @@ actions:
                     entity_id: sensor.netatmo_pluviometre_precipitation_aujourd_hui
                     above: 2
             then:
+              - action: input_select.select_option
+                metadata: {}
+                data:
+                  option: Inactif
+                target:
+                  entity_id: input_select.arrosage
               - stop: Fin normal
           - action: valve.open_valve
             continue_on_error: true
@@ -93,5 +101,5 @@ actions:
               variables:
                 message_type: Information
                 message_corp: Déclenchement de l'arrosage
-        note: Arrosage activé → vérifie la pluviométrie Netatmo ; si pluie > 2mm stop, sinon ouvre la vanne et démarre le timer
+        note: Arrosage activé → vérifie la pluviométrie Netatmo ; si pluie > 2mm remet le sélecteur à Inactif et stop, sinon ouvre la vanne et démarre le timer
 mode: restart

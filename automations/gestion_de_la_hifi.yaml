@@ -12,7 +12,7 @@ description: |-
   2. Action ON → s'arrête sans rien faire avant 10:30 (et selon présence salon/bureau la nuit) ; sinon, si l'iPhone de Sylvain est au domicile, sélectionne la source BluRay et passe en SOURCE ; sinon attend 1 min et réessaie une fois.
   3. Action SOURCE → notification vocale, puis en parallèle : SONOS OFF, allumage du Zappiti ou de slm-media4 selon la source, TV sur HDMI3, ampli Rotel (`script.allumer_eteindre_amplificateur_rotel`, action on), Apple TV (`media_player.turn_on` direct), lumière du salon à partir de 30 min avant le coucher du soleil, synchronisation des lumières de la Sync Box sur la sortie HDMI 4. Enfin `input_select.hifi` prend la valeur de la source.
 
-  **Remarque :** l'appel groupé à `script.allumer_eteindre_apple_tv_salon` est désactivé dans les deux branches ; l'Apple TV est pilotée directement via `media_player.apple_tv_du_salon`.
+  **Remarque :** l'Apple TV est pilotée directement via `media_player.apple_tv_du_salon`, sans passer par `script.allumer_eteindre_apple_tv_salon`.
 
   **Entités principales :**
   - `input_select.hifi` : état courant de la HiFi
@@ -48,20 +48,12 @@ actions:
           - parallel:
               - parallel:
                   - if:
-                      - condition: or
-                        conditions:
-                          - condition: remote.is_on
-                            target:
-                              entity_id: remote.kd_55a1
-                            options:
-                              behavior: any
-                              for: 00:00:00
-                          - condition: remote.is_on
-                            target:
-                              entity_id: remote.sony_kd_55a1
-                            options:
-                              behavior: any
-                              for: 00:00:00
+                      - condition: remote.is_on
+                        target:
+                          entity_id: remote.sony_kd_55a1
+                        options:
+                          behavior: any
+                          for: 00:00:00
                     then:
                       - action: remote.turn_off
                         metadata: {}
@@ -69,29 +61,6 @@ actions:
                           entity_id: remote.sony_kd_55a1
                         data: {}
                         continue_on_error: true
-                      - action: remote.turn_off
-                        metadata: {}
-                        target:
-                          entity_id: remote.kd_55a1
-                        data: {}
-                        enabled: false
-                        continue_on_error: true
-              - action: button.press
-                metadata: {}
-                data: {}
-                target:
-                  entity_id: button.tv_off
-                enabled: false
-              - action: script.turn_on
-                target:
-                  entity_id:
-                    - script.allumer_eteindre_amplificateur_rotel
-                    - script.allumer_eteindre_apple_tv_salon
-                data:
-                  variables:
-                    action: 'off'
-                continue_on_error: true
-                enabled: false
               - action: script.turn_on
                 target:
                   entity_id:
@@ -335,16 +304,6 @@ actions:
                 target:
                   entity_id:
                     - button.tv_hdmi3
-              - action: script.turn_on
-                target:
-                  entity_id:
-                    - script.allumer_eteindre_amplificateur_rotel
-                    - script.allumer_eteindre_apple_tv_salon
-                data:
-                  variables:
-                    action: 'on'
-                continue_on_error: true
-                enabled: false
               - action: script.turn_on
                 target:
                   entity_id:

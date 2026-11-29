@@ -4,21 +4,25 @@ description: |-
   **Evolution :** Aucune
 
   **Déclencheurs :**
-  - Changement de température ou luminosité dans l'armoire de brassage et le grenier
+  - Changement de température ou de luminosité dans l'armoire de brassage
+  - Changement de luminosité dans le grenier
   - Changement d'état des détecteurs d'eau (SdB, Cuisine, Cellier)
-  - Changement d'état des serveurs réseau (slm-disk3, slm-disk4, ZappitiNAS, Livebox)
-  - Brouillage réseau RF détecté
+  - Changement d'état des serveurs réseau (slm-disk3, slm-disk4, ZappitiNAS depuis 5 min) et de la connexion Internet de la Livebox
+  - Début ou fin de brouillage RF (passage du capteur à `on` ou `off`)
   - Changement d'état des détecteurs de fumée (Séjour, Cellier, Étage) — montée et descente
 
   **Fonctionnement :**
-  1. Chaque déclencheur identifié par son ID compose un message d'alerte spécifique et met à jour un `input_boolean` garde-fou anti-doublon.
-  2. En cas de fuite d'eau → ferme automatiquement la vanne d'arrivée d'eau ; en cas de retour à la normale → rouvre la vanne.
-  3. Si un message a été composé → envoie simultanément : notification vocale, mail et SMS.
+  1. Chaque déclencheur identifié par son ID compose un message d'alerte spécifique (début ou retour à la normale).
+  2. Un `input_boolean` garde-fou évite les doublons pour l'armoire, le grenier, les fuites d'eau, ZappitiNAS, le brouillage RF et la fumée. Il n'y en a pas pour slm-disk3, slm-disk4 et la Livebox : chaque changement reçu envoie un message.
+  3. En cas de fuite d'eau → ferme automatiquement la vanne d'arrivée d'eau ; lorsque plus aucun détecteur ne signale de fuite → rouvre la vanne.
+  4. Si un message a été composé → envoie simultanément : notification vocale, mail et SMS.
 
   **Entités principales :**
   - `valve.vanne_d_arrivee_d_eau_nodeid_25_switch` : coupure automatique eau
-  - `input_boolean.fuite_*` / `input_boolean.temperature_armoire` / etc. : garde-fous anti-doublon
+  - `input_boolean.fuite_*`, `input_boolean.temperature_armoire`, `input_boolean.luminosite_armoire`, `input_boolean.luminosite_grenier`, `input_boolean.etat_zapittinas`, `input_boolean.brouillage_reseau`, `input_boolean.detection_fumee` : garde-fous anti-doublon
   - `binary_sensor.*_water_alarm` / `binary_sensor.*_fumee` : capteurs d'alerte
+  - `binary_sensor.jamming_0_detector` : détection du brouillage RF
+  - `script.notification_vocale`, `script.notification_mail`, `script.notification_sms` : envoi des alertes
 triggers:
   - entity_id:
       - sensor.temperature_de_l_armoire_de_brassage_nodeid_26_temperature_air
@@ -73,7 +77,9 @@ triggers:
     trigger: state
   - entity_id:
       - binary_sensor.jamming_0_detector
-    to: 'on'
+    to:
+      - 'on'
+      - 'off'
     id: RF_Player
     trigger: state
   - entity_id:

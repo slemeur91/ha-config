@@ -1,22 +1,23 @@
 alias: Gestion du Chauffage de l'Etage
 description: |-
   **Statut :** Finalisé
-  **Evolution :** Simplification — la branche « chauffage_action = Absent → HorsGel » est retirée : l'absence est désormais gérée par le HorsGel global (« Gestion du HorsGel », distance > 250 km) et `chauffage_action` ne vaut plus Absent. Sans porte ni velux ouvert, horsgel_etage = false.
-  Précédente : Robustesse — la commande du switch chaudière est envoyée dès que son état n'est pas déjà celui voulu (« différent de on » / « différent de off ») au lieu d'exiger exactement off / on : un état `unknown` (après redémarrage de HA ou de la passerelle EnOcean) ne bloque plus la commande. Ajout d'un déclencheur au retour du switch chaudière (passage de `unavailable`/`unknown` à `on`/`off` stable 15 s) pour recalculer et renvoyer la commande perdue pendant une coupure de la passerelle EnOcean ou un redémarrage.
-  Antérieure : Correction — `binary_sensor.do_bureau` et `binary_sensor.do_suite_parental` (Somfy Protexial) ont un état principal (on/off) qui ne reflète pas fiablement l'ouverture réelle (il peut rester bloqué sur une valeur alors que l'attribut `Door open` bascule correctement entre `open`/`closed`, cas déjà observé sur `binary_sensor.do_suite_parental`). Leur vérification "porte ouverte" teste désormais l'attribut `Door open` plutôt que l'état principal du binary_sensor. Les 3 velux (`cover.velux_*`) n'ont pas cet attribut et gardent donc leur vérification d'état classique (`open`/`closed`).
+  **Evolution :** Aucune
 
   **Déclencheurs :**
   - Changement de `input_boolean.chauffage_horsgel`, `input_select.chauffage_mode_etage`, `input_select.chauffage_action`
   - Fin de `timer.chauffage_timer_etage`
   - Changement de température courante d'un des 5 thermostats Z-Wave de l'étage
-  - Changement d'état des velux ou des détecteurs de portes (avec délai 5 min)
+  - Changement d'état d'un des 3 velux depuis 5 min
+  - Changement de l'attribut `Door open` (`open` / `closed`) des détecteurs du bureau ou de la suite parentale depuis 5 min
   - Retour du switch chaudière après indisponibilité (`unavailable`/`unknown` → `on`/`off` depuis 15 s)
 
   **Fonctionnement :**
-  1. Calcule en parallèle la variable `horsgel_etage` (vrai si mode HorsGel global ou portes (attribut `Door open`)/velux ouverts) et ajuste les consignes de chaque pièce selon le mode (Confort / Réduit / TéléTravail).
+  1. Calcule en parallèle la variable `horsgel_etage` (vrai si mode HorsGel global ou portes (attribut `Door open`)/velux ouverts, faux sinon) et ajuste les consignes de chaque pièce selon le mode (Confort / Réduit) ; en TéléTravail, le bureau reçoit la consigne de confort de l'étage (en mode Réduit, seulement de 8 h à 19 h).
   2. Met à jour `input_boolean.chauffage_horsgel_etage` et envoie un mail si changement de mode.
   3. Applique la consigne calculée à chacun des 5 thermostats Z-Wave (Bureau, Chambre, Suite parentale, SdE, SdB) ; si au moins un thermostat a été mis à jour, démarre le timer de vérification.
-  4. Calcule avec hystérésis si la chaudière doit chauffer (comparaison température courante vs consigne sur les 5 zones) et pilote le switch chaudière en conséquence.
+  4. Calcule avec hystérésis si la chaudière doit chauffer (comparaison température courante vs consigne sur les 5 zones) et pilote le switch chaudière dès que son état n'est pas celui voulu, y compris lorsqu'il est `unknown`.
+
+  **Remarque :** l'état principal (on/off) des détecteurs Somfy Protexial peut rester bloqué ; les déclencheurs et les conditions utilisent donc leur attribut `Door open`. Les velux n'ont pas cet attribut : leur état `open` / `closed` est utilisé. Le déclencheur de retour du switch chaudière permet de renvoyer une commande perdue pendant une coupure de la passerelle EnOcean ou un redémarrage.
 
   **Entités principales :**
   - `climate.chauffage_du_bureau/chambre/suite_parentale/salle_d_eau/salle_de_bain_nodeid_*` : thermostats Z-Wave
@@ -53,14 +54,24 @@ triggers:
       - cover.velux_de_la_chambre
       - cover.velux_de_la_salle_de_bain
       - cover.velux_de_la_salle_d_eau
-      - binary_sensor.do_suite_parental
-      - binary_sensor.do_bureau
     to: null
     for:
       hours: 0
       minutes: 5
       seconds: 0
     trigger: state
+  - trigger: state
+    entity_id:
+      - binary_sensor.do_suite_parental
+      - binary_sensor.do_bureau
+    attribute: Door open
+    to:
+      - open
+      - closed
+    for:
+      hours: 0
+      minutes: 5
+      seconds: 0
   - trigger: state
     entity_id:
       - switch.switch_de_la_chaudiere_switch

@@ -1,9 +1,7 @@
 alias: Gestion du HorsGel
 description: |-
   **Statut :** Finalisé
-  **Evolution :** Ajout de déclencheurs sur la température extérieure (passage au-dessus / en dessous de 22 °C, sans délai) : la règle « > 22 °C » est désormais appliquée en cours de journée et plus seulement à 00:15.
-  Précédente : Règle d'absence : HorsGel si l'alarme est armée (absent) ET (agenda Absent OU éloignement > 250 km). Ajout du déclencheur `input_select.calendrier_action` (positionné par « Planification de l'Agenda » juste après 00:15).
-  Antérieure : Création — remplace le bloc HorsGel (retiré) de « Planification de l'Agenda », la condition d'absence « alarme armée absent ET calendrier Absent » est remplacée par « alarme armée absent ET éloignement de plus de 250 km ». Le positionnement de `input_select.domicile` n'est pas repris (déjà fait par « Gestion de l'Alarme »).
+  **Evolution :** Aucune
 
   **Déclencheurs :**
   - Chaque jour à 00:15
@@ -20,6 +18,8 @@ description: |-
   - `input_select.calendrier_action` = Absent ET alarme armée (absent) ;
   - `binary_sensor.maison_absence_longue` actif (plus de 250 km) ET alarme armée (absent).
   Désactivé sinon. Les automatisations « Gestion du Chauffage du RDC / de l'Etage » réagissent au changement et appliquent la consigne du mode en cours.
+
+  **Remarque :** le déclencheur `input_select.calendrier_action` prend en compte l'agenda Absent, positionné par « Planification de l'Agenda » juste après 00:15. `input_select.domicile` est géré par « Gestion de l'Alarme ».
 
   **Entités principales :**
   - `input_boolean.chauffage_horsgel` : HorsGel global

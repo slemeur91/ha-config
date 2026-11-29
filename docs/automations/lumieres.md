@@ -50,14 +50,14 @@
 ## `automation.gestion_de_la_lumiere_du_wc_de_l_etage` — Gestion de la Lumière du WC de l'Étage
 > [📄 Voir le YAML](../../automations/gestion_de_la_lumiere_du_wc_de_l_etage.yaml)
 
-**Statut :** Finalisé | **Evolution :** Durée minimale d'allumage de 30 s (2026-10-25)
+**Statut :** Finalisé | **Evolution :** Aucune
 
 **Déclencheurs :**
 - Présence détectée / plus détectée sur `binary_sensor.presence_dans_le_wc_de_l_etage_presence`
 - `light.lumiere_du_wc_de_letage` allumée depuis 30 s
 
 **Fonctionnement :**
-1. Présence détectée → allume `light.lumiere_du_wc_de_letage` à 50% en période sombre (de 30 min avant le coucher du soleil à 30 min après le lever), 80% sinon.
+1. Présence détectée → allume `light.lumiere_du_wc_de_letage` à 50% en période sombre (de 30 min avant le coucher du soleil à 30 min après le lever) ou si `input_select.domicile` = Nuit, 80% sinon.
 2. Absence détectée → éteint la lumière seulement si elle est allumée depuis au moins 30 s.
 3. Lumière allumée depuis 30 s → l'éteint si l'absence est déjà détectée (cas d'une fausse absence du capteur juste après l'allumage).
 
@@ -66,13 +66,14 @@ La lumière reste donc allumée au minimum 30 s, puis s'éteint dès la fin de d
 **Entités principales :**
 - `binary_sensor.presence_dans_le_wc_de_l_etage_presence`
 - `light.lumiere_du_wc_de_letage`
+- `input_select.domicile` : mode Nuit (luminosité réduite)
 
 ---
 
 ## `automation.gestion_de_la_lumiere_du_wc_du_rdc` — Gestion de la Lumière du WC du RDC
 > [📄 Voir le YAML](../../automations/gestion_de_la_lumiere_du_wc_du_rdc.yaml)
 
-**Statut :** Finalisé | **Evolution :** Durée minimale d'allumage de 30 s (2026-10-25)
+**Statut :** Finalisé | **Evolution :** Aucune
 
 **Déclencheurs :**
 - Présence détectée / plus détectée sur `binary_sensor.presence_dans_le_wc_du_rdc_presence`
@@ -148,7 +149,7 @@ La lumière reste donc allumée au minimum 30 s, puis s'éteint dès la fin de d
 ## `automation.gestion_du_bouton_hue_de_l_entree` — Bouton Hue de l'Entrée
 > [📄 Voir le YAML](../../automations/gestion_du_bouton_hue_de_l_entree.yaml)
 
-**Statut :** Finalisé | **Evolution :** En cours d'affectation des actions
+**Statut :** En cours | **Evolution :** Affecter des actions aux boutons et à la molette
 
 **Déclencheurs :**
 - Appui sur les 4 boutons du Tap Dial côté Entrée (événements Hue)
@@ -167,7 +168,7 @@ Les appuis courts et longs sont détectés mais aucune action n'est encore affec
 ## `automation.gestion_du_bouton_hue_de_l_etage` — Bouton Hue de l'Étage
 > [📄 Voir le YAML](../../automations/gestion_du_bouton_hue_de_l_etage.yaml)
 
-**Statut :** Finalisé | **Evolution :** En cours d'affectation des actions
+**Statut :** En cours | **Evolution :** Affecter des actions aux boutons et à la molette
 
 **Déclencheurs :**
 - Appui sur les 4 boutons du Tap Dial de l'Étage (événements Hue)

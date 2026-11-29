@@ -51,13 +51,17 @@
 ### `script.entrees_a_conserver` — Entrées à conserver
 > [📄 Voir le YAML](../scripts/entrees_a_conserver.yaml)
 
-**Rôle :** script de référencement uniquement. Il ne fait rien : la première action arrête la séquence.
+**Statut :** Finalisé | **Evolution :** Aucune
 
-Les actions suivantes ne servent qu'à référencer les entrées (helpers) à conserver, afin qu'elles n'apparaissent pas comme inutilisées alors qu'elles sont utilisées en dehors des automatisations et scripts.
+**Rôle :** script de référencement uniquement, sans aucun effet. Il référence les entrées (helpers) à conserver, afin qu'elles n'apparaissent pas comme inutilisées alors qu'elles servent en dehors des automatisations et scripts.
 
-**Entrées référencées :**
-- Tarifs manuels de consommation, utilisés par le panneau Énergie : `input_number.prix_manuel_du_kwh_elec`, `input_number.prix_manuel_du_kwh_gaz`, `input_number.prix_manuel_du_m3_eau` (valeurs relevées à la création du script)
-- Entrées de volets, utilisées par l'intégration CoverAutomatic : `input_boolean.seul_a_la_maison`, `input_boolean.invites`,
+**Fonctionnement :**
+1. La première action arrête la séquence : les actions suivantes ne sont jamais exécutées.
+2. Ces actions ne servent qu'à référencer les 5 entrées ci-dessous.
+
+**Entités principales :**
+- `input_number.prix_manuel_du_kwh_elec`, `input_number.prix_manuel_du_kwh_gaz`, `input_number.prix_manuel_du_m3_eau` : tarifs manuels de consommation, utilisés par le panneau Énergie (valeurs relevées à la création du script)
+- `input_boolean.seul_a_la_maison`, `input_boolean.invites` : utilisées par l'intégration CoverAutomatic, et aussi par des automatisations
 
 ---
 
@@ -90,12 +94,12 @@ Les actions suivantes ne servent qu'à référencer les entrées (helpers) à co
 - message_corp : corps du message (ex : 'Détection sur slm-camera5')
 
 **Fonctionnement :**
-1. En parallèle : capture une image du flux haute résolution (camera.exterieur_slm_camera5_high_resolution_channel) dans /media/Snapshots/camera5.jpg et enregistre 30s de vidéo (10s de lookback) du flux fluide (camera.slm_camera5_fluide) dans /media/Video/camera5.mp4.
+1. En parallèle : capture une image du flux haute résolution (camera.exterieur_slm_camera5_high_resolution_channel) dans /media/Snapshots/camera5.jpg et enregistre 30s de vidéo (10s de lookback) du flux fluide (camera.slm_camera5_3) dans /media/Video/camera5.mp4.
 2. Envoie un mail '[HA] ' suivi du type, avec l'image et la vidéo en pièces jointes et le message en corps (via smtp.send_message).
 
 **Entités principales :**
 - camera.exterieur_slm_camera5_high_resolution_channel : flux capturé en image
-- camera.slm_camera5_fluide : flux enregistré en vidéo
+- camera.slm_camera5_3 : flux enregistré en vidéo
 - notify.email_slemeur_slm_srv_dscloud_me (smtp.send_message) : envoi du mail
 
 ---
@@ -130,12 +134,15 @@ Les actions suivantes ne servent qu'à référencer les entrées (helpers) à co
 **Rôle :** Capture les images des 7 caméras et du portier, et les envoie par mail en cas d'alerte. Appelé par 'Alarme Déclenchement' et 'Alarme Sabotage' via script.turn_on.
 
 **Fonctionnement :**
-1. Capture en parallèle les caméras slm_camera1 à slm_camera7 et le portier (8 snapshots, dans /media/Snapshots/).
+1. Capture en parallèle les 7 caméras (slm-camera1 à slm-camera7) et le portier (8 snapshots, dans /media/Snapshots/).
 2. Envoie un mail '[HA] Alerte' avec les 8 images en pièces jointes (smtp.send_message, médias locaux Snapshots/).
 
 **Entités principales :**
-- camera.slm_camera1 à camera.slm_camera7, camera.exterieur_slm_portier : caméras capturées
-- notify.email_slemeur_slm_srv_dscloud_me (smtp.send_message) : envoi du mail
+- `camera.sejour_slm_camera1_high_resolution_channel`, `camera.salon_slm_camera2_high_resolution_channel`, `camera.cellier_slm_camera3_high_resolution_channel`, `camera.palier_slm_camera4_high_resolution_channel` : caméras intérieures
+- `camera.exterieur_slm_camera5_high_resolution_channel`, `camera.exterieur_slm_camera6_high_resolution_channel` : caméras extérieures
+- `camera.slm_camera7` : caméra 7
+- `camera.exterieur_slm_portier_high_resolution_channel` : portier
+- `notify.email_slemeur_slm_srv_dscloud_me` (smtp.send_message) : envoi du mail
 
 ---
 
@@ -189,9 +196,9 @@ Les actions suivantes ne servent qu'à référencer les entrées (helpers) à co
 ### `script.allumer_eteindre_apple_tv_salon` — Allumer/Éteindre Apple TV du Salon
 > [📄 Voir le YAML](../scripts/allumer_eteindre_apple_tv_salon.yaml)
 
-**Statut :** Finalisé — plus appelé par 'Gestion de la HiFi' | **Evolution :** Aucune
+**Statut :** Finalisé | **Evolution :** Aucune
 
-**Rôle :** Allume ou éteint l'Apple TV du Salon en fiabilisant la commande (rechargement de l'intégration puis vérification de l'état atteint). Dans 'Gestion de la HiFi', l'appel à ce script est actuellement désactivé au profit d'un `media_player.turn_on` / `turn_off` direct ; le script reste disponible pour un appel manuel.
+**Rôle :** Allume ou éteint l'Apple TV du Salon en fiabilisant la commande (rechargement de l'intégration puis vérification de l'état atteint). Aucun script ni automatisation ne l'appelle : 'Gestion de la HiFi' pilote l'Apple TV directement (`media_player.turn_on` / `turn_off`) ; le script reste disponible pour un appel manuel.
 
 **Paramètres :**
 - action : 'on' ou 'off'
@@ -307,16 +314,19 @@ Les actions suivantes ne servent qu'à référencer les entrées (helpers) à co
 
 **Statut :** Finalisé | **Evolution :** Aucune
 
-**Rôle :** Envoi d'une notification persistante Home Assistant.
+**Rôle :** Envoie une notification persistante Home Assistant.
 
 **Paramètres :**
-- `message_type` : type du message
-- `message_corp` : contenu du message
-- `message_id` (optionnel) : identifiant permettant de mettre à jour ou de dismiss la notification ensuite (`persistent_notification.dismiss`). Si absent, calculé automatiquement via MD5 de `message_type ~ message_corp` pour éviter les doublons.
+- message_type : type du message
+- message_corp : contenu du message
+- message_id (optionnel) : identifiant permettant de mettre à jour ou de dismiss la notification ensuite (persistent_notification.dismiss). Si non fourni, calculé automatiquement à partir de message_type et message_corp (hash) pour éviter les doublons.
 
 **Fonctionnement :**
-1. Calcule `message_id_final` : utilise `message_id` s'il est fourni, sinon génère un hash MD5 de `message_type ~ message_corp`.
-2. Envoie une notification persistante via `notify.persistent_notification` avec le type en titre, le message en corps, et `notification_id: message_id_final` pour permettre la mise à jour ou la suppression ciblée.
+1. Envoie une notification persistante via notify.persistent_notification avec le type en titre et le message en corps.
+2. L'identifiant (fourni ou calculé automatiquement si absent) est transmis pour permettre la mise à jour ou la suppression ciblée de la notification.
+
+**Entités principales :**
+- notify.persistent_notification : service de notification utilisé
 
 ---
 
@@ -363,18 +373,19 @@ Les actions suivantes ne servent qu'à référencer les entrées (helpers) à co
 
 **Statut :** Finalisé | **Evolution :** Aucune
 
-**Rôle :** Envoi d'une notification push sur l'iPhone.
+**Rôle :** Envoie une notification push sur l'iPhone de Sylvain.
 
 **Paramètres :**
-- `message_type` : type du message
-- `message_corp` : contenu du message
-- `message_id` (optionnel) : tag permettant de remplacer/regrouper une notification précédente sur l'iPhone. Si non fourni, calculé automatiquement à partir de `message_type` et `message_corp` (hash) pour éviter les doublons.
+- message_type : type du message
+- message_corp : contenu du message
+- message_id (optionnel) : tag permettant de remplacer/regrouper une notification précédente sur l'iPhone. Si non fourni, calculé automatiquement à partir de message_type et message_corp (hash) pour éviter les doublons.
 
 **Fonctionnement :**
-1. Calcule `message_id_final` : utilise `message_id` si fourni, sinon génère un hash MD5 de `message_type ~ message_corp`.
-2. Envoie une notification push via `notify.mobile_app_iphone_de_sylvain_le_meur` avec le type en titre, le message en corps, et `message_id_final` en tant que `tag` pour permettre le remplacement ciblé.
+1. Envoie une notification push via notify.mobile_app_iphone_de_sylvain_le_meur avec le type en titre et le message en corps.
+2. L'identifiant (fourni ou calculé automatiquement si absent) est transmis en tant que tag pour permettre le remplacement ciblé de la notification.
 
-**Entités utilisées :** `notify.mobile_app_iphone_de_sylvain_le_meur`
+**Entités principales :**
+- notify.mobile_app_iphone_de_sylvain_le_meur : service de notification utilisé
 
 ---
 
@@ -407,26 +418,27 @@ Music Assistant joue l'annonce de façon synchronisée sur les enceintes du grou
 ### `script.gestion_du_reveil` — Gestion du Réveil
 > [📄 Voir le YAML](../scripts/gestion_du_reveil.yaml)
 
-**Statut :** Finalisé | **Evolution :** mode `queued` (au lieu de `restart`) : un appel standard simultané ne peut plus interrompre un réveil exceptionnel en cours.
+**Statut :** Finalisé | **Evolution :** Aucune
 
-Précédente : réveil exceptionnel : champ `exceptionnel` ; si `input_boolean.reveil_exceptionnel` est à on, l'appel standard (agenda local, sans `exceptionnel`) s'arrête, seul l'appel de l'automatisation « Gestion d'un Réveil exceptionnel » (exceptionnel = vrai) réveille.
-Précédente : ajout d'une condition en tête : rien n'est exécuté si `alarm_control_panel.alarme` est armée en mode absent (`armed_away`).
+**Rôle :** Déclenche le réveil musical sur les enceintes (automatisation « Gestion des enceintes ») et envoie un mail de confirmation.
 
-**Rôle :** Déclenche le réveil musical SONOS et envoie un mail de confirmation.
+**Paramètres :**
+- exceptionnel (facultatif, faux par défaut) : vrai quand l'appel vient de l'automatisation « Gestion d'un Réveil exceptionnel »
 
 **Fonctionnement :**
-0. Si l'alarme est armée en mode absent → arrêt, rien n'est fait.
-0bis. Si `input_boolean.reveil_exceptionnel` est à on et que l'appel n'est pas exceptionnel → arrêt (réveil standard remplacé).
-1. Si input_select.sonos_action est déjà en REVEIL → déclenche directement l'automation SONOS.
-2. Sinon → positionne l'action sur REVEIL (ce qui déclenchera l'automation via trigger).
-3. Envoie un mail d'information "Réveil" (ou "Réveil exceptionnel").
+1. Si l'alarme est armée en mode absent (`armed_away`) → arrêt : ni musique, ni mail.
+2. Si `input_boolean.reveil_exceptionnel` est à on et que l'appel n'est pas exceptionnel → arrêt (réveil standard remplacé).
+3. Si `input_select.sonos_action` est déjà en REVEIL → déclenche directement « Gestion des enceintes ». Sinon → positionne l'action sur REVEIL, ce qui déclenche cette automatisation.
+4. Envoie un mail d'information "Réveil" (ou "Réveil exceptionnel").
+
+**Remarque :** en mode `queued`, un appel standard simultané ne peut pas interrompre un réveil exceptionnel en cours.
 
 **Entités principales :**
-- input_select.sonos_action : sélecteur d'action SONOS
-- automation.gestion_des_enceintes : automatisation déclenchée
-- script.notification_mail : envoi du mail
-- input_boolean.reveil_exceptionnel : réveil standard remplacé aujourd'hui
-- alarm_control_panel.alarme : alarme (absent = pas de réveil)
+- `input_select.sonos_action` : sélecteur d'action des enceintes
+- `automation.gestion_des_enceintes` : automatisation déclenchée
+- `script.notification_mail` : envoi du mail
+- `input_boolean.reveil_exceptionnel` : réveil standard remplacé aujourd'hui
+- `alarm_control_panel.alarme` : alarme (absent = pas de réveil)
 
 ---
 

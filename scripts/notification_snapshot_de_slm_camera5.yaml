@@ -10,12 +10,12 @@ description: |-
   - message_corp : corps du message (ex : 'Détection sur slm-camera5')
 
   **Fonctionnement :**
-  1. En parallèle : capture une image du flux haute résolution (camera.exterieur_slm_camera5_high_resolution_channel) dans /media/Snapshots/camera5.jpg et enregistre 30s de vidéo (10s de lookback) du flux fluide (camera.slm_camera5_fluide) dans /media/Video/camera5.mp4.
+  1. En parallèle : capture une image du flux haute résolution (camera.exterieur_slm_camera5_high_resolution_channel) dans /media/Snapshots/camera5.jpg et enregistre 30s de vidéo (10s de lookback) du flux fluide (camera.slm_camera5_3) dans /media/Video/camera5.mp4.
   2. Envoie un mail '[HA] ' suivi du type, avec l'image et la vidéo en pièces jointes et le message en corps (via smtp.send_message).
 
   **Entités principales :**
   - camera.exterieur_slm_camera5_high_resolution_channel : flux capturé en image
-  - camera.slm_camera5_fluide : flux enregistré en vidéo
+  - camera.slm_camera5_3 : flux enregistré en vidéo
   - notify.email_slemeur_slm_srv_dscloud_me (smtp.send_message) : envoi du mail
 fields:
   message_type:

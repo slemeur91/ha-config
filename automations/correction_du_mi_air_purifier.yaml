@@ -3,10 +3,11 @@ description: |-
   **Statut :** Finalisé
   **Evolution :** Aucune
 
-  **Déclencheur :**
+  **Déclencheurs :**
   - `fan.zhimi_m1_6186_air_purifier` reste indisponible pendant 30 secondes (le purificateur ne répond plus)
 
-  **Condition :** le purificateur est toujours indisponible au moment de l'exécution.
+  **Conditions :**
+  - Le purificateur est toujours indisponible au moment de l'exécution.
 
   **Fonctionnement :**
   1. Vérifie l'état de `switch.multiprise_du_salon_droite_2_purificateur` (Prise 2 - Purificateur).

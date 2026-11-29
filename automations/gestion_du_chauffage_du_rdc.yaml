@@ -1,18 +1,19 @@
 alias: Gestion du Chauffage du RDC
 description: |-
   **Statut :** Finalisé
-  **Evolution :** Simplification — la branche « chauffage_action = Absent → HorsGel » est retirée : l'absence est désormais gérée par le HorsGel global (« Gestion du HorsGel », distance > 250 km) et `chauffage_action` ne vaut plus Absent. Sans porte ouverte, horsgel_rdc = false.
-  Précédente : Correction — les 4 détecteurs `binary_sensor.do_*` (Somfy Protexial) ont un état principal (on/off) qui ne reflète pas fiablement l'ouverture réelle (il peut rester bloqué sur une valeur alors que l'attribut `Door open` bascule correctement entre `open`/`closed`, cas déjà observé sur `binary_sensor.do_suite_parental`). La vérification "porte/fenêtre ouverte" teste désormais l'attribut `Door open` plutôt que l'état principal du binary_sensor.
+  **Evolution :** Aucune
 
   **Déclencheurs :**
   - Changement de `input_boolean.chauffage_horsgel`, `input_select.chauffage_mode_rdc`, `input_select.chauffage_action`
-  - Changement d'état des détecteurs de portes RDC (avec délai 5 min)
+  - Changement de l'attribut `Door open` (`open` / `closed`) d'un des 4 détecteurs de portes du RDC depuis 5 min
 
   **Fonctionnement :**
-  1. Calcule `horsgel_rdc` selon le mode HorsGel global et l'état des portes (attribut `Door open`).
+  1. Si le HorsGel global est actif → éteint `switch.contacteur_de_la_chaudiere` s'il est allumé et `horsgel_rdc` = vrai. Sinon → rallume le contacteur s'il est éteint ; `horsgel_rdc` est vrai si une porte est ouverte (attribut `Door open`), faux sinon.
   2. En parallèle, ajuste la consigne RDC selon le mode (Confort+ / Confort / Réduit).
   3. Met à jour `input_boolean.chauffage_horsgel_rdc` et envoie un mail si changement de mode.
-  4. Applique la consigne au thermostat du cellier (représentant le RDC) en activant si nécessaire.
+  4. Envoie la consigne (HorsGel ou RDC) au thermostat du cellier (représentant le RDC) si elle est différente de sa consigne actuelle ; le thermostat n'est pas rallumé automatiquement.
+
+  **Remarque :** l'état principal (on/off) des détecteurs Somfy Protexial peut rester bloqué ; le déclencheur et les conditions utilisent donc leur attribut `Door open`.
 
   **Entités principales :**
   - `climate.cellier` : thermostat RDC
@@ -38,12 +39,15 @@ triggers:
       - binary_sensor.do_salon
       - binary_sensor.do_porte_entree
     id: Portes
-    to: null
+    to:
+      - open
+      - closed
     for:
       hours: 0
       minutes: 5
       seconds: 0
     trigger: state
+    attribute: Door open
 conditions: []
 actions:
   - parallel:

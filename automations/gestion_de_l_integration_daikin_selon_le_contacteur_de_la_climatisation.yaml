@@ -1,13 +1,17 @@
 alias: Gestion de l'intégration Daikin selon le Contacteur de la Climatisation
 description: |-
+  **Statut :** Finalisé
+  **Evolution :** Aucune
+
   **Déclencheurs :**
   - `switch.contacteur_de_la_climatisation` passe à OFF
   - `switch.contacteur_de_la_climatisation` passe à ON
   - Démarrage de Home Assistant (resynchronisation)
 
-  **Fonctionnement :**
-  - Contacteur OFF → désactive toutes les entrées de l'intégration Daikin (les unités ne sont plus alimentées, évite les erreurs de connexion).
-  - Contacteur ON → réactive toutes les entrées de l'intégration Daikin.
+  **Fonctionnement :** l'action dépend de l'état réel du contacteur, et non du déclencheur.
+  1. Contacteur OFF → désactive toutes les entrées de l'intégration Daikin (les unités ne sont plus alimentées, évite les erreurs de connexion).
+  2. Contacteur ON → réactive toutes les entrées de l'intégration Daikin.
+  3. Contacteur indisponible ou inconnu (`unavailable` / `unknown`) → ne fait rien.
 
   **Entités principales :**
   - `switch.contacteur_de_la_climatisation` : alimentation physique de la clim

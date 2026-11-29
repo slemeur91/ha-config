@@ -40,12 +40,6 @@ actions:
           - action: input_boolean.turn_on
             target:
               entity_id: input_boolean.coupure_edf_en_cours
-          - action: script.notification_telephone
-            data:
-              message_type: Alerte
-              message_corp: Coupure secteur EDF détectée. La maison fonctionne sur batterie (EcoFlow à {{ states('sensor.ecoflow_battery_level') }}%).
-              message_id: coupure_edf
-            enabled: false
           - action: script.turn_on
             target:
               entity_id:
@@ -65,12 +59,6 @@ actions:
           - action: input_boolean.turn_off
             target:
               entity_id: input_boolean.coupure_edf_en_cours
-          - action: script.notification_telephone
-            data:
-              message_type: Information
-              message_corp: Le secteur EDF est rétabli.
-              message_id: coupure_edf
-            enabled: false
           - action: script.turn_on
             target:
               entity_id:

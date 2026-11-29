@@ -1,32 +1,18 @@
 alias: Notification de capteur déporté du chauffage désactivé
 description: |-
   **Statut :** Finalisé
-
   **Evolution :** Aucune
 
-
   **Déclencheurs :**
-
-  - L'un des 5 capteurs de sonde de température des chauffages de l'étage passe
-  à « Non Détecté » (off)
-
+  - L'un des 5 capteurs de sonde de température des chauffages de l'étage passe à « Non Détecté » (off)
   - Planification hebdomadaire tous les vendredis à 08h00
-
   - Déclenchement manuel
 
-
   **Fonctionnement :**
-
-  1. Quel que soit le déclencheur → vérifie les 5 capteurs et crée une
-  notification pour chacun actuellement à off. Le `message_id` évite les
-  doublons dans l'interface.
-
+  1. Quel que soit le déclencheur → vérifie les 5 capteurs et crée une notification pour chacun actuellement à off. Le `message_id` évite les doublons dans l'interface.
 
   **Entités principales :**
-
-  - 5 `binary_sensor.*_temperature_sensor` : sondes des chauffages Bureau,
-  Chambre, Suite parentale, Salle d'eau, Salle de bain
-
+  - 5 `binary_sensor.*_temperature_sensor` : sondes des chauffages Bureau, Chambre, Suite parentale, Salle d'eau, Salle de bain
   - `script.notification_ha` : création de la notification persistante
 triggers:
   - trigger: state

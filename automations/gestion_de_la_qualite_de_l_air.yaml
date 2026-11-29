@@ -6,9 +6,7 @@ description: |-
   **Déclencheurs :**
   - Tout changement de valeur de l'un des 6 capteurs : PM2.5 (moniteur Xiaomi, purificateur Mi Air, Dyson Salon), PM10, VOC et NO2 du Dyson
 
-  **Correction du 11/10/2026 :** les déclencheurs étaient des `numeric_state` avec `above: 0`, qui ne s'activaient qu'au passage de 0 à une valeur positive (donc jamais pour le moniteur Xiaomi, le Mi Air et le VOC, qui ne retombent pas à 0). Les seuils sont désormais réévalués à chaque nouvelle mesure.
-
-  **Conséquence :** un purificateur allumé à la main alors que l'air est propre est éteint dès la mesure suivante.
+  **Conséquence :** les seuils sont réévalués à chaque nouvelle mesure ; un purificateur allumé à la main alors que l'air est propre est éteint dès la mesure suivante.
 
   **Fonctionnement :**
   1. Si seuils de pollution dépassés (PM2.5 > 40, PM10 > 60, VOC > 6 ou NO2 > 6) → allume les purificateurs (Mi Air + Dyson Salon) s'ils sont éteints, active le flag purification.

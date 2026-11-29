@@ -1,9 +1,7 @@
 alias: Planification de l'Agenda
 description: |-
   **Statut :** Finalisé
-  **Evolution :** Réveil exceptionnel : un événement « Réveil » ou « Pas de réveil » dans `calendar.agenda` active `input_boolean.reveil_exceptionnel` (sinon il est désactivé) ; le réveil standard du sous-agenda est alors ignoré, et l'automatisation « Gestion d'un Réveil exceptionnel » lance le réveil à l'heure de l'événement « Réveil ».
-  Précédente : les jours d'absence (Absent / Vacance(s)) ne remplacent plus le type de journée : le sous-agenda Travail / TéléTravail / WE-Férié-Repos reste actif (et `chauffage_action` suit ce type), l'agenda Absent est activé en plus. Le HorsGel en absence est géré par « Gestion du HorsGel » (distance > 250 km).
-  Précédente : le calcul du HorsGel global (et son déclencheur `input_select.volets_mode`) est déplacé dans l'automatisation « Gestion du HorsGel ».
+  **Evolution :** Aucune
 
   **Déclencheurs :**
   - Chaque jour à 00:15
@@ -12,7 +10,7 @@ description: |-
 
   **Fonctionnement :**
   1. Si déclenché par l'alarme et que `input_select.calendrier_action` vaut Absent → `input_select.calendrier` passe à Absent si l'alarme est active, à Repos sinon.
-  2. Autres déclencheurs → interroge `calendar.agenda` pour la journée, extrait les résumés d'événements, puis :
+  2. Autres déclencheurs → interroge `calendar.agenda` pour la journée en heure locale (`today_at`, pour ne pas prendre un événement « toute la journée » du lendemain), extrait les résumés d'événements, puis :
      a. Type de journée (toujours calculé) :
         - TéléTravail → TéléTravail ;
         - jour non travaillé (`binary_sensor.workday_sensor` à off), ARTT ou Congé(s) → Repos ;
@@ -21,6 +19,8 @@ description: |-
      b. Absence (mots-clés Absent / Vacance(s)) → active en plus `calendar.agenda_absent`, `calendrier_action` = Absent, `calendrier` = Absent si l'alarme est armée (absent), sinon Repos. Hors absence → désactive `calendar.agenda_absent`.
      c. Réveil exceptionnel (mots-clés Réveil / Pas de réveil) → `input_boolean.reveil_exceptionnel` à on, sinon off.
      d. Envoie un mail avec le mode retenu.
+
+  **Remarque :** lorsque `input_boolean.reveil_exceptionnel` est à on, le réveil standard du sous-agenda est ignoré ; « Gestion d'un Réveil exceptionnel » lance le réveil à l'heure de l'événement « Réveil ». Le HorsGel global est calculé par « Gestion du HorsGel ».
 
   **Entités principales :**
   - `calendar.agenda` : source de la planification journalière
@@ -73,16 +73,10 @@ actions:
         target:
           entity_id: calendar.agenda
         data:
-          start_date_time: '{{ now().strftime(''%Y-%m-%d'') }} 00:00:00Z'
-          end_date_time: '{{ now().strftime(''%Y-%m-%d'') }} 23:59:59Z'
+          start_date_time: '{{ today_at(''00:00'') }}'
+          end_date_time: '{{ today_at(''23:59:59'') }}'
         response_variable: events_today
-      - variables:
-          today: '{{ now().strftime(''%Y-%m-%d'') }}'
-          summaries: |-
-            {{ events_today['calendar.agenda']['events']
-               | selectattr('start', '>=', today)
-               | map(attribute='summary') | list }}
-        enabled: false
+        note: 'Journée en heure locale (today_at) : l''ancienne plage en UTC (…Z) débordait sur 00:00–00:59 du lendemain et captait les événements « toute la journée » du lendemain'
       - variables:
           today: '{{ now().strftime(''%Y-%m-%d'') }}'
           summaries: |-

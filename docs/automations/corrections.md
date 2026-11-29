@@ -7,7 +7,7 @@
 ## `automation.correction_de_l_onduleur` — Correction de l'Onduleur
 > [📄 Voir le YAML](../../automations/correction_de_l_onduleur.yaml)
 
-**Statut :** Finalisé | **Evolution :** Aucune.
+**Statut :** Finalisé | **Evolution :** Aucune
 
 **Déclencheurs :**
 - Démarrage de Home Assistant (`homeassistant start`) — id: Démarrage
@@ -32,10 +32,11 @@
 
 **Statut :** Finalisé | **Evolution :** Aucune
 
-**Déclencheur :**
+**Déclencheurs :**
 - `fan.zhimi_m1_6186_air_purifier` reste indisponible pendant 30 secondes (le purificateur ne répond plus)
 
-**Condition :** le purificateur est toujours indisponible au moment de l'exécution.
+**Conditions :**
+- Le purificateur est toujours indisponible au moment de l'exécution.
 
 **Fonctionnement :**
 1. Vérifie l'état de `switch.multiprise_du_salon_droite_2_purificateur` (Prise 2 - Purificateur).
@@ -54,13 +55,16 @@
 **Statut :** Finalisé | **Evolution :** Aucune
 
 **Déclencheurs :**
-- `sensor.powerstream_6231_status` ou `sensor.ecoflow_status` → "assume_offline"
+- `sensor.powerstream_6231_status` ou `sensor.ecoflow_status` passe à "assume_offline"
 - Lever du soleil
 
 **Fonctionnement :**
-1. Attend 5 s.
-2. PowerStream offline + soleil levé → cycle désactivation/réactivation (15 s).
-3. EcoFlow offline → même cycle.
+1. Attend 5 secondes.
+2. Si le PowerStream est offline ET que le soleil est levé → désactive puis réactive l'appareil dans Home Assistant (`homeassistant.disable_device` / `homeassistant.enable_device`, 15 secondes d'intervalle).
+3. Si l'EcoFlow Delta Max est offline → désactive puis réactive l'appareil dans Home Assistant (`homeassistant.disable_device` / `homeassistant.enable_device`, 15 secondes d'intervalle).
+
+**Entités principales :**
+- `sensor.powerstream_6231_status` / `sensor.ecoflow_status` : état des appareils EcoFlow
 
 **Entrées utilisées :** Aucune entrée helper.
 
@@ -69,7 +73,7 @@
 ## `automation.klf200_filet_de_securite_de_la_prise` — KLF200 - Filet de sécurité de la prise
 > [📄 Voir le YAML](../../automations/klf200_filet_de_securite_de_la_prise.yaml)
 
-**Statut :** Nouveau (créé le 11/10/2026, désactivé en attente de validation) — remplace `Sécurité KLF200 - Remise sous tension` | **Evolution :** Aucune
+**Statut :** Finalisé | **Evolution :** Aucune
 
 **Rôle :** garantit que la prise du KLF200 ne reste jamais éteinte, quelle qu'en soit la cause (coupure manuelle oubliée, échec de la remise sous tension dans `KLF200 - Surveillance et réparation graduée`, redémarrage de HA pendant une coupure). Totalement indépendante de l'automatisation de réparation : celle-ci ne coupe que 30 secondes, donc les deux n'entrent jamais en concurrence.
 
@@ -91,9 +95,9 @@
 ## `automation.klf200_redemarrage_de_la_passerelle_a_l_arret_de_ha` — KLF200 - Redémarrage de la passerelle à l'arrêt de HA
 > [📄 Voir le YAML](../../automations/klf200_redemarrage_de_la_passerelle_a_l_arret_de_ha.yaml)
 
-**Statut :** Nouveau (créé le 11/10/2026, désactivé en attente de validation) — à vérifier sur un redémarrage réel | **Evolution :** Aucune
+**Statut :** Finalisé | **Evolution :** Aucune
 
-**Rôle :** prévention. Le KLF200 n'accepte qu'une ou deux connexions et ne libère pas toujours celle de Home Assistant quand celui-ci s'arrête ; il peut alors refuser la reconnexion au démarrage suivant. Redémarrer la passerelle au moment où HA s'arrête la laisse propre pour le retour. C'est l'ancien correctif de la documentation officielle (`velux.reboot_gateway`), adapté au bouton qui a remplacé cette action.
+**Rôle :** prévention. Le KLF200 n'accepte qu'une ou deux connexions et ne libère pas toujours celle de Home Assistant quand celui-ci s'arrête ; il peut alors refuser la reconnexion au démarrage suivant. Redémarrer la passerelle au moment où HA s'arrête vise à la laisser propre pour le retour. Même principe que l'action `velux.reboot_gateway` de la documentation officielle, aujourd'hui remplacée par un bouton.
 
 **Déclencheurs :**
 - Arrêt de Home Assistant (`homeassistant shutdown`)
@@ -101,7 +105,7 @@
 **Fonctionnement :**
 1. Appuie sur `button.klf_200_gateway_redemarrer`.
 
-**Limite :** à l'arrêt, HA ne laisse qu'environ 20 secondes aux automatisations ; il faut vérifier sur un redémarrage que l'appui a bien le temps d'aboutir (horodatage du bouton mis à jour).
+**Limite :** à l'arrêt, HA ne laisse qu'environ 20 secondes aux automatisations. L'horodatage du bouton confirme que l'appui est envoyé, mais pas que la passerelle a réellement redémarré. Si le bouton est indisponible à l'arrêt, la passerelle n'est pas redémarrée.
 
 **Entités principales :**
 - `button.klf_200_gateway_redemarrer` : redémarrage logiciel de la passerelle
@@ -111,9 +115,9 @@
 ## `automation.klf200_surveillance_et_reparation_graduee` — KLF200 - Surveillance et réparation graduée
 > [📄 Voir le YAML](../../automations/klf200_surveillance_et_reparation_graduee.yaml)
 
-**Statut :** Actif — remplace `Correction de l'intégration du KLF200` et `KLF200 - Surveillance et réparation automatique` | **Evolution :** 11/11/2026 — suppression de l'étape « redémarrage par le bouton de la passerelle » (toujours sautée, le bouton étant indisponible avec les volets) ; attente au démarrage ramenée de 10 à 5 minutes ; après chaque remise sous tension, jusqu'à 3 rechargements espacés de 3 minutes au lieu d'un seul rechargement suivi d'une longue attente (constat du 11/11 : l'intégration ne réessaie pas seule après un rechargement raté). Version précédente conservée, désactivée, dans `KLF200 - Surveillance et réparation graduée 2`.
+**Statut :** Finalisé | **Evolution :** Aucune
 
-**Principe :** détection patiente (5 min), réparation du plus doux au plus fort, nombre d'essais limité. Les anciennes versions coupaient la prise avant que la passerelle ait fini de se reconnecter (environ 3 min après remise sous tension), ce qui entretenait des cycles de coupure.
+**Principe :** détection patiente (5 min), réparation du plus doux au plus fort, nombre d'essais limité. Après une remise sous tension, la passerelle met environ 3 min à se reconnecter : couper la prise plus tôt entretiendrait des cycles de coupure. L'intégration ne réessaie pas seule après un rechargement raté, d'où les rechargements répétés.
 
 **Déclencheurs :**
 - Démarrage de Home Assistant — id: start
@@ -214,11 +218,11 @@
 - Vérification périodique toutes les 15 minutes
 
 **Conditions :**
-- Les 7 entités Connectivité Netatmo (une par module) sont toutes indisponibles
+- Les 7 entités Connectivité (une par module Netatmo) sont toutes indisponibles
 
 **Fonctionnement :**
-1. Démarrage HA → attend 3 minutes (laisse le temps à l'intégration de remonter son état).
-2. Si les 7 entités Connectivité sont indisponibles → recharge l'intégration Netatmo puis envoie une notification persistante.
+1. Démarrage HA → attend 3 minutes (laisse le temps à l'intégration Netatmo de remonter son état).
+2. Si les 7 entités Connectivité sont indisponibles → recharge l'intégration Netatmo puis envoie une notification persistante pour garder une trace de l'intervention.
 
 **Entités principales :**
 - `binary_sensor.netatmo_*_connectivite` (7 modules)

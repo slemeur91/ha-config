@@ -13,7 +13,7 @@
 
 **Déclencheurs :**
 - Lever et coucher du soleil
-- Température extérieure franchit un seuil (< 7°C ou > 20°C)
+- Température extérieure franchit un seuil (< 7°C ou > 23°C)
 - Changement de l'indice UV ou de la condition météo journalière
 
 **Fonctionnement :**
@@ -21,6 +21,11 @@
 2. Recalcule en parallèle le compteur soleil (3 critères : température > 20°C, UV > 4, condition = Ensoleillé).
 3. Active `input_boolean.volets_soleil` si le compteur atteint au moins 2 critères, le désactive sinon.
 4. Positionne `input_select.volets_mode` selon la température : Hiver si < 7°C, Été si > 23°C.
+
+**Entités principales :**
+- `counter.compteur_soleil` : accumulation des critères soleil
+- `input_boolean.volets_soleil` : activation du mode protection solaire
+- `input_select.volets_mode` : mode Été / Hiver des volets
 
 **Entrées utilisées :**
 
@@ -35,9 +40,7 @@
 ## `automation.scenario_coverautomatic` — Scénario coverAutomatic
 > [📄 Voir le YAML](../../automations/scenario_coverautomatic.yaml)
 
-**Statut :** Finalisé | **Evolution :** Le scénario `vacation` n'est plus choisi pour une simple sortie : il faut l'alarme armée en mode absent ET une vraie absence (domicile Vacances, agenda Absent via `input_select.calendrier_action`, ou plus de 250 km via `binary_sensor.maison_absence_longue`). Ajout des déclencheurs correspondants. Volontairement indépendant de `input_boolean.chauffage_horsgel` (actif aussi l'été / > 22 °C).
-
-Précédente : `vacation` dès que domicile Absent ou Vacances ET alarme armée en mode absent ; Ajout du déclencheur `alarm_control_panel.alarme` ; mode `restart` (armement de l'alarme puis changement du domicile rapprochés).
+**Statut :** Finalisé | **Evolution :** Aucune
 
 **Déclencheurs :**
 - Changement de `input_select.volets_mode` (Eté / Hiver)
@@ -52,7 +55,7 @@ Sélectionne le scénario de l'intégration Cover Automatic via `select.cuisine_
 2. Sinon, volets en mode Eté → scénario `summer`.
 3. Sinon, volets en mode Hiver → scénario `winter`.
 
-**Remarque :** seul le sélecteur de scénario du volet de la cuisine est piloté ici ; au retour, le désarmement de l'alarme et le passage du domicile à Présent relancent l'évaluation et rétablissent le scénario saisonnier.
+**Remarque :** seul le sélecteur de scénario du volet de la cuisine est piloté ici ; au retour, le désarmement de l'alarme et le passage du domicile à Présent relancent l'évaluation et rétablissent le scénario saisonnier. Une simple sortie ne suffit pas pour passer en `vacation`. Cette automatisation est volontairement indépendante de `input_boolean.chauffage_horsgel`, qui est aussi actif l'été ou au-dessus de 22 °C. Le mode `restart` tient compte d'un armement de l'alarme et d'un changement du domicile rapprochés.
 
 **Entités principales :**
 - `input_select.volets_mode` : mode saisonnier des volets

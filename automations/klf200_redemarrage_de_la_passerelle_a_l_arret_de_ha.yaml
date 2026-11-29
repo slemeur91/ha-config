@@ -1,9 +1,9 @@
 alias: KLF200 - Redémarrage de la passerelle à l'arrêt de HA
 description: |-
-  **Statut :** Nouveau (créé le 11/10/2026, désactivé en attente de validation) — à vérifier sur un redémarrage réel
+  **Statut :** Finalisé
   **Evolution :** Aucune
 
-  **Rôle :** prévention. Le KLF200 n'accepte qu'une ou deux connexions et ne libère pas toujours celle de Home Assistant quand celui-ci s'arrête ; il peut alors refuser la reconnexion au démarrage suivant. Redémarrer la passerelle au moment où HA s'arrête la laisse propre pour le retour. C'est l'ancien correctif de la documentation officielle (`velux.reboot_gateway`), adapté au bouton qui a remplacé cette action.
+  **Rôle :** prévention. Le KLF200 n'accepte qu'une ou deux connexions et ne libère pas toujours celle de Home Assistant quand celui-ci s'arrête ; il peut alors refuser la reconnexion au démarrage suivant. Redémarrer la passerelle au moment où HA s'arrête vise à la laisser propre pour le retour. Même principe que l'action `velux.reboot_gateway` de la documentation officielle, aujourd'hui remplacée par un bouton.
 
   **Déclencheurs :**
   - Arrêt de Home Assistant (`homeassistant shutdown`)
@@ -11,7 +11,7 @@ description: |-
   **Fonctionnement :**
   1. Appuie sur `button.klf_200_gateway_redemarrer`.
 
-  **Limite :** à l'arrêt, HA ne laisse qu'environ 20 secondes aux automatisations ; il faut vérifier sur un redémarrage que l'appui a bien le temps d'aboutir (horodatage du bouton mis à jour).
+  **Limite :** à l'arrêt, HA ne laisse qu'environ 20 secondes aux automatisations. L'horodatage du bouton confirme que l'appui est envoyé, mais pas que la passerelle a réellement redémarré. Si le bouton est indisponible à l'arrêt, la passerelle n'est pas redémarrée.
 
   **Entités principales :**
   - `button.klf_200_gateway_redemarrer` : redémarrage logiciel de la passerelle

@@ -52,17 +52,17 @@
 **Statut :** Finalisé | **Evolution :** Aucune
 
 **Déclencheurs :**
-- `sensor.ecoflow_ac_in_volts` passe sous 100V pendant 60s (coupure confirmée)
-- `sensor.ecoflow_ac_in_volts` repasse au-dessus de 100V pendant 30s (rétablissement)
+- Tension d'entrée AC de l'onduleur EcoFlow DELTA Max (`sensor.ecoflow_ac_in_volts`) passe sous 100V pendant 60s (coupure)
+- Tension repasse au-dessus de 100V pendant 30s (rétablissement)
 
 **Fonctionnement :**
-1. Coupure (60s sous 100V) → active le verrou `input_boolean.coupure_edf_en_cours`, notifie le téléphone.
-2. Rétablissement (30s au-dessus de 100V) ET verrou actif → désactive le verrou, notifie.
+1. Coupure confirmée (60s sous 100V) → active le verrou `input_boolean.coupure_edf_en_cours`, notifie le téléphone.
+2. Rétablissement confirmé (30s au-dessus de 100V) ET verrou actif → désactive le verrou, notifie le téléphone.
 
-**Note :** Le verrou évite les fausses alertes "rétabli" lors des micro-coupures de communication EcoFlow (~5–10s) qui ne sont pas de vraies coupures secteur.
+**Note :** le verrou évite les fausses alertes "rétabli" lors des micro-coupures de communication de l'EcoFlow (reconnexion Bluetooth/cloud, ~5-10s) qui ne sont pas de vraies coupures secteur.
 
 **Entités principales :**
-- `sensor.ecoflow_ac_in_volts` : tension secteur mesurée par l'onduleur EcoFlow DELTA Max
+- `sensor.ecoflow_ac_in_volts` : tension secteur mesurée par l'onduleur
 - `input_boolean.coupure_edf_en_cours` : verrou anti-faux-positifs
 - `script.notification_telephone` : notification push iPhone
 
@@ -71,7 +71,7 @@
 ## `automation.notification_des_alertes_de_defaut_des_onduleurs_ups` — Notification des Alertes de défaut des Onduleurs - UPS
 > [📄 Voir le YAML](../../automations/notification_des_alertes_de_defaut_des_onduleurs_ups.yaml)
 
-**Statut :** Finalisé | **Evolution :** Correction du 11/10/2026 — la branche de l'onduleur réseau Ups notifiait 'Replace battery!' à chaque changement de son code d'état ; elle est désormais filtrée sur les flags anormaux, comme la branche Eaton_Usb.
+**Statut :** Finalisé | **Evolution :** Aucune
 
 **Déclencheurs :**
 - Changement d'état de `sensor.ups_code_d_etat` (onduleur réseau Ups, code d'état NUT ups.status) — id: ups_reseau

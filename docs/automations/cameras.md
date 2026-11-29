@@ -52,7 +52,7 @@
 **Statut :** Finalisé | **Evolution :** Aucune
 
 **Déclencheurs :**
-- Sonnette du portier (`binary_sensor.exterieur_slm_portier_visiteur` → on) — **actif**
+- Sonnette du portier (`binary_sensor.exterieur_slm_portier_visiteur` → on) — actif
 - Présence devant le portier (`binary_sensor.exterieur_slm_portier_personne` → on) — désactivé
 - Mouvement devant le portier (`binary_sensor.exterieur_slm_portier_mouvement_2`) — désactivé
 
@@ -60,4 +60,6 @@
 1. Selon le déclencheur, compose la variable `message_portier` : "Appuis sur la sonnette", "Présence devant le portier" ou "Mouvement devant le portier".
 2. Appelle `script.notification_snapshot_du_portier` via `script.turn_on` (fire-and-forget) avec le type et le message.
 
-**Entités utilisées :** `binary_sensor.exterieur_slm_portier_visiteur`, `binary_sensor.exterieur_slm_portier_personne`, `binary_sensor.exterieur_slm_portier_mouvement_2`, `script.notification_snapshot_du_portier`
+**Entités principales :**
+- `binary_sensor.exterieur_slm_portier_visiteur`, `binary_sensor.exterieur_slm_portier_personne`, `binary_sensor.exterieur_slm_portier_mouvement_2` : détection
+- `script.notification_snapshot_du_portier` : notification avec capture

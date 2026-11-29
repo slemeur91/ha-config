@@ -1,7 +1,7 @@
 alias: Correction de l'Onduleur
 description: |-
   **Statut :** Finalisé
-  **Evolution :** Aucune.
+  **Evolution :** Aucune
 
   **Déclencheurs :**
   - Démarrage de Home Assistant (`homeassistant start`) — id: Démarrage

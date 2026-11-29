@@ -1,7 +1,7 @@
 alias: Notification d'Ouverture ou Fermeture des fenêtres
 description: |-
   **Statut :** Finalisé
-  **Evolution :** Correction — les détecteurs `binary_sensor.do_*` (Somfy Protexial) ont un état principal (on/off) qui ne reflète pas fiablement l'ouverture réelle de la fenêtre (il peut rester bloqué sur "on" alors que l'attribut `Door open` bascule correctement entre `open`/`closed` en continu, cas observé sur `binary_sensor.do_suite_parental`). Toutes les vérifications d'ouverture/fermeture testent désormais l'attribut `Door open` plutôt que l'état principal du binary_sensor.
+  **Evolution :** Aucune
 
   **Déclencheurs :**
   - Changement des températures intérieures/extérieure, de la prévision Météo-France, des consignes CoverAutomatic (froide/chaude A et B), de la consigne de pluie, du mode été/hiver, ou des indicateurs de pluie (prévision + pluviomètre)
@@ -15,6 +15,8 @@ description: |-
   2. Regroupe les pièces concernées en deux annonces vocales au maximum par déclenchement (une pour les fermetures, une pour les ouvertures), avec accord singulier/pluriel automatique (ex : "C'est le moment de fermer les fenêtres du Bureau, de la Suite parentale et du Rez de chaussée").
   3. Anti-répétition : chaque sens (fermer/ouvrir) est bloqué par pièce si la même annonce a déjà été faite il y a moins de 15 minutes (horodatage par pièce et par sens dans des helpers `input_datetime` dédiés, mis à jour uniquement pour les pièces citées).
   4. Choix assumé : l'annonce de fermeture est toujours prononcée, quel que soit `input_boolean.annonces_volets` (protection contre la chaleur ou le froid), alors que l'annonce d'ouverture n'est prononcée que si `input_boolean.annonces_volets` est à on. Dans les deux cas l'horodatage anti-répétition est mis à jour.
+
+  **Remarque :** l'état principal (on/off) des détecteurs Somfy Protexial peut rester bloqué ; l'ouverture est donc toujours lue dans leur attribut `Door open`.
 
   **Entités principales :**
   - `input_boolean.annonces_volets` : autorise l'annonce d'ouverture
