@@ -261,7 +261,7 @@
 
 ## Assistants vocaux (1 appareil)
 
-> 🔧 **Marketplace** — Intégration : **Alexa Media Player**
+> 🔧 **Marketplace** — Intégration : **Alexa Media Player** *(actuellement désactivée)*
 > ☁️ Cloud
 
 | Nb | Fabricant | Modèle | Localisation |

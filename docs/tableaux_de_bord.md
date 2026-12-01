@@ -30,7 +30,7 @@ Tableau de bord principal, organisé en 13 vues.
 | Lave Vaisselle | Cycles du lave-vaisselle, du lave-linge et du sèche-linge : état, puissance, début, fin, durée, consommation et coût | WashData Card, HA Appliance Card, button-card, Mushroom, apexcharts-card |
 | Streaming | Classement et catalogue des films et séries | cartes Streaming Top FR |
 | Cave à vin | Inventaire de la cave | cartes Cork Dork et Millésime |
-| Météo | Météo et confort intérieur | carte Hestia Weather (météo), cartes Hestia Comfort (confort maison, confort par pièce) |
+| Météo | Météo, confort intérieur et énergie | carte Hestia Weather (météo), cartes Hestia Comfort (confort maison, confort par pièce), carte Hestia Energy |
 
 ---
 
@@ -63,6 +63,7 @@ En plus des [cartes Lovelace Marketplace](marketplace.md), plusieurs intégratio
 | `custom:wine-cellar-card` | Cork Dork | 1 |
 | `custom:millesime-card` | Millésime — Cave à Vin | 1 |
 | `custom:hestia-weather-card` | Hestia Weather | 1 |
-| `custom:hestia-comfort-home-card`, `custom:hestia-comfort-card` | Hestia Comfort | 2 |
+| `custom:hestia-comfort-home-card`, `custom:hestia-comfort-card` | Hestia Comfort | 3 |
+| `custom:hestia-energy-card` | Hestia Energy | 1 |
 
 Une ressource est écrite à la main (ressource « inline ») : la traduction française de la carte Cork Dork, surcouche personnelle qui traduit l'interface sans modifier le fichier d'origine.

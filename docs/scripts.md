@@ -1,4 +1,4 @@
-# 📜 Scripts (21)
+# 📜 Scripts (20)
 
 [← Retour README](../README.md)
 
@@ -190,28 +190,6 @@
 - button.rotel_off, button.rotel_video1/2/3 : commandes de l'ampli (extinction / sélection d'entrée)
 - device_tracker.slm_rotel_slm_rotel, binary_sensor.192_168_51_55 (ping) : présence réseau de l'ampli, utilisée pour vérifier l'état atteint
 - input_select.hifi_source : source sélectionnée, détermine l'entrée vidéo activée
-
----
-
-### `script.allumer_eteindre_apple_tv_salon` — Allumer/Éteindre Apple TV du Salon
-> [📄 Voir le YAML](../scripts/allumer_eteindre_apple_tv_salon.yaml)
-
-**Statut :** Finalisé | **Evolution :** Aucune
-
-**Rôle :** Allume ou éteint l'Apple TV du Salon en fiabilisant la commande (rechargement de l'intégration puis vérification de l'état atteint). Aucun script ni automatisation ne l'appelle : 'Gestion de la HiFi' pilote l'Apple TV directement (`media_player.turn_on` / `turn_off`) ; le script reste disponible pour un appel manuel.
-
-**Paramètres :**
-- action : 'on' ou 'off'
-
-**Fonctionnement :**
-1. Recharge l'intégration Apple TV, puis attend (jusqu'à 20s) que remote.apple_tv_du_salon repasse à 'on' (= connexion pyatv rétablie) au lieu d'un délai fixe.
-2. action 'off' → envoie 'suspend' via remote.send_command (contourne le garde power_state de media_player.turn_off), puis attend jusqu'à 15s que media_player passe à 'off'.
-3. action 'on' → appelle media_player.turn_on, puis attend jusqu'à 20s que media_player quitte l'état 'off'.
-4. Si l'état attendu n'est pas atteint, une entrée logbook est créée pour rendre l'échec visible (au lieu d'un échec totalement silencieux).
-
-**Entités principales :**
-- media_player.apple_tv_du_salon : état vérifié, cible de l'allumage
-- remote.apple_tv_du_salon : cible du rechargement et de la commande d'extinction
 
 ---
 
@@ -444,7 +422,7 @@ Music Assistant joue l'annonce de façon synchronisée sur les enceintes du grou
 
 ## Scripts Pyscript
 
-> Les scripts pyscript sont dans `/config/pyscript/` et chargés par l'intégration **pyscript** (Marketplace). Ce ne sont pas des entités `script.*` : ils ne sont pas comptés dans les 21 scripts ci-dessus. 3 fichiers exposent 4 services.
+> Les scripts pyscript sont dans `/config/pyscript/` et chargés par l'intégration **pyscript** (Marketplace). Ce ne sont pas des entités `script.*` : ils ne sont pas comptés dans les 20 scripts ci-dessus. 3 fichiers exposent 4 services.
 
 | Service | Rôle | Appelé par | Source |
 |---|---|---|---|

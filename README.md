@@ -7,21 +7,21 @@
 | Élément | Valeur |
 |---|---|
 | Version HA | 2026.x.x |
-| Entités totales | 3 327 |
+| Entités totales | 3 318 |
 | Domaines (types d'entités) | 47 |
 | Zones / Pièces | 23 |
 | Appareils connectés | **196** |
 | Automatisations | **69** |
-| Scripts | **21** |
-| Entrées (helpers) | **180** — [détail par catégorie](docs/entrees.md) |
+| Scripts | **20** |
+| Entrées (helpers) | **186** — [détail par catégorie](docs/entrees.md) |
 | Modules complémentaires (Add-ons) | **18** |
-| Intégrations Marketplace | **37** (36 configurées) |
+| Intégrations Marketplace | **41** (39 configurées) |
 | Cartes Lovelace Marketplace | **22** (16 utilisées) |
 | Tableaux de bord | **3** (dont 1 en cours) |
 
 ---
 
-### ⚙️ Configuration principale (4)
+### ⚙️ Configuration principale (3)
 
 [Voir la documentation complète →](docs/configuration.md)
 
@@ -30,7 +30,6 @@
 | Débogage — Logger | Niveaux `debug` pour Somfy Protexial, Local Agenda, Apple TV, pyatv |
 | Événements de log — System Log | `fire_event: true` requis pour l'automatisation de surveillance des erreurs |
 | Personnalisation — Homeassistant | Packages + correction `state_class: total` sur 28 capteurs d'énergie |
-| Notifications SMTP (email) | Serveur SMTP local, `notify.email`, port 25 |
 
 ---
 
@@ -206,14 +205,13 @@
 
 ---
 
-## 📜 Scripts (21)
+## 📜 Scripts (20)
 
 [Voir la documentation complète →](docs/scripts.md)
 
 | Script | Rôle |
 |---|---|
 | `allumer_eteindre_amplificateur_rotel` | Allume/Éteint l'ampli ROTEL et sélectionne l'entrée vidéo |
-| `allumer_eteindre_apple_tv_salon` | Allume/Éteint l'Apple TV du salon |
 | `delete_all_orphaned_entities` | Supprime les entités orphelines |
 | `entrees_a_conserver` | Référence les entrées utilisées hors automatisations (ne fait rien) |
 | `gestion_du_reveil` | Déclenchement réveil musical |
@@ -261,18 +259,18 @@
 | Studio Code Server | — | VSCode intégré | [hassio-addons/addon-vscode](https://github.com/hassio-addons/addon-vscode) | 📦 Communauté |
 | Terminal & SSH | — | Accès terminal | [home-assistant/addons](https://github.com/home-assistant/addons/tree/master/ssh) | 🏠 Officiel HA |
 | Z-Wave JS | — | Réseau Z-Wave *(désactivé — remplacé par Z-Wave JS UI)* | [home-assistant/addons](https://github.com/home-assistant/addons/tree/master/zwave_js) | 🏠 Officiel HA |
-| Z-Wave JS UI | 25 | Interface Z-Wave JS complète + publication MQTT | [hassio-addons/addon-zwave-js-ui](https://github.com/hassio-addons/addon-zwave-js-ui) | 📦 Communauté |
+| Z-Wave JS UI | 22 | Interface Z-Wave JS complète + publication MQTT | [hassio-addons/addon-zwave-js-ui](https://github.com/hassio-addons/addon-zwave-js-ui) | 📦 Communauté |
 | Zigbee2MQTT | 26 | Réseau Zigbee | [zigbee2mqtt/hassio-zigbee2mqtt](https://github.com/zigbee2mqtt/hassio-zigbee2mqtt) | 📦 Communauté |
 
 ---
 
-## 🛠️ Marketplace — Intégrations (37)
+## 🛠️ Marketplace — Intégrations (41)
 
 > Le **Marketplace** est le nouveau nom de HACS dans Home Assistant : il fait désormais partie de HA et n'apparaît plus comme une intégration installée.
 
 [Voir la documentation complète →](docs/marketplace.md)
 
-**37 intégrations installées, dont 36 configurées** (PDF Scrape est téléchargée mais sans configuration).
+**41 intégrations installées, dont 39 configurées** (PDF Scrape et EcoFlow BLE sont téléchargées mais sans configuration). Alexa Media Player est configurée mais désactivée.
 
 > 🔧 **Marketplace** = disponible dans le catalogue standard du Marketplace, sans dépôt personnalisé
 > 🔧 **Marketplace Communauté** = dépôt tiers à ajouter manuellement dans les dépôts personnalisés du Marketplace
@@ -280,7 +278,8 @@
 
 | Intégration | Appareils | Rôle | GitHub | Source |
 |---|---|---|---|---|
-| Alexa Media Player | 2 | Contrôle des appareils Amazon Alexa | [alandtse/alexa_media_player](https://github.com/alandtse/alexa_media_player) | 🔧 Marketplace |
+| Alexa Media Player | — | Contrôle des appareils Amazon Alexa *(configurée, désactivée)* | [alandtse/alexa_media_player](https://github.com/alandtse/alexa_media_player) | 🔧 Marketplace |
+| Apparent Temperature | — | Température apparente de 4 pièces | [Limych/ha-apparent-temperature](https://github.com/Limych/ha-apparent-temperature) | 🔧 Marketplace |
 | Atmo France | 1 | Qualité de l'air (Cheptainville) | [sebcaps/atmofrance](https://github.com/sebcaps/atmofrance) | 🔧 Marketplace |
 | Battery Notes | — | Suivi des types et dates de remplacement de piles | [andrew-codechimp/HA-Battery-Notes](https://github.com/andrew-codechimp/HA-Battery-Notes) | 🔧 Marketplace |
 | Cork Dork | — | Suivi de la cave à vin par lecture de codes-barres, avec plan des étagères | [BaconWappedBitcoin/ha-wine-cellar](https://github.com/BaconWappedBitcoin/ha-wine-cellar) | 🔧 Marketplace Communauté |
@@ -288,10 +287,12 @@
 | DomoLink-Mistral IA | — | Diagnostic HA, agent Assist et analyse des journaux par Mistral AI | [SocrateMobile/DomoLink-Mistral](https://github.com/SocrateMobile/DomoLink-Mistral) | 🔧 Marketplace Communauté |
 | Dyson Local | 2 | Intégration locale (sans cloud) des appareils Dyson | [libdyson-wg/ha-dyson](https://github.com/libdyson-wg/ha-dyson) | 🔧 Marketplace |
 | Ecodevices RT2 | 1 | Mesure de consommation multi-circuits (GCE) | [pcourbin/ecodevices_rt2](https://github.com/pcourbin/ecodevices_rt2) | 🔧 Marketplace |
+| EcoFlow BLE | — | Connexion locale en Bluetooth aux appareils EcoFlow *(installée, non configurée)* | [rabits/ha-ef-ble](https://github.com/rabits/ha-ef-ble) | 🔧 Marketplace |
 | EcoFlow Cloud | 2 | Appareils EcoFlow (batterie DELTA Max, PowerStream) | [snell-evan-itt/hassio-ecoflow-cloud-US](https://github.com/snell-evan-itt/hassio-ecoflow-cloud-US) | 🔧 Marketplace |
-| Frigate | 1 | Intégration du NVR Frigate (détection de personnes sur caméra) | [blakeblackshear/frigate-hass-integration](https://github.com/blakeblackshear/frigate-hass-integration) | 🔧 Marketplace |
+| Frigate | 2 | Intégration du NVR Frigate (détection de personnes sur caméra) | [blakeblackshear/frigate-hass-integration](https://github.com/blakeblackshear/frigate-hass-integration) | 🔧 Marketplace |
 | HAGHS | — | Score global de santé de l'instance Home Assistant | [HA-Pulse/home-assistant-global-health-score](https://github.com/HA-Pulse/home-assistant-global-health-score) | 🔧 Marketplace |
 | Heating & Cooling Degree Days | 1 | Degrés-jours de chauffage et de climatisation (base 18 °C) | [alepee/hass-heating_cooling_degree_days](https://github.com/alepee/hass-heating_cooling_degree_days) | 🔧 Marketplace Communauté |
+| Hestia Energy | 1 | Conseiller énergie : coûts en euros, veille de nuit et conseils d'économie, avec sa carte | [hestiaFB/hestia-energy-integration](https://github.com/hestiaFB/hestia-energy-integration) | 🔧 Marketplace Communauté |
 | Hestia Weather | 1 | Météo enrichie : carte, ressenti, alertes, bulletin et tendances à partir des prévisions et de la station | [hestiaFB/hestia-weather-integration](https://github.com/hestiaFB/hestia-weather-integration) | 🔧 Marketplace Communauté |
 | Hestia Comfort | — | Confort par pièce (9 pièces + logement), conseils d'aération et recommandations expliquées | [hestiaFB/hestia-comfort-integration](https://github.com/hestiaFB/hestia-comfort-integration) | 🔧 Marketplace Communauté |
 | Home Architect | — | Éditeur de plan de la maison et tableau de bord associé | [SocrateMobile/home-architect](https://github.com/SocrateMobile/home-architect) | 🔧 Marketplace Communauté |
@@ -302,6 +303,7 @@
 | Millésime — Cave à Vin | — | Inventaire de la cave à vin | [Redsklns/ha-millesime](https://github.com/Redsklns/ha-millesime) | 🔧 Marketplace Communauté |
 | My EcoWatt by RTE | — | Signaux de sobriété électrique RTE | [kamaradclimber/rte-ecowatt](https://github.com/kamaradclimber/rte-ecowatt) | 🔧 Marketplace |
 | Orange Livebox | 1 | Supervision de la Livebox Orange | [cyr-ius/hass-livebox-component](https://github.com/cyr-ius/hass-livebox-component) | 🔧 Marketplace |
+| Owlnest 3D Floorplan | — | Carte de plan interactif de la maison en 3D *(en test)* | [MestrieEsteban/ha-owlnest](https://github.com/MestrieEsteban/ha-owlnest) | 🔧 Marketplace Communauté |
 | PDF Scrape | — | Création de capteurs à partir de fichiers PDF en ligne *(installée, non configurée)* | [iluvdata/pdf_scrape](https://github.com/iluvdata/pdf_scrape) | 🔧 Marketplace |
 | Powercalc | 16 | Estimation de la consommation électrique des lumières | [bramstroker/homeassistant-powercalc](https://github.com/bramstroker/homeassistant-powercalc) | 🔧 Marketplace |
 | pyscript | 3 | Scripts Python avancés dans HA (gazpar_energy, linky_energy, surveillance_station_recording) | [custom-components/pyscript](https://github.com/custom-components/pyscript) | 🔧 Marketplace |

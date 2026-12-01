@@ -10,16 +10,16 @@
 **Statut :** Finalisé | **Evolution :** Aucune
 
 **Déclencheurs :**
-- Occupation détectée par `binary_sensor.personne_person_occupancy`
+- Personne détectée par Frigate sur slm-camera5 (`binary_sensor.slm_camera5_person_occupancy` → on)
 
 **Conditions :**
 - iPhone de Sylvain hors de la zone domicile, ou alarme armée (absent ou nuit)
 
 **Fonctionnement :**
-1. Si l'occupation est toujours détectée → lance `script.notification_snapshot_de_slm_camera5` (capture image + vidéo de slm-camera5, envoi par mail) avec le type 'slm-camera5' et le message 'Détection sur slm-camera5'.
+1. Si la personne est toujours détectée → lance `script.notification_snapshot_de_slm_camera5` (capture image + vidéo de slm-camera5, envoi par mail) avec le type 'slm-camera5' et le message 'Détection sur slm-camera5'.
 
 **Entités principales :**
-- `binary_sensor.personne_person_occupancy` : détection d'occupation
+- `binary_sensor.slm_camera5_person_occupancy` : détection de personne de slm-camera5 (Frigate)
 - `device_tracker.iphone_de_sylvain_le_meur`, `alarm_control_panel.alarme` : conditions d'absence / alarme
 - `script.notification_snapshot_de_slm_camera5` : capture et envoi du mail
 
@@ -31,16 +31,16 @@
 **Statut :** Finalisé | **Evolution :** Aucune
 
 **Déclencheurs :**
-- Occupation détectée par `binary_sensor.personne_person_occupancy`
+- Personne détectée par Frigate sur slm-camera6 (`binary_sensor.slm_camera6_person_occupancy` → on)
 
 **Conditions :**
 - iPhone de Sylvain hors de la zone domicile, ou alarme armée (absent ou nuit)
 
 **Fonctionnement :**
-1. Si l'occupation est toujours détectée → lance `script.notification_snapshot_de_slm_camera6` (capture image + vidéo de slm-camera6, envoi par mail) avec le type 'slm-camera6' et le message 'Détection sur slm-camera6'.
+1. Si la personne est toujours détectée → lance `script.notification_snapshot_de_slm_camera6` (capture image + vidéo de slm-camera6, envoi par mail) avec le type 'slm-camera6' et le message 'Détection sur slm-camera6'.
 
 **Entités principales :**
-- `binary_sensor.personne_person_occupancy` : détection d'occupation
+- `binary_sensor.slm_camera6_person_occupancy` : détection de personne de slm-camera6 (Frigate)
 - `device_tracker.iphone_de_sylvain_le_meur`, `alarm_control_panel.alarme` : conditions d'absence / alarme
 - `script.notification_snapshot_de_slm_camera6` : capture et envoi du mail
 

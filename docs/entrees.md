@@ -8,11 +8,11 @@
 |---|---|
 | [Alarme](#alarme) | 7 |
 | [Automatisation](#automatisation) | 5 |
-| [Chauffage Etage](#chauffage-etage) | 19 |
+| [Chauffage Etage](#chauffage-etage) | 24 |
 | [Chauffage RDC](#chauffage-rdc) | 7 |
 | [Climat](#climat) | 17 |
 | [Électroménager](#électroménager) | 28 |
-| [Énergie](#énergie) | 12 |
+| [Énergie](#énergie) | 13 |
 | [HiFi](#hifi) | 37 |
 | [Lumières](#lumières) | 1 |
 | [Notifications](#notifications) | 11 |
@@ -20,7 +20,7 @@
 | [Présence](#présence) | 9 |
 | [Surveillance HA](#surveillance-ha) | 5 |
 | [Volets](#volets) | 18 |
-| **Total** | **180** |
+| **Total** | **186** |
 
 ---
 
@@ -50,6 +50,11 @@
 
 | Entrée | Nom |
 |---|---|
+| `binary_sensor.bureau_chauffage_du_bureau_en_chauffe` | Chauffage du Bureau - En chauffe |
+| `binary_sensor.chambre_chauffage_de_la_chambre_en_chauffe` | Chauffage de la Chambre - En chauffe |
+| `binary_sensor.salle_d_eau_chauffage_de_la_salle_d_eau_en_chauffe` | Chauffage de la Salle d'eau - En chauffe |
+| `binary_sensor.salle_de_bain_chauffage_de_la_salle_de_bain_en_chauffe` | Chauffage de la Salle de bain - En chauffe |
+| `binary_sensor.suite_parentale_chauffage_de_la_suite_parentale_en_chauffe` | Chauffage de la Suite parentale - En chauffe |
 | `counter.chauffage_compteur_etage` | Chauffage Compteur Etage |
 | `counter.chauffage_compteur_etage_action` | Chauffage Compteur Etage Action |
 | `input_boolean.chauffage_horsgel_etage` | Chauffage HorsGel Etage |
@@ -149,6 +154,7 @@
 | `sensor.climatisation_puissance` | Climatisation puissance |
 | `sensor.delta_max_in` | DELTA Max IN |
 | `sensor.delta_max_out` | DELTA Max OUT |
+| `sensor.exterieur_production_export_reseau_estime` | Export réseau estimé |
 | `sensor.gazpar_cheptainville_energie` | Énergie |
 | `sensor.production_energie` | Energie |
 | `sensor.production_onduleur_negative` | Production négative |

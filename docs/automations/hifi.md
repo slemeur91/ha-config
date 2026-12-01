@@ -65,7 +65,7 @@ Boutons Hue, télécommande HiFi, input_button.sonos ──► sonos_action (man
 2. Action ON → s'arrête sans rien faire avant 10:30 (et selon présence salon/bureau la nuit) ; sinon, si l'iPhone de Sylvain est au domicile, sélectionne la source BluRay et passe en SOURCE ; sinon attend 1 min et réessaie une fois.
 3. Action SOURCE → notification vocale, puis en parallèle : SONOS OFF, allumage du Zappiti ou de slm-media4 selon la source, TV sur HDMI3, ampli Rotel (`script.allumer_eteindre_amplificateur_rotel`, action on), Apple TV (`media_player.turn_on` direct), lumière du salon à partir de 30 min avant le coucher du soleil, synchronisation des lumières de la Sync Box sur la sortie HDMI 4. Enfin `input_select.hifi` prend la valeur de la source.
 
-**Remarque :** l'Apple TV est pilotée directement via `media_player.apple_tv_du_salon`, sans passer par `script.allumer_eteindre_apple_tv_salon`.
+**Remarque :** l'Apple TV est pilotée directement via `media_player.apple_tv_du_salon`.
 
 **Entités principales :**
 - `input_select.hifi` : état courant de la HiFi

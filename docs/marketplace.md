@@ -4,14 +4,25 @@
 
 ---
 
-## Intégrations (37)
+## Intégrations (41)
 
-> 37 intégrations installées, dont 36 configurées (PDF Scrape ne l'est pas).
+> 41 intégrations installées, dont 39 configurées (PDF Scrape et EcoFlow BLE ne le sont pas). Alexa Media Player est configurée mais désactivée.
 
 ### Alexa Media Player
 > [GitHub](https://github.com/alandtse/alexa_media_player) — `domain: alexa_media`
 
 Contrôle des appareils Amazon Alexa via l'API non officielle.
+
+> ℹ️ Configurée mais désactivée : elle ne fournit actuellement aucune entité.
+
+---
+
+### Apparent Temperature
+> [GitHub](https://github.com/Limych/ha-apparent-temperature) — `domain: apparent_temperature`
+
+Calcul de la température apparente (ressentie).
+
+**Entités :** `sensor.temperature_apparente_salon`, `sensor.temperature_apparente_bureau`, `sensor.temperature_apparente_chambre` et `sensor.temperature_apparente_suite_parentale`.
 
 ---
 
@@ -185,6 +196,15 @@ ecodevices_rt2:
 
 ---
 
+### EcoFlow BLE
+> [GitHub](https://github.com/rabits/ha-ef-ble) — `domain: ef_ble`
+
+Intégration non officielle des appareils EcoFlow en Bluetooth (BLE).
+
+> ℹ️ Installée depuis le Marketplace mais non configurée.
+
+---
+
 ### EcoFlow Cloud
 > [GitHub](https://github.com/snell-evan-itt/hassio-ecoflow-cloud-US) — `domain: ecoflow_cloud`
 
@@ -199,7 +219,11 @@ Intégration cloud pour les appareils EcoFlow (batterie DELTA Max + PowerStream)
 
 Intégration du NVR Frigate (détection d'objets locale). Connectée à une instance Frigate externe.
 
-**Appareils :** caméra `SLM-Camera6` et zone de détection `Personne` (`binary_sensor.personne_person_occupancy`).
+**Appareils :** caméras `SLM-Camera5` et `SLM-Camera6`. Frigate fournit aussi un appareil `Personne` (`binary_sensor.personne_person_occupancy`), qui n'est utilisé par aucune automatisation.
+
+**Utilisation :** chaque caméra a son propre capteur de personne, qui déclenche sa notification :
+- `binary_sensor.slm_camera5_person_occupancy` : [Notification de slm-camera5](automations/cameras.md)
+- `binary_sensor.slm_camera6_person_occupancy` : [Notification de slm-camera6](automations/cameras.md)
 
 ---
 
@@ -227,6 +251,15 @@ Calcul des degrés-jours de chauffage (DJC) et de refroidissement (DJR) à parti
 Confort intérieur par pièce, conseils d'aération et recommandations expliquées, avec sa carte et le panneau de contrôle Hestia.
 
 **Configuration :** une entrée pour le logement et une par pièce (Séjour, Salon, Cuisine, Cellier, Bureau, Suite parentale, Chambre, Salle d'eau, Salle de bain). Cartes associées : `custom:hestia-comfort-home-card`, `custom:hestia-comfort-card`.
+
+---
+
+### Hestia Energy
+> [GitHub](https://github.com/hestiaFB/hestia-energy-integration) — `domain: hestia_energy`
+
+Conseiller énergie de la maison : coûts du jour et du mois en euros, veille de nuit, prix et puissance du moment, conseils d'économie et plan de chauffe du chauffe-eau, à partir du panneau Énergie. Elle conseille, mais ne commande aucun appareil.
+
+**Configuration :** une entrée. Le chauffe-eau est en mode simulation (`select.hestia_energy_chauffe_eau_mode`). Carte associée : `custom:hestia-energy-card`.
 
 ---
 
@@ -301,6 +334,15 @@ Données EcoWatt de RTE (signaux de sobriété électrique).
 > [GitHub](https://github.com/cyr-ius/hass-livebox-component) — `domain: livebox`
 
 Supervision de la Livebox Orange (état WAN, appareils connectés).
+
+---
+
+### Owlnest 3D Floorplan
+> [GitHub](https://github.com/MestrieEsteban/ha-owlnest) — `domain: owlnest`
+
+Carte de plan de la maison interactif en 3D, avec éditeur visuel.
+
+> 🚧 En test.
 
 ---
 
