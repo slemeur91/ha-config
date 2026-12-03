@@ -1,4 +1,4 @@
-# Intégrations (WiFi, Ethernet RJ45 & Autres) — 143 appareils
+# Intégrations (WiFi, Ethernet RJ45 & Autres) — 158 appareils
 
 [← Retour README](../../README.md)
 
@@ -54,17 +54,18 @@
 |---|---|---|---|---|---|
 | 1 | Xiaomi | 米家PM2.5 (zhimi.airmonitor.v1) | Salon | 📶 WiFi | 🔧 Marketplace — Xiaomi Miot |
 | 1 | Xiaomi | Mi Air Purifier (zhimi.airpurifier.m1) | Salon | 📶 WiFi | 🔧 Marketplace — Xiaomi Miot |
-| 1 | Dyson | Pure Hot + Cool | Purificateur/ventilateur/chauffage | Salon | 📶 WiFi | 🔧 Marketplace — Dyson Local |
-| 1 | Dyson | Pure Cool | Purificateur/ventilateur | Bureau | 📶 WiFi | 🔧 Marketplace — Dyson Local |
+| 1 | Dyson | Pure Hot + Cool (purificateur, ventilateur, chauffage) | Salon | 📶 WiFi | 🔧 Marketplace — Dyson Local |
+| 1 | Dyson | Pure Cool (purificateur, ventilateur) | Bureau | 📶 WiFi | 🔧 Marketplace — Dyson Local |
 
 ---
 
-## Robots & Automatismes (3 appareils)
+## Robots & Automatismes (4 appareils)
 
 | Nb | Fabricant | Modèle | Localisation | Connexion | Intégration |
 |---|---|---|---|---|---|
 | 2 | Roborock | Mi Robot Vacuum (rockrobo.vacuum.v1) | Étage, Bas | 📶 WiFi | 🏠 Natif HA (Xiaomi Miio) |
 | 1 | Husqvarna | Automower | Jardin | 📶 WiFi | 🏠 Natif HA |
+| 1 | SwitchBot | Bot (WoHand) — appuie sur le bouton du NAS ZappitiNAS | Réseau | 🔵 Bluetooth | 🏠 Natif HA (SwitchBot) |
 
 ---
 
@@ -78,6 +79,32 @@
 | 1 | Lave-vaisselle | Lave vaisselle |
 | 1 | Lave-linge | Lave linge |
 | 1 | Sèche-linge | Sèche linge |
+
+---
+
+## Électroménager connecté — SmartThings (3 appareils)
+
+> 🏠 **Natif HA** — Intégration : **SmartThings** — [Documentation](https://www.home-assistant.io/integrations/smartthings/)
+> ☁️ Cloud
+
+| Nb | Fabricant | Modèle | Nom HA | Localisation |
+|---|---|---|---|---|
+| 1 | Siemens | TQ907DF5 | Machine à café 100 % automatique | Cuisine |
+| 1 | Siemens | HM676G0S6 | slm-Four | Cuisine |
+| 1 | Samsung | TP1X_REF_21K | Réfrigérateur | Cuisine |
+
+---
+
+## Santé — Withings (3 appareils)
+
+> 🏠 **Natif HA** — Intégration : **Withings** — [Documentation](https://www.home-assistant.io/integrations/withings/)
+> ☁️ Cloud
+
+| Nb | Modèle | Description | Localisation |
+|---|---|---|---|
+| 1 | Body Comp | Balance connectée | Salle d'eau |
+| 1 | BPM Connect | Tensiomètre | Suite parentale |
+| 1 | Thermo | Thermomètre | Séjour |
 
 ---
 
@@ -117,7 +144,7 @@
 
 ---
 
-## Énergie — Compteurs & Mesure (24 appareils)
+## Énergie — Compteurs & Mesure (26 appareils)
 
 ### Linky & GAZPAR (2 appareils)
 
@@ -126,7 +153,7 @@
 | 1 | Enedis | Linky | 📦 Add-on [MyElectricalData](https://github.com/MyElectricalData/myelectricaldata_import) | ☁️ Cloud |
 | 1 | GrDF | GAZPAR | 📦 Add-on [Gazpar2MQTT](https://github.com/ssenart/gazpar2mqtt) | ☁️ Cloud |
 
-### GCE EcoDevices RT2 (22 appareils de mesure)
+### GCE EcoDevices RT2 (24 appareils de mesure)
 
 > 🔧 **Marketplace** — Intégration : **Ecodevices RT2** — [GitHub](https://github.com/pcourbin/ecodevices_rt2)
 > 🔌 Ethernet (RJ45)
@@ -152,8 +179,10 @@
 | PC Poêle | Poste consommation | Séjour |
 | PC Réseau | Poste consommation | Réseau |
 | Plaque | Poste consommation | Cuisine |
+| Porte Boite aux Lettres | Entrée contact (porte principale) | Extérieur |
 | Production | Poste production | Extérieur |
 | Tele-Info | Poste | Extérieur |
+| Trappe Boite aux Lettres | Entrée contact (trappe à lettres) | Extérieur |
 | VMC | Poste consommation | Grenier |
 | Volets | Poste consommation | Consommation |
 
@@ -172,11 +201,12 @@
 
 ---
 
-## Caméras (8 appareils)
+## Caméras (12 appareils)
 
 > 🏠 **Natif HA** — Intégration : **Synology DSM** — [Documentation](https://www.home-assistant.io/integrations/synology_dsm/)
 > 🔌 Ethernet (RJ45)
 > 📹 Enregistrement et analyse vidéo via **Synology Surveillance Station** sur slm-disk4 (DVA1622)
+> 🏠 **Natif HA** — Intégration : **Reolink** — [Documentation](https://www.home-assistant.io/integrations/reolink/) pour slm-camera6, slm-camera8, slm-camera9, le portier, le carillon et le hub
 
 | Nb | Fabricant | Modèle | Nom HA | Localisation | Documentation |
 |---|---|---|---|---|---|
@@ -184,20 +214,24 @@
 | 1 | Axis | M1065-L | slm-camera2 | Salon | [📄 Manuel](../hardware/um_m1065l_1632647_en_1704.pdf) · [📄 Installation](../hardware/ig_m1065l_1665730_en_1610.pdf) · [📄 Datasheet](../hardware/ds_m1065l_1650486_fr_1612.pdf) |
 | 1 | TRENDnet | TV-IP572PI | slm-camera3 | Cellier | [📄 Manuel](../hardware/UG_TV-IP572P_TV-IP572PI(v1.0R).pdf) · [📄 Web guide](../hardware/FR_Web_TV_IP572PI(V1.0R)_04272012.pdf) · [📄 Spec](../hardware/FR_spec_TV-IP572PI(V1.0R).pdf) |
 | 1 | Axis | M1065-L | slm-camera4 | Palier | [📄 Manuel](../hardware/um_m1065l_1632647_en_1704.pdf) · [📄 Installation](../hardware/ig_m1065l_1665730_en_1610.pdf) · [📄 Datasheet](../hardware/ds_m1065l_1650486_fr_1612.pdf) |
-| 1 | Hikvision | DS-2CD2142FWD-IS | slm-camera5 | Réseau | [📄 Manuel](../hardware/DS-2CD2142FWD-I\(W\)\(S\).pdf) |
+| 1 | Hikvision | DS-2CD2142FWD-IS | slm-camera5 | Extérieur | [📄 Manuel](../hardware/DS-2CD2142FWD-I\(W\)\(S\).pdf) |
 | 1 | Reolink | Duo 2 PoE | slm-camera6 | Extérieur | [📄 Manuel](../hardware/e861e2.pdf) |
 | 1 | Synology | TC500 | slm-camera7 | Garage | [📄 Manuel](../hardware/TC500_HIG_enu.pdf) |
-| 1 | KONX | KW02C | slm-portier | Entrée | [📄 Manuel](../hardware/KW02C-user-guide-FR-web.pdf) |
+| 2 | Reolink | Argus Solar (sur batterie et panneau solaire) | slm-camera8, slm-camera9 | Terrasse | — |
+| 1 | Reolink | Video Doorbell PoE (D340P) | slm-portier | Entrée | — |
+| 1 | Reolink | Chime | Carillon (sonnerie du portier) | Salon | — |
+| 1 | Reolink | Home Hub Mini | slm-camhub1 (relais des caméras Argus) | Réseau | — |
 
 ---
 
-## Infrastructure & NAS (6 appareils)
+## Infrastructure & NAS (7 appareils)
 
 > 🔌 Ethernet (RJ45)
 
 | Nb | Fabricant | Modèle | Nom | Description | Intégration |
 |---|---|---|---|---|---|
 | 1 | Orange | Livebox 7 | — | Box internet | 🔧 Marketplace — [Orange Livebox](https://github.com/cyr-ius/hass-livebox-component) |
+| 1 | Nabu Casa | Home Assistant Yellow | — | Serveur Home Assistant | 🏠 Natif HA |
 | 1 | Synology | DS916+ | slm-disk3 | Serveur NAS | 🏠 Natif HA — Synology DSM |
 | 1 | Synology | DVA1622 | slm-disk4 | Serveur NAS + Surveillance Station | 🏠 Natif HA — Synology DSM |
 | 1 | Ubiquiti | Cloud Gateway Fiber | — | Routeur | 🏠 Natif HA — UniFi Network |
@@ -206,22 +240,17 @@
 
 ---
 
-## Philips Hue — via Hue Bridge (30 appareils)
+## Philips Hue — via Hue Bridge (31 appareils)
 
 > 🏠 **Natif HA** — Intégration : **Philips Hue** — [Documentation](https://www.home-assistant.io/integrations/hue/)
 > Les appareils communiquent en Zigbee avec le pont Hue Bridge (RJ45, Réseau). HA accède aux appareils via l'intégration Hue, pas directement en Zigbee.
 
-### Contrôles (10 appareils)
+### Contrôles (11 appareils)
 
 | Nb | Modèle | Description | Localisation |
 |---|---|---|---|
 | 4 | Hue tap dial switch | Interrupteur 4 boutons + molette | Central Droit (Cuisine), Central Gauche (Cuisine), côté Entrée, Étage (Palier) |
-| 1 | Hue Smart button | Bouton connecté | Cellier |
-| 1 | Hue Smart button | Bouton connecté | Bureau |
-| 1 | Hue Smart button | Bouton connecté | Suite parentale |
-| 1 | Hue Smart button | Bouton connecté | Chambre |
-| 1 | Hue Smart button | Bouton connecté | Palier |
-| 1 | Hue Smart button | Bouton connecté | WC Étage |
+| 7 | Hue Smart button | Bouton connecté | Bureau, Cellier (×2), Chambre, Palier, Suite parentale, WC Étage |
 
 ### Lumières (20 appareils)
 
@@ -288,7 +317,7 @@
 | Nb | Modèle | Description | Localisation | Connexion |
 |---|---|---|---|---|
 | 1 | SBS50 | Station de base alarme incendie/CO | Réseau | 📶 WiFi → ☁️ Cloud |
-| 3 | XS01-WX / SC06-W | Détecteurs de fumée/CO | Séjour, Cellier, Étage | Protocole propriétaire → SBS50 |
+| 3 | SC07-MR | Détecteurs de fumée/CO | Séjour, Cellier, Étage | Protocole propriétaire → SBS50 |
 
 ---
 

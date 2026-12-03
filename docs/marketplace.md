@@ -296,6 +296,8 @@ Intégration de calendriers locaux enrichis pour la planification de l'agenda do
 - Agenda WE-Férié-Repos
 - Agenda Permanent
 
+> ⚠️ Dépôt personnel à ajouter manuellement dans le Marketplace.
+
 ---
 
 ### LocalTuya
@@ -515,9 +517,9 @@ Intégration native reliée à l'add-on **Music Assistant**. Expose les lecteurs
 
 ---
 
-## Cartes Lovelace (22)
+## Cartes Lovelace (23)
 
-> 22 cartes installées, dont 16 utilisées dans les [tableaux de bord](tableaux_de_bord.md). Non utilisées : Custom-ui, Decluttering Card, expander-card, ha-floorplan, Kiosk Mode, Stack In Card.
+> 23 cartes installées, dont 16 utilisées dans les [tableaux de bord](tableaux_de_bord.md). Non utilisées : Custom-ui, Decluttering Card, expander-card, HA Server Health Card, ha-floorplan, Kiosk Mode, Stack In Card.
 
 ### apexcharts-card
 > [GitHub](https://github.com/RomRider/apexcharts-card)
@@ -719,6 +721,15 @@ Carte dédiée aux appareils électroménagers. Utilisée pour le lave-vaisselle
 > [GitHub](https://github.com/ADNPolymerase/ha-printer-card)
 
 Carte d'imprimante : état, animation d'impression et niveaux de toner. Utilisée pour la Canon MF650C.
+
+---
+
+### HA Server Health Card
+> [GitHub](https://github.com/KroFR/ha-server-health-card)
+
+Carte de surveillance du serveur : ressources système, réseau, mises à jour, sauvegardes et statistiques de l'instance.
+
+> ℹ️ Installée mais utilisée dans aucun tableau de bord.
 
 ---
 

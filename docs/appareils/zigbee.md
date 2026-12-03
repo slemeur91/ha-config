@@ -47,7 +47,7 @@
 
 | Nb | Fabricant | Modèle | Nom HA | Localisation | Documentation |
 |---|---|---|---|---|---|
-| 1 | Shelly | WS90 — Weather station | Station Météo | Météo | — |
+| 1 | Shelly | WS90 — Weather station | Station Météo | Météo | [📄 Manuel](<../hardware/Ecowitt WS90 user manual v2.1.pdf>) |
 
 > Mesures : température, humidité, pression atmosphérique, éclairement, indice UV, vent (vitesse, rafales, direction) et pluie (détection, cumul, intensité), sous la forme `sensor.station_meteo_*` et `binary_sensor.station_meteo_rain_status`.
 > Valeurs dérivées : point de rosée, refroidissement éolien, humidex, température ressentie, stress thermique, tendance de la pression et conditions météo.

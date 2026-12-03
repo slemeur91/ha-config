@@ -7,16 +7,16 @@
 | Élément | Valeur |
 |---|---|
 | Version HA | 2026.x.x |
-| Entités totales | 3 318 |
+| Entités totales | 3 436 |
 | Domaines (types d'entités) | 47 |
 | Zones / Pièces | 23 |
-| Appareils connectés | **196** |
+| Appareils connectés | **211** |
 | Automatisations | **69** |
 | Scripts | **20** |
 | Entrées (helpers) | **186** — [détail par catégorie](docs/entrees.md) |
 | Modules complémentaires (Add-ons) | **18** |
 | Intégrations Marketplace | **41** (39 configurées) |
-| Cartes Lovelace Marketplace | **22** (16 utilisées) |
+| Cartes Lovelace Marketplace | **23** (16 utilisées) |
 | Tableaux de bord | **3** (dont 1 en cours) |
 
 ---
@@ -33,14 +33,14 @@
 
 ---
 
-### 🔌 Appareils par technologie (196)
+### 🔌 Appareils par technologie (211)
 
 | Technologie | Appareils | Mode | Détail |
 |---|---|---|---|
 | Z-Wave | **22** | ✅ Local | [→ Détail](docs/appareils/zwave.md) |
 | Zigbee | **26** | ✅ Local | [→ Détail](docs/appareils/zigbee.md) |
 | EnOcean | **4** | ✅ Local | [→ Détail](docs/appareils/enocean.md) |
-| Intégrations (WiFi, Ethernet RJ45 & Autres) | **143** | ✅ Local + ☁️ Cloud | [→ Détail](docs/appareils/integrations.md) |
+| Intégrations (WiFi, Ethernet RJ45 & Autres) | **158** | ✅ Local + ☁️ Cloud | [→ Détail](docs/appareils/integrations.md) |
 | Thread / Matter | **1** | ✅ Local | [→ Détail](docs/appareils/matter.md) |
 
 ---
@@ -320,9 +320,9 @@
 | Xiaomi Miot | 2 | Appareils Xiaomi via protocole MIoT local | [al-one/hass-xiaomi-miot](https://github.com/al-one/hass-xiaomi-miot) | 🔧 Marketplace |
 | xsense | 4 | Détecteurs de fumée/CO X-Sense (cloud) | [Jarnsen/ha-xsense-component_test](https://github.com/Jarnsen/ha-xsense-component_test) | 🔧 Marketplace Communauté |
 
-### Cartes Lovelace Marketplace (22)
+### Cartes Lovelace Marketplace (23)
 
-**22 cartes installées, dont 16 utilisées** dans les tableaux de bord. La colonne « Utilisation » donne le nombre de cartes posées ; `0` = installée mais utilisée nulle part.
+**23 cartes installées, dont 16 utilisées** dans les tableaux de bord. La colonne « Utilisation » donne le nombre de cartes posées ; `0` = installée mais utilisée nulle part.
 
 | Carte | Utilisation | Rôle | GitHub | Source |
 |---|---|---|---|---|
@@ -337,6 +337,7 @@
 | GrDF Gazpar card | 2 | Affichage des données de consommation GAZPAR | [ssenart/lovelace-gazpar-card](https://github.com/ssenart/lovelace-gazpar-card) | 🔧 Marketplace Communauté |
 | HA Appliance Card | 4 | Carte pour lave-linge, sèche-linge, lave-vaisselle et réfrigérateur | [ADNPolymerase/ha-appliance-card](https://github.com/ADNPolymerase/ha-appliance-card) | 🔧 Marketplace |
 | HA Printer Card | 1 | Carte d'imprimante (état, niveaux de toner) | [ADNPolymerase/ha-printer-card](https://github.com/ADNPolymerase/ha-printer-card) | 🔧 Marketplace Communauté |
+| HA Server Health Card | 0 | Surveillance du serveur : ressources, réseau, mises à jour, sauvegardes | [KroFR/ha-server-health-card](https://github.com/KroFR/ha-server-health-card) | 🔧 Marketplace |
 | ha-floorplan | 0 | Plan interactif SVG avec états d'entités superposés | [ExperienceLovelace/ha-floorplan](https://github.com/ExperienceLovelace/ha-floorplan) | 🔧 Marketplace |
 | Helios | 1 | Visualisation 2.5D de la maison et de la course du soleil | [ReikanYsora/Helios](https://github.com/ReikanYsora/Helios) | 🔧 Marketplace |
 | Kiosk Mode | 0 | Masque l'en-tête/sidebar HA pour affichage kiosque | [NemesisRE/kiosk-mode](https://github.com/NemesisRE/kiosk-mode) | 🔧 Marketplace |
