@@ -82,12 +82,11 @@
 - L'iPhone de Sylvain a quitté la zone Domicile depuis 30 minutes — id: Sortie
 
 **Fonctionnement :**
-1. Entrée → ramène l'intervalle d'actualisation de l'alarme Somfy Protexial à 15 s et rallume les prises 2/3/4 de la multiprise du séjour ainsi que la prise de la Sonos Beam de la suite parentale. Attend ensuite (5 min max) que le Salon et la Suite parentale répondent côté Sonos natif, puis recharge l'intégration Sonos de Music Assistant (`rest_command.ma_recharger_sonos`), qui sinon peut mettre des heures à retrouver les enceintes rallumées.
-2. Sortie → passe l'intervalle d'actualisation Somfy Protexial à 3600 s (allège les requêtes vers la centrale en cas d'absence), éteint ces mêmes prises, puis déclenche `MAJ Auto Prises LL/SL (Zigbee2MQTT)`.
+1. Entrée → rallume les prises 2/3/4 de la multiprise du séjour ainsi que la prise de la Sonos Beam de la suite parentale. Attend ensuite (5 min max) que le Salon et la Suite parentale répondent côté Sonos natif, puis recharge l'intégration Sonos de Music Assistant (`rest_command.ma_recharger_sonos`), qui sinon peut mettre des heures à retrouver les enceintes rallumées.
+2. Sortie → éteint ces mêmes prises, puis déclenche `MAJ Auto Prises LL/SL (Zigbee2MQTT)`.
 
 **Entités principales :**
 - `device_tracker.iphone_de_sylvain_le_meur` : localisation de Sylvain
-- `number.reseau_somfy_protexial_intervalle_dactualisation` : fréquence d'interrogation de l'alarme
 - `switch.multiprise_du_sejour_2` / `_3` / `_4`, `switch.suite_parentale_multiprise_de_la_suite_parentale_2_sonos_beam` : prises coupées en cas d'absence
 - `automation.maj_auto_prises_ll_sl_zigbee2mqtt` : déclenchée au départ
 - `media_player.salon`, `media_player.suite_parentale` : enceintes Sonos natives (détection du retour)

@@ -183,7 +183,7 @@
 |---|---|---|
 | Gestion de la Présence dans les Pièces | `automation.gestion_de_la_presence_dans_les_pieces` | Met à jour la présence par pièce via capteurs Aqara FP2 |
 | Gestion du Domicile en fonction de la Présence | `automation.gestion_du_domicile_en_fonction_de_la_presence` | Actions selon la présence (Réveil/Arrivée/Couché/Extinction) |
-| Gestion emplacement Sylvain Domicile/Absent | `automation.gestion_emplacement_sylvain_domicile_absent` | Adapte l'interrogation de l'alarme, coupe/rallume des prises selon la présence de l'iPhone et relance Sonos dans Music Assistant au retour |
+| Gestion emplacement Sylvain Domicile/Absent | `automation.gestion_emplacement_sylvain_domicile_absent` | Coupe/rallume des prises selon la présence de l'iPhone et relance Sonos dans Music Assistant au retour |
 
 #### Surveillance HA
 | Alias | Entity ID | Résumé |
