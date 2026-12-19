@@ -2,7 +2,7 @@
 
 [← Retour README](../../README.md)
 
-> 🏠 **Natif HA** via add-ons Matter Server + Home-Assistant-Matter-Hub
+> 🏠 **Natif HA** via les applications Matter Server + Home-Assistant-Matter-Hub
 > Infrastructure : OpenThread Border Router actif
 
 | Nb | Fabricant | Modèle | Description | Localisation | Intégration | Documentation |

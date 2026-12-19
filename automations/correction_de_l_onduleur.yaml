@@ -53,7 +53,7 @@ actions:
           hours: 0
           minutes: 4
           seconds: 0
-        note: Laisse le temps aux add-ons et intégrations de se stabiliser après le démarrage
+        note: Laisse le temps aux applications et intégrations de se stabiliser après le démarrage
   - if:
       - condition: or
         conditions:
@@ -68,9 +68,9 @@ actions:
               - unavailable
               - unknown
     then:
-      - action: hassio.addon_restart
+      - action: hassio.app_restart
         data:
-          addon: a0d7b954_nut
+          app: a0d7b954_nut
     else: []
     note: Onduleur toujours indisponible → redémarre l'app Network UPS Tools
 mode: single

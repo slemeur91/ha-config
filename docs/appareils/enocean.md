@@ -2,8 +2,8 @@
 
 [← Retour README](../../README.md)
 
-> 📦 **Add-on Apps** — [GitHub EnOcean MQTT](https://github.com/asera-corp/ha-enoceanmqtt)
-> Flux : EnOcean MQTT add-on → Mosquitto MQTT → HA
+> 📦 **Application** — [GitHub EnOcean MQTT](https://github.com/ChristopheHD/HA_enoceanmqtt-addon)
+> Flux : Application EnOcean MQTT → Mosquitto MQTT → HA
 
 | Nb | Fabricant | Modèle | Description | Localisation | Documentation |
 |---|---|---|---|---|---|

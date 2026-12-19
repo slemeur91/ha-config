@@ -14,7 +14,7 @@
 | Automatisations | **69** |
 | Scripts | **20** |
 | Entrées (helpers) | **187** — [détail par catégorie](docs/entrees.md) |
-| Modules complémentaires (Add-ons) | **18** |
+| Applications | **18** |
 | Intégrations Marketplace | **45** (43 configurées) |
 | Cartes Lovelace Marketplace | **23** (17 utilisées) |
 | Tableaux de bord | **3** (dont 1 en cours) |
@@ -117,7 +117,7 @@
 #### Corrections
 | Alias | Entity ID | Résumé |
 |---|---|---|
-| Correction de l'Onduleur | `automation.correction_de_l_onduleur` | Redémarre l'add-on NUT si l'onduleur est indisponible |
+| Correction de l'Onduleur | `automation.correction_de_l_onduleur` | Redémarre l'application NUT si l'onduleur est indisponible |
 | Correction du Mi Air Purifier | `automation.correction_du_mi_air_purifier` | Cycle d'alimentation du purificateur si indisponible |
 | Corrections des Appareils EcoFlow | `automation.corrections_des_appareils_ecoflow` | Désactive puis réactive les appareils EcoFlow hors ligne |
 | KLF200 - Filet de sécurité de la prise | `automation.klf200_filet_de_securite_de_la_prise` | Rallume la prise du KLF200 si elle reste éteinte 5 mn, puis recharge l'intégration Velux |
@@ -234,32 +234,32 @@
 
 ---
 
-## 📦 Modules complémentaires — Add-ons (18)
+## 📦 Applications (18)
 
-[Voir la documentation complète →](docs/addons.md)
+[Voir la documentation complète →](docs/applications.md)
 
 > 🏠 **Officiel HA** = dépôt officiel Home Assistant, aucune source supplémentaire à ajouter
-> 📦 **Communauté** = dépôt tiers à ajouter manuellement dans les sources d'add-ons
+> 📦 **Communauté** = dépôt tiers à ajouter manuellement dans les dépôts d'applications
 
-| Add-on | Appareils | Rôle | GitHub | Source |
+| Application | Appareils / éléments | Rôle | GitHub | Source |
 |---|---|---|---|---|
-| EnOcean MQTT | 4 | Passerelle EnOcean | [asera-corp/ha-enoceanmqtt](https://github.com/asera-corp/ha-enoceanmqtt) | 📦 Communauté |
-| File editor | — | Éditeur de fichiers | [home-assistant/addons](https://github.com/home-assistant/addons/tree/master/configurator) | 🏠 Officiel HA |
+| EnOcean MQTT | 4 | Passerelle EnOcean | [ChristopheHD/HA_enoceanmqtt-addon](https://github.com/ChristopheHD/HA_enoceanmqtt-addon) | 📦 Communauté |
+| File editor | — | Éditeur de fichiers | [home-assistant/app-configurator](https://github.com/home-assistant/app-configurator) | 🏠 Officiel HA |
 | Gazpar2MQTT | 1 | Données GAZPAR vers MQTT | [ssenart/gazpar2mqtt](https://github.com/ssenart/gazpar2mqtt) | 📦 Communauté |
-| Home Assistant MCP Server | — | Intégration IA via MCP | [voska/hass-mcp](https://github.com/voska/hass-mcp) | 📦 Communauté |
-| Home-Assistant-Matter-Hub | — | Pont Matter vers Alexa/Apple/Google | [t0bst4r/home-assistant-matter-hub](https://github.com/t0bst4r/home-assistant-matter-hub) | 📦 Communauté |
-| Homebridge | — | Support HomeKit | [homebridge/homebridge-hassio](https://github.com/homebridge/homebridge-hassio) | 📦 Communauté |
-| Matter Server | — | Support Matter | [home-assistant/addons](https://github.com/home-assistant/addons/tree/master/matter_server) | 🏠 Officiel HA |
-| Mosquitto broker | — | Broker MQTT | [home-assistant/addons](https://github.com/home-assistant/addons/tree/master/mosquitto) | 🏠 Officiel HA |
+| Home Assistant MCP Server | — | Intégration IA via MCP | [homeassistant-ai/ha-mcp](https://github.com/homeassistant-ai/ha-mcp) | 📦 Communauté |
+| Home-Assistant-Matter-Hub | — | Pont Matter vers Alexa/Apple/Google | [riddix/home-assistant-matter-hub](https://github.com/riddix/home-assistant-matter-hub) | 📦 Communauté |
+| Homebridge | 1 | Support HomeKit | [homebridge/homebridge-hassio](https://github.com/homebridge/homebridge-hassio) | 📦 Communauté |
+| Matter Server | 1 | Support Matter | [home-assistant/app-matter-server](https://github.com/home-assistant/app-matter-server) | 🏠 Officiel HA |
+| Mosquitto broker | 58 | Broker MQTT | [home-assistant/app-mosquitto](https://github.com/home-assistant/app-mosquitto) | 🏠 Officiel HA |
 | MQTT Explorer | — | Explorateur MQTT | [thomasloven/hassio-mqtt-explorer](https://github.com/thomasloven/hassio-mqtt-explorer) | 📦 Communauté |
 | Music Assistant | 8 | Bibliothèque musicale et groupe d'enceintes (Sonos, TV, Apple TV) | [music-assistant/home-assistant-addon](https://github.com/music-assistant/home-assistant-addon) | 📦 Communauté |
 | MyElectricalData | 1 | Données du compteur Linky (Enedis) vers MQTT | [MyElectricalData/myelectricaldata_import](https://github.com/MyElectricalData/myelectricaldata_import) | 📦 Communauté |
-| Network UPS Tools | 2 | Supervision des onduleurs (NUT) | [hassio-addons/addon-nut](https://github.com/hassio-addons/addon-nut) | 📦 Communauté |
-| OpenThread Border Router | — | Thread/Matter | [home-assistant/addons](https://github.com/home-assistant/addons/tree/master/openthread_border_router) | 🏠 Officiel HA |
-| Studio Code Server | — | VSCode intégré | [hassio-addons/addon-vscode](https://github.com/hassio-addons/addon-vscode) | 📦 Communauté |
-| Terminal & SSH | — | Accès terminal | [home-assistant/addons](https://github.com/home-assistant/addons/tree/master/ssh) | 🏠 Officiel HA |
-| Z-Wave JS | — | Réseau Z-Wave *(désactivé — remplacé par Z-Wave JS UI)* | [home-assistant/addons](https://github.com/home-assistant/addons/tree/master/zwave_js) | 🏠 Officiel HA |
-| Z-Wave JS UI | 22 | Interface Z-Wave JS complète + publication MQTT | [hassio-addons/addon-zwave-js-ui](https://github.com/hassio-addons/addon-zwave-js-ui) | 📦 Communauté |
+| Network UPS Tools | 2 | Supervision des onduleurs (NUT) | [hassio-addons/app-nut](https://github.com/hassio-addons/app-nut) | 📦 Communauté |
+| OpenThread Border Router | — | Thread/Matter | [home-assistant/app-openthread-border-router](https://github.com/home-assistant/app-openthread-border-router) | 🏠 Officiel HA |
+| Studio Code Server | — | VSCode intégré | [hassio-addons/app-vscode](https://github.com/hassio-addons/app-vscode) | 📦 Communauté |
+| Terminal & SSH | — | Accès terminal | [home-assistant/app-ssh](https://github.com/home-assistant/app-ssh) | 🏠 Officiel HA |
+| Z-Wave JS | — | Réseau Z-Wave *(désactivé — remplacé par Z-Wave JS UI)* | [home-assistant/app-zwave-js](https://github.com/home-assistant/app-zwave-js) | 🏠 Officiel HA |
+| Z-Wave JS UI | 22 | Interface Z-Wave JS complète + publication MQTT | [hassio-addons/app-zwave-js-ui](https://github.com/hassio-addons/app-zwave-js-ui) | 📦 Communauté |
 | Zigbee2MQTT | 26 | Réseau Zigbee | [zigbee2mqtt/hassio-zigbee2mqtt](https://github.com/zigbee2mqtt/hassio-zigbee2mqtt) | 📦 Communauté |
 
 ---
@@ -276,49 +276,51 @@
 > 🔧 **Marketplace Communauté** = dépôt tiers à ajouter manuellement dans les dépôts personnalisés du Marketplace
 > ⚠️ **Dépôt perso** = dépôt GitHub personnel à ajouter manuellement dans le Marketplace
 
-| Intégration | Appareils | Rôle | GitHub | Source |
+La colonne « Appareils / éléments » donne le nombre d'appareils ou, à défaut, d'éléments configurés (pièces, animaux, caves…). « — » = intégration désactivée ou non configurée.
+
+| Intégration | Appareils / éléments | Rôle | GitHub | Source |
 |---|---|---|---|---|
 | Alexa Media Player | — | Contrôle des appareils Amazon Alexa *(configurée, désactivée)* | [alandtse/alexa_media_player](https://github.com/alandtse/alexa_media_player) | 🔧 Marketplace |
-| Apparent Temperature | — | Température apparente de 4 pièces | [Limych/ha-apparent-temperature](https://github.com/Limych/ha-apparent-temperature) | 🔧 Marketplace |
+| Apparent Temperature | 4 | Température apparente de 4 pièces | [Limych/ha-apparent-temperature](https://github.com/Limych/ha-apparent-temperature) | 🔧 Marketplace |
 | Atmo France | 1 | Qualité de l'air (Cheptainville) | [sebcaps/atmofrance](https://github.com/sebcaps/atmofrance) | 🔧 Marketplace |
-| Battery Notes | — | Suivi des types et dates de remplacement de piles | [andrew-codechimp/HA-Battery-Notes](https://github.com/andrew-codechimp/HA-Battery-Notes) | 🔧 Marketplace |
-| Cork Dork | — | Suivi de la cave à vin par lecture de codes-barres, avec plan des étagères | [ionflarelabs/ha-wine-cellar](https://github.com/ionflarelabs/ha-wine-cellar) | 🔧 Marketplace Communauté |
+| Battery Notes | 46 | Suivi des types et dates de remplacement de piles | [andrew-codechimp/HA-Battery-Notes](https://github.com/andrew-codechimp/HA-Battery-Notes) | 🔧 Marketplace |
+| Cork Dork | 1 | Suivi de la cave à vin par lecture de codes-barres, avec plan des étagères | [ionflarelabs/ha-wine-cellar](https://github.com/ionflarelabs/ha-wine-cellar) | 🔧 Marketplace Communauté |
 | CoverAutomatic | 13 | Pilotage automatique des volets, velux et store selon soleil, heure, température et scénario | [slemeur91/CoverAutomatic](https://github.com/slemeur91/CoverAutomatic) | ⚠️ Dépôt perso |
-| DomoLink-Mistral IA | — | Diagnostic HA, agent Assist et analyse des journaux par Mistral AI | [SocrateMobile/DomoLink-Mistral](https://github.com/SocrateMobile/DomoLink-Mistral) | 🔧 Marketplace Communauté |
+| DomoLink-Mistral IA | 1 | Diagnostic HA, agent Assist et analyse des journaux par Mistral AI | [SocrateMobile/DomoLink-Mistral](https://github.com/SocrateMobile/DomoLink-Mistral) | 🔧 Marketplace Communauté |
 | Dyson Local | 2 | Intégration locale (sans cloud) des appareils Dyson | [libdyson-wg/ha-dyson](https://github.com/libdyson-wg/ha-dyson) | 🔧 Marketplace |
 | Ecodevices RT2 | 1 | Mesure de consommation multi-circuits (GCE) | [pcourbin/ecodevices_rt2](https://github.com/pcourbin/ecodevices_rt2) | 🔧 Marketplace |
 | EcoFlow BLE | — | Connexion locale en Bluetooth aux appareils EcoFlow *(installée, non configurée)* | [rabits/ha-ef-ble](https://github.com/rabits/ha-ef-ble) | 🔧 Marketplace |
 | EcoFlow Cloud | 2 | Appareils EcoFlow (batterie DELTA Max, PowerStream) | [snell-evan-itt/hassio-ecoflow-cloud-US](https://github.com/snell-evan-itt/hassio-ecoflow-cloud-US) | 🔧 Marketplace |
 | Frigate | 2 | Intégration du NVR Frigate (détection de personnes sur caméra) | [blakeblackshear/frigate-hass-integration](https://github.com/blakeblackshear/frigate-hass-integration) | 🔧 Marketplace |
-| HAGHS | — | Score global de santé de l'instance Home Assistant | [HA-Pulse/home-assistant-global-health-score](https://github.com/HA-Pulse/home-assistant-global-health-score) | 🔧 Marketplace |
+| HAGHS | 1 | Score global de santé de l'instance Home Assistant | [HA-Pulse/home-assistant-global-health-score](https://github.com/HA-Pulse/home-assistant-global-health-score) | 🔧 Marketplace |
 | Heating & Cooling Degree Days | 1 | Degrés-jours de chauffage et de climatisation (base 18 °C) | [alepee/hass-heating_cooling_degree_days](https://github.com/alepee/hass-heating_cooling_degree_days) | 🔧 Marketplace Communauté |
 | Hestia Energy | 1 | Conseiller énergie : coûts en euros, veille de nuit et conseils d'économie, avec sa carte | [hestiaFB/hestia-energy-integration](https://github.com/hestiaFB/hestia-energy-integration) | 🔧 Marketplace Communauté |
 | Hestia Weather | 1 | Météo enrichie : carte, ressenti, alertes, bulletin et tendances à partir des prévisions et de la station | [hestiaFB/hestia-weather-integration](https://github.com/hestiaFB/hestia-weather-integration) | 🔧 Marketplace Communauté |
-| Hestia Comfort | — | Confort par pièce (9 pièces + logement), conseils d'aération et recommandations expliquées | [hestiaFB/hestia-comfort-integration](https://github.com/hestiaFB/hestia-comfort-integration) | 🔧 Marketplace Communauté |
-| Home Architect | — | Éditeur de plan de la maison et tableau de bord associé | [SocrateMobile/home-architect](https://github.com/SocrateMobile/home-architect) | 🔧 Marketplace Communauté |
+| Hestia Comfort | 10 | Confort par pièce (9 pièces + logement), conseils d'aération et recommandations expliquées | [hestiaFB/hestia-comfort-integration](https://github.com/hestiaFB/hestia-comfort-integration) | 🔧 Marketplace Communauté |
+| Home Architect | 1 | Éditeur de plan de la maison et tableau de bord associé | [SocrateMobile/home-architect](https://github.com/SocrateMobile/home-architect) | 🔧 Marketplace Communauté |
 | Home Connect NG | 2 | Connexion locale aux appareils Home Connect (machine à café et four Siemens) | [renaudallard/homeassistant_homeconnect](https://github.com/renaudallard/homeassistant_homeconnect) | 🔧 Marketplace |
 | Hue Sync Box | 1 | Synchronisation lumières Philips Hue avec l'HDMI (Hue Play HDMI Sync Box) | [mvdwetering/huesyncbox](https://github.com/mvdwetering/huesyncbox) | 🔧 Marketplace |
 | Local Agenda | 5 | Calendriers locaux enrichis pour la planification domotique | [slemeur91/local_agenda](https://github.com/slemeur91/local_agenda) | ⚠️ Dépôt perso |
 | LocalThings | 1 | Connexion locale au réfrigérateur Samsung, sans passer par le cloud SmartThings | [mbillow/localthings](https://github.com/mbillow/localthings) | 🔧 Marketplace |
 | LocalTuya | 7 | Contrôle local (sans cloud) des appareils Tuya | [rospogrigio/localtuya](https://github.com/rospogrigio/localtuya) | 🔧 Marketplace |
 | Micronova Agua IOT | 1 | Contrôle du poêle à granulés Jolly Mec via Agua IOT | [vincentwolsink/home_assistant_micronova_agua_iot](https://github.com/vincentwolsink/home_assistant_micronova_agua_iot) | 🔧 Marketplace |
-| Millésime — Cave à Vin | — | Inventaire de la cave à vin | [Redsklns/ha-millesime](https://github.com/Redsklns/ha-millesime) | 🔧 Marketplace Communauté |
-| My EcoWatt by RTE | — | Signaux de sobriété électrique RTE | [kamaradclimber/rte-ecowatt](https://github.com/kamaradclimber/rte-ecowatt) | 🔧 Marketplace |
+| Millésime — Cave à Vin | 1 | Inventaire de la cave à vin | [Redsklns/ha-millesime](https://github.com/Redsklns/ha-millesime) | 🔧 Marketplace Communauté |
+| My EcoWatt by RTE | 1 | Signaux de sobriété électrique RTE | [kamaradclimber/rte-ecowatt](https://github.com/kamaradclimber/rte-ecowatt) | 🔧 Marketplace |
 | Orange Livebox | 1 | Supervision de la Livebox Orange | [cyr-ius/hass-livebox-component](https://github.com/cyr-ius/hass-livebox-component) | 🔧 Marketplace |
-| Owlnest 3D Floorplan | — | Carte de plan interactif de la maison en 3D *(en test)* | [MestrieEsteban/ha-owlnest](https://github.com/MestrieEsteban/ha-owlnest) | 🔧 Marketplace Communauté |
+| Owlnest 3D Floorplan | 1 | Carte de plan interactif de la maison en 3D *(en test)* | [MestrieEsteban/ha-owlnest](https://github.com/MestrieEsteban/ha-owlnest) | 🔧 Marketplace Communauté |
 | PDF Scrape | — | Création de capteurs à partir de fichiers PDF en ligne *(installée, non configurée)* | [iluvdata/pdf_scrape](https://github.com/iluvdata/pdf_scrape) | 🔧 Marketplace |
-| Pet Manager | — | Carnet de santé et de vie des animaux : soins à venir, poids, événements | [Dujonkev/pet-manager-home-assistant](https://github.com/Dujonkev/pet-manager-home-assistant) | 🔧 Marketplace Communauté |
+| Pet Manager | 3 | Carnet de santé et de vie des animaux : soins à venir, poids, événements | [Dujonkev/pet-manager-home-assistant](https://github.com/Dujonkev/pet-manager-home-assistant) | 🔧 Marketplace Communauté |
 | Powercalc | 16 | Estimation de la consommation électrique des lumières | [bramstroker/homeassistant-powercalc](https://github.com/bramstroker/homeassistant-powercalc) | 🔧 Marketplace |
 | pyscript | 3 | Scripts Python avancés dans HA (gazpar_energy, linky_energy, surveillance_station_recording) | [custom-components/pyscript](https://github.com/custom-components/pyscript) | 🔧 Marketplace |
 | Remote Home-Assistant | 8 | Liaison entre deux instances Home Assistant | [custom-components/remote_homeassistant](https://github.com/custom-components/remote_homeassistant) | 🔧 Marketplace |
-| Restart Guard | — | Avertit avant un redémarrage de HA si une automatisation planifiée est en cours ou imminente | [igraph100/ha-restart-guard](https://github.com/igraph100/ha-restart-guard) | 🔧 Marketplace Communauté |
+| Restart Guard | 1 | Avertit avant un redémarrage de HA si une automatisation planifiée est en cours ou imminente | [igraph100/ha-restart-guard](https://github.com/igraph100/ha-restart-guard) | 🔧 Marketplace Communauté |
 | RfPlayer | 3 | Récepteur/émetteur RF 433/868 MHz (GCE RFPlayer) | [gce-electronics/HA_RFPlayer](https://github.com/gce-electronics/HA_RFPlayer) | 🔧 Marketplace Communauté |
 | Somfy Protexial | 1 | Centrale d'alarme Somfy Protexial | [AuroreVgn/somfy-protexial](https://github.com/AuroreVgn/somfy-protexial) | 🔧 Marketplace Communauté |
-| Spiritueux | — | Inventaire du bar : bouteilles, bouteilles ouvertes ou à finir, valeur | [gsabbe/ha-spiritueux](https://github.com/gsabbe/ha-spiritueux) | 🔧 Marketplace Communauté |
-| Spook | — | Services supplémentaires et détection d'entités orphelines | [frenck/spook](https://github.com/frenck/spook) | 🔧 Marketplace |
-| Streaming Top FR | — | Classement des films et séries des plateformes de streaming françaises | [PourLePlaisir-HA/Streaming-Top-FR](https://github.com/PourLePlaisir-HA/Streaming-Top-FR) | 🔧 Marketplace Communauté |
+| Spiritueux | 1 | Inventaire du bar : bouteilles, bouteilles ouvertes ou à finir, valeur | [gsabbe/ha-spiritueux](https://github.com/gsabbe/ha-spiritueux) | 🔧 Marketplace Communauté |
+| Spook | 1 | Services supplémentaires et détection d'entités orphelines | [frenck/spook](https://github.com/frenck/spook) | 🔧 Marketplace |
+| Streaming Top FR | 1 | Classement des films et séries des plateformes de streaming françaises | [PourLePlaisir-HA/Streaming-Top-FR](https://github.com/PourLePlaisir-HA/Streaming-Top-FR) | 🔧 Marketplace Communauté |
 | Suivi Stock Pellet | 1 | Stock, consommation et achats de granulés de bois | [cyclope205/suivi-stock-pellet](https://github.com/cyclope205/suivi-stock-pellet) | 🔧 Marketplace Communauté |
-| Vacances Scolaires | — | Calendrier des vacances scolaires françaises (zone C) | [Master13011/vacances-scolaire-HA](https://github.com/Master13011/vacances-scolaire-HA) | 🔧 Marketplace |
+| Vacances Scolaires | 1 | Calendrier des vacances scolaires françaises (zone C) | [Master13011/vacances-scolaire-HA](https://github.com/Master13011/vacances-scolaire-HA) | 🔧 Marketplace |
 | Vigilance Météo France | 1 | Vigilance Météo-France par département (Essonne) avec carte Lovelace intégrée | [hacf-fr/meteo_france_vigilance](https://github.com/hacf-fr/meteo_france_vigilance) | 🔧 Marketplace Communauté |
 | WashData | 3 | Détection des cycles de lavage par analyse de consommation électrique | [3dg1luk43/ha_washdata](https://github.com/3dg1luk43/ha_washdata) | 🔧 Marketplace |
 | Xiaomi Miot | 2 | Appareils Xiaomi via protocole MIoT local | [al-one/hass-xiaomi-miot](https://github.com/al-one/hass-xiaomi-miot) | 🔧 Marketplace |

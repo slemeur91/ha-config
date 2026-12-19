@@ -160,8 +160,8 @@
 
 | Nb | Fabricant | Modèle | Intégration | Mode |
 |---|---|---|---|---|
-| 1 | Enedis | Linky | 📦 Add-on [MyElectricalData](https://github.com/MyElectricalData/myelectricaldata_import) | ☁️ Cloud |
-| 1 | GrDF | GAZPAR | 📦 Add-on [Gazpar2MQTT](https://github.com/ssenart/gazpar2mqtt) | ☁️ Cloud |
+| 1 | Enedis | Linky | 📦 Application [MyElectricalData](https://github.com/MyElectricalData/myelectricaldata_import) | ☁️ Cloud |
+| 1 | GrDF | GAZPAR | 📦 Application [Gazpar2MQTT](https://github.com/ssenart/gazpar2mqtt) | ☁️ Cloud |
 
 ### GCE EcoDevices RT2 (24 appareils de mesure)
 

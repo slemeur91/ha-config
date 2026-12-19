@@ -1,10 +1,10 @@
-# 📦 Modules complémentaires (Add-ons)
+# 📦 Applications (18)
 
-18 add-ons installés. [← Retour README](../README.md)
+18 applications installées. [← Retour README](../README.md)
 
 ---
 
-## Add-ons officiels (dépôt `core`)
+## Applications officielles (dépôt `core`)
 
 ### Matter Server
 Serveur WebSocket pour le support Matter dans Home Assistant.
@@ -62,7 +62,7 @@ autoflash_firmware: true
 
 ### Mosquitto broker
 Broker MQTT open source.
-- Point central pour tous les appareils/add-ons utilisant MQTT (Z-Wave JS UI, Zigbee2MQTT, Gazpar2MQTT, EnOcean).
+- Point central pour tous les appareils et applications utilisant MQTT (Z-Wave JS UI, Zigbee2MQTT, Gazpar2MQTT, EnOcean).
 
 ```yaml
 logins:
@@ -80,7 +80,7 @@ customize:
 
 ---
 
-## Add-ons communautaires
+## Applications communautaires
 
 ### Studio Code Server
 > Dépôt : `a0d7b954`
@@ -107,7 +107,7 @@ Client MQTT graphique pour inspecter les topics.
 - Outil de diagnostic des messages MQTT.
 
 ### Home-Assistant-Matter-Hub
-> Dépôt : `3fd9e6b0` — [GitHub](https://github.com/t0bst4r/home-assistant-matter-hub)
+> Dépôt : `3fd9e6b0` — [GitHub](https://github.com/riddix/home-assistant-matter-hub)
 
 Pont Matter qui publie les entités HA vers les écosystèmes Matter (Alexa, Apple Home, Google Home).
 
@@ -118,7 +118,7 @@ mdns_network_interface: ""
 ```
 
 ### EnOcean MQTT
-> Dépôt : `f93730fa` — [GitHub](https://github.com/asera-corp/ha-enoceanmqtt)
+> Dépôt : `f93730fa` — [GitHub](https://github.com/ChristopheHD/HA_enoceanmqtt-addon)
 
 Passerelle EnOcean → MQTT.
 - Intègre les appareils EnOcean dans HA via MQTT.
@@ -237,15 +237,15 @@ mqtt:
 ### MyElectricalData
 > Dépôt : `db21ed7f` — [GitHub](https://github.com/MyElectricalData/myelectricaldata_import)
 
-Récupère les données du compteur Linky via l'API Enedis (MyElectricalData) et les publie vers le broker MQTT. Remplace l'add-on Linky.
+Récupère les données du compteur Linky via l'API Enedis (MyElectricalData) et les publie vers le broker MQTT. Remplace l'application Linky.
 
 ### Network UPS Tools
-> Dépôt : `a0d7b954` — [GitHub](https://github.com/hassio-addons/addon-nut)
+> Dépôt : `a0d7b954` — [GitHub](https://github.com/hassio-addons/app-nut)
 
 Serveur NUT de supervision des onduleurs. Utilisé par l'intégration native **NUT** (2 onduleurs : Eaton Ellipse PRO 1200 et Ellipse ECO 800) et redémarré par l'automatisation `Correction de l'Onduleur` en cas d'indisponibilité.
 
 ### Home Assistant MCP Server
-> Dépôt : `81f33d0f` — [GitHub](https://github.com/voska/hass-mcp)
+> Dépôt : `81f33d0f` — [GitHub](https://github.com/homeassistant-ai/ha-mcp)
 
 Expose HA via le protocole MCP (Model Context Protocol) pour l'intégration avec des assistants IA.
 

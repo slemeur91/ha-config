@@ -2,7 +2,7 @@
 
 [← Retour README](../../README.md)
 
-> 📦 **Add-on Apps** — Zigbee2MQTT → Mosquitto MQTT → HA
+> 📦 **Application** — Zigbee2MQTT → Mosquitto MQTT → HA
 
 ### Prises et multiprises (16 appareils)
 

@@ -24,7 +24,7 @@ La chaudière alimente deux circuits distincts.
 | **Pilotage depuis HA** | Thermostat `climate.cellier` : marche/arrêt et consigne de température uniquement | Consignes des 5 têtes thermostatiques et contacteur de la chaudière |
 | **Automatisation** | [`Gestion du Chauffage du RDC`](#automationgestion_du_chauffage_du_rdc--chauffage-du-rdc) | [`Gestion du Chauffage de l'Etage`](#automationgestion_du_chauffage_de_l_etage--chauffage-de-létage) |
 
-**Chaîne de commande du RDC :** le module EMO Life est relié à **Amazon Alexa**, qui ne sait piloter que la marche/arrêt et la température. Home Assistant atteint Alexa via l'add-on **Homebridge** et son plugin **[Homebridge Alexa Smart Home](https://github.com/joeyhage/homebridge-alexa-smarthome)** :
+**Chaîne de commande du RDC :** le module EMO Life est relié à **Amazon Alexa**, qui ne sait piloter que la marche/arrêt et la température. Home Assistant atteint Alexa via l'application **Homebridge** et son plugin **[Homebridge Alexa Smart Home](https://github.com/joeyhage/homebridge-alexa-smarthome)** :
 
 ```
 Home Assistant → Homebridge (plugin Alexa Smart Home) → Alexa → module EMO Life → chaudière (plancher chauffant)

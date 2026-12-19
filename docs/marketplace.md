@@ -559,7 +559,7 @@ Intégration native HA de l'IA Claude (Anthropic). Permet l'assistant conversati
 ### Music Assistant
 > [Documentation HA](https://www.home-assistant.io/integrations/music_assistant/) — `domain: music_assistant`
 
-Intégration native reliée à l'add-on **Music Assistant**. Expose les lecteurs Music Assistant (enceintes Sonos, TV, Apple TV) et le groupe dynamique `media_player.enceintes`, piloté par l'automatisation `Gestion des enceintes`.
+Intégration native reliée à l'application **Music Assistant**. Expose les lecteurs Music Assistant (enceintes Sonos, TV, Apple TV) et le groupe dynamique `media_player.enceintes`, piloté par l'automatisation `Gestion des enceintes`.
 
 ---
 
