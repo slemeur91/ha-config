@@ -97,7 +97,7 @@
 3. Si l'interface réseau du frigo n'est plus détectée → SMS d'alerte.
 
 **Entités principales :**
-- `sensor.refrigerateur_temperature_du_frigo` / `sensor.refrigerateur_temperature_du_congelateur` : températures
+- `sensor.cuisine_samsung_refrigerator_tp1x_ref_21k_refrigerateur_temperature` / `sensor.cuisine_samsung_refrigerator_tp1x_ref_21k_congelateur_temperature` : températures
 - `device_tracker.samsung_refrigerator` : supervision réseau du frigo
 - `input_boolean.defaut_temperature_refrigerateur` : mémorisation du défaut de température
 

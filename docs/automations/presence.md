@@ -57,7 +57,7 @@
 - `input_boolean.seul_a_la_maison` et `input_select.presence_salon` / `presence_suite_parentale` / `presence_bureau` / `presence_chambre` : choix des lumières à éteindre
 - `input_button.climatisation_stop` : arrêt de la climatisation
 - `cover.store_pergola` : ouverture automatique en cas d'absence
-- `switch.machine_a_cafe_100_automatique` : démarrage café au réveil
+- `switch.cuisine_machine_a_cafe_100_automatique_power_state` : démarrage café au réveil
 
 **Entrées utilisées :**
 
@@ -69,7 +69,6 @@
 | `input_select.hifi_action` | input_select | ON, SOURCE, OFF |
 | `input_boolean.purification` | input_boolean | on/off |
 | `input_boolean.alarme` | input_boolean | on/off |
-| `input_button.volets_reactivation` | input_button | — |
 
 ---
 

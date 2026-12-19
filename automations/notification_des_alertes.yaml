@@ -577,7 +577,7 @@ actions:
         note: Détecteurs de fumée → alerte montée/descente des 3 capteurs (Séjour, Cellier, Étage)
   - if:
       - condition: template
-        value_template: '{{ message_alerte != null }}'
+        value_template: '{{ message_alerte is defined }}'
     then:
       - action: script.turn_on
         target:

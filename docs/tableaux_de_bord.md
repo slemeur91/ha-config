@@ -21,13 +21,13 @@ Tableau de bord principal, organisé en 13 vues.
 | Home | Processeur (température, charge), trajets, SONOS, HiFi, arrosage, pollution, Zigbee2MQTT et capteurs Zigbee en erreur, vigilance météo | Pollenprognos Card, Travel Time Card, carte Vigilance Météo France |
 | Volets | Présence par pièce, modes des volets, pilotage CoverAutomatic | carte CoverAutomatic |
 | Chauffage | Domicile, chauffage RDC et étage, climatisation, poêle | — |
-| Alarme | Contrôle de l'alarme Somfy Protexial et état des éléments | Somfy Protexial Card (carte principale + éléments) |
+| Alarme | Contrôle de l'alarme Somfy Protexial, état des éléments et journal des événements | Somfy Protexial Card (carte principale + éléments + événements) |
 | Energie | Consommations gaz et électricité | GrDF Gazpar card, Linky Content Card |
 | Eau chaude | Eau chaude vs chauffe-eau, comparaison Linky / télé-info, vue 2.5D de la maison | apexcharts-card, Helios |
 | Tableau | Tableaux électriques (rails DIN, schéma unifilaire, mesures en direct) | DIN Panel Card |
-| Monitoring | NAS slm-disk3 et slm-disk4, imprimante, score de santé HAGHS, stock de granulés | HA Printer Card, carte Suivi Stock Pellet |
+| Monitoring | NAS slm-disk3 et slm-disk4, imprimante, score de santé HAGHS, santé du serveur, stock de granulés | HA Server Health Card, HA Printer Card, carte Suivi Stock Pellet |
 | Batteries | Stock de piles nécessaire, état des batteries | card-mod, Battery State Card |
-| Lave Vaisselle | Cycles du lave-vaisselle, du lave-linge et du sèche-linge : état, puissance, début, fin, durée, consommation et coût | WashData Card, HA Appliance Card, button-card, Mushroom, apexcharts-card |
+| Lave Vaisselle | Cycles du lave-vaisselle, du lave-linge et du sèche-linge : état, puissance, début, fin, durée, consommation et coût. Réfrigérateur : portes, températures, filtre et alerte de remplacement | WashData Card, HA Appliance Card, button-card, Mushroom, apexcharts-card |
 | Streaming | Classement et catalogue des films et séries | cartes Streaming Top FR |
 | Cave à vin | Inventaire de la cave | cartes Cork Dork et Millésime |
 | Météo | Météo, confort intérieur et énergie | carte Hestia Weather (météo), cartes Hestia Comfort (confort maison, confort par pièce), carte Hestia Energy |

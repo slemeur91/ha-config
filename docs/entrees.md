@@ -11,7 +11,7 @@
 | [Chauffage Etage](#chauffage-etage) | 24 |
 | [Chauffage RDC](#chauffage-rdc) | 7 |
 | [Climat](#climat) | 17 |
-| [Électroménager](#électroménager) | 28 |
+| [Électroménager](#électroménager) | 29 |
 | [Énergie](#énergie) | 13 |
 | [HiFi](#hifi) | 37 |
 | [Lumières](#lumières) | 1 |
@@ -20,7 +20,7 @@
 | [Présence](#présence) | 9 |
 | [Surveillance HA](#surveillance-ha) | 5 |
 | [Volets](#volets) | 18 |
-| **Total** | **186** |
+| **Total** | **187** |
 
 ---
 
@@ -113,6 +113,7 @@
 
 | Entrée | Nom |
 |---|---|
+| `binary_sensor.alerte_du_filtre_du_refrigerateur` | Alerte du filtre du réfrigérateur |
 | `input_boolean.cycle_lave_linge_en_cours` | Cycle Lave Linge en Cours |
 | `input_boolean.cycle_lave_vaisselle_en_cours` | Cycle Lave Vaisselle en Cours |
 | `input_boolean.cycle_seche_linge_en_cours` | Cycle Sèche Linge en Cours |

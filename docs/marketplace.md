@@ -4,9 +4,9 @@
 
 ---
 
-## Intégrations (41)
+## Intégrations (45)
 
-> 41 intégrations installées, dont 39 configurées (PDF Scrape et EcoFlow BLE ne le sont pas). Alexa Media Player est configurée mais désactivée.
+> 45 intégrations installées, dont 43 configurées (PDF Scrape et EcoFlow BLE ne le sont pas). Alexa Media Player est configurée mais désactivée.
 
 ### Alexa Media Player
 > [GitHub](https://github.com/alandtse/alexa_media_player) — `domain: alexa_media`
@@ -46,7 +46,7 @@ Suivi des types et dates de remplacement des batteries.
 ---
 
 ### Cork Dork
-> [GitHub](https://github.com/BaconWappedBitcoin/ha-wine-cellar) — `domain: wine_cellar`
+> [GitHub](https://github.com/ionflarelabs/ha-wine-cellar) — `domain: wine_cellar`
 
 Suivi de la cave à vin par lecture de codes-barres, avec représentation des étagères.
 
@@ -277,6 +277,19 @@ Météo enrichie à partir des prévisions et de la station météo : carte mét
 
 ---
 
+### Home Connect NG
+> [GitHub](https://github.com/renaudallard/homeassistant_homeconnect) — `domain: homeconnect`
+
+Connexion locale aux appareils Home Connect. Remplace SmartThings (cloud) pour les appareils Siemens.
+
+**Appareils configurés :**
+- Machine à café 100 % automatique (Siemens TQ907DF5)
+- slm-Four (Siemens HM676G0S6)
+
+**Entités principales :** `switch.cuisine_machine_a_cafe_100_automatique_power_state` (allumage de la machine à café au réveil, voir [Présence](automations/presence.md)), `binary_sensor.cuisine_machine_a_cafe_100_automatique_connexion` (état de la connexion).
+
+---
+
 ### Hue Sync Box
 > [GitHub](https://github.com/mvdwetering/huesyncbox) — `domain: huesyncbox`
 
@@ -297,6 +310,21 @@ Intégration de calendriers locaux enrichis pour la planification de l'agenda do
 - Agenda Permanent
 
 > ⚠️ Dépôt personnel à ajouter manuellement dans le Marketplace.
+
+---
+
+### LocalThings
+> [GitHub](https://github.com/mbillow/localthings) — `domain: localthings`
+
+Connexion locale aux appareils Samsung. Remplace SmartThings (cloud) pour le réfrigérateur.
+
+**Appareil configuré :** Réfrigérateur Samsung TP1X_REF_21K.
+
+**Entités principales :**
+- `sensor.cuisine_samsung_refrigerator_tp1x_ref_21k_refrigerateur_temperature` / `sensor.cuisine_samsung_refrigerator_tp1x_ref_21k_congelateur_temperature` : températures, surveillées par [Notification de défaut du réfrigérateur](automations/electromenager.md)
+- `binary_sensor.cuisine_samsung_refrigerator_tp1x_ref_21k_porte_du_refrigerateur_ouverture` / `binary_sensor.cuisine_samsung_refrigerator_tp1x_ref_21k_porte_du_congelateur_ouverture` / `binary_sensor.cuisine_samsung_refrigerator_tp1x_ref_21k_porte_de_la_zone_flexible_ouverture` : portes
+- `sensor.cuisine_samsung_refrigerator_tp1x_ref_21k_etat_du_filtre` / `sensor.cuisine_samsung_refrigerator_tp1x_ref_21k_utilisation_du_filtre` : filtre à eau, à l'origine de l'alerte `binary_sensor.alerte_du_filtre_du_refrigerateur`
+- `switch.cuisine_samsung_refrigerator_tp1x_ref_21k_refrigeration_rapide` / `switch.cuisine_samsung_refrigerator_tp1x_ref_21k_congelation_rapide` : refroidissement rapide
 
 ---
 
@@ -354,6 +382,15 @@ Carte de plan de la maison interactif en 3D, avec éditeur visuel.
 Création de capteurs à partir du contenu de fichiers PDF accessibles en HTTP(S).
 
 > ℹ️ Installée depuis le Marketplace mais non configurée.
+
+---
+
+### Pet Manager
+> [GitHub](https://github.com/Dujonkev/pet-manager-home-assistant) — `domain: pet_manager`
+
+Carnet de santé et de vie des animaux de la maison.
+
+**Configuration :** 3 animaux, avec pour chacun le profil, le dernier poids, le prochain soin, les événements et les événements de santé.
 
 ---
 
@@ -420,6 +457,15 @@ Intégration de la centrale d'alarme Somfy Protexial/Protexiom.
 **Configuration :**
 - URL : `http://[IP locale]:80`
 - Entité principale : `alarm_control_panel.alarme`
+
+---
+
+### Spiritueux
+> [GitHub](https://github.com/gsabbe/ha-spiritueux) — `domain: spiritueux`
+
+Inventaire du bar (spiritueux).
+
+**Entités :** `sensor.spiritueux_bouteilles`, `sensor.spiritueux_ouvertes`, `sensor.spiritueux_a_finir`, `sensor.spiritueux_valeur`, `sensor.spiritueux_mon_bar_bouteilles`, `sensor.spiritueux_mon_bar_valeur`.
 
 ---
 
@@ -491,7 +537,7 @@ Intégration de tous les appareils Xiaomi/Mi via le protocole MiOT.
 ---
 
 ### xsense
-> [GitHub](https://github.com/Jarnsen/ha-xsense-component_test) — `domain: xsense`
+> [GitHub](https://github.com/Wheemer/ha-xsense) — `domain: xsense`
 
 Intégration des appareils X-Sense (station de sécurité SBS50, détecteurs de fumée/CO).
 
@@ -519,7 +565,7 @@ Intégration native reliée à l'add-on **Music Assistant**. Expose les lecteurs
 
 ## Cartes Lovelace (23)
 
-> 23 cartes installées, dont 16 utilisées dans les [tableaux de bord](tableaux_de_bord.md). Non utilisées : Custom-ui, Decluttering Card, expander-card, HA Server Health Card, ha-floorplan, Kiosk Mode, Stack In Card.
+> 23 cartes installées, dont 17 utilisées dans les [tableaux de bord](tableaux_de_bord.md). Non utilisées : Custom-ui, Decluttering Card, expander-card, ha-floorplan, Kiosk Mode, Stack In Card.
 
 ### apexcharts-card
 > [GitHub](https://github.com/RomRider/apexcharts-card)
@@ -727,9 +773,7 @@ Carte d'imprimante : état, animation d'impression et niveaux de toner. Utilisé
 ### HA Server Health Card
 > [GitHub](https://github.com/KroFR/ha-server-health-card)
 
-Carte de surveillance du serveur : ressources système, réseau, mises à jour, sauvegardes et statistiques de l'instance.
-
-> ℹ️ Installée mais utilisée dans aucun tableau de bord.
+Carte de surveillance du serveur : ressources système, réseau, mises à jour, sauvegardes et statistiques de l'instance. Utilisée dans la vue Monitoring.
 
 ---
 
@@ -856,7 +900,7 @@ phrases:
 ### Somfy Protexial Card
 > [GitHub](https://github.com/developpeurbox/somfy-protexial-card)
 
-Carte de contrôle dédiée à l'alarme Somfy Protexial : état des 9 capteurs (batterie, boîtier, porte/fenêtre, mouvement, GSM, communication radio/GSM).
+Carte de contrôle dédiée à l'alarme Somfy Protexial : état des capteurs (batterie, boîtier, porte/fenêtre, mouvement, GSM, communication radio/GSM).
 
 **Configuration utilisée :**
 ```yaml
@@ -867,23 +911,20 @@ sensors:
   - capteur2
   - capteur3
   - capteur4
-  - capteur5
   - capteur6
-  - capteur7
-  - capteur8
-  - capteur9
 labels: {}
 entities:
   capteur1: binary_sensor.batterie
-  capteur5: binary_sensor.garage_battery_plus_low
   capteur4: binary_sensor.mouvement_detecte
   capteur3: binary_sensor.porte_ou_fenetre
   capteur2: binary_sensor.boitier
   capteur8: sensor.operateur_gsm
-  capteur9: sensor.signal_gsm_5
   capteur6: binary_sensor.communication_radio
   capteur7: binary_sensor.communication_gsm
 title: Somfy Protexial — Contrôle
+reset_battery_entity: button.reseau_somfy_protexial_reinitialiser_defaut_piles
+reset_alarm_entity: button.reseau_somfy_protexial_reinitialiser_defaut_alarme
+reset_link_entity: button.reseau_somfy_protexial_reinitialiser_defaut_liaison_radio
 ```
 
 ![Somfy Protexial Card](../images/somfy-protexial-card.png)

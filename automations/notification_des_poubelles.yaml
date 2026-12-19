@@ -99,7 +99,7 @@ actions:
         note: Rentrer Jaune → compose message 'rentrer poubelle jaune'
   - if:
       - condition: template
-        value_template: '{{ message_poubelle != null }}'
+        value_template: '{{ message_poubelle is defined }}'
     then:
       - action: script.turn_on
         target:

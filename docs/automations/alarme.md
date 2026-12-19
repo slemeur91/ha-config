@@ -106,4 +106,3 @@
 | `input_select.calendrier` | input_select | Absent, TéléTravail, Travail, Repos |
 | `input_button.alarme_activee` | input_button | — |
 | `input_button.alarme_desactivee` | input_button | — |
-| `input_button.volets_reactivation` | input_button | — |

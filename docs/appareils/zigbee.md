@@ -19,7 +19,7 @@
 |---|---|---|---|---|---|
 | 1 | Tuya | TS0003 — 3 gang switch | Adaptateur iPad | Cuisine | — |
 
-> Trois sorties : `switch.adaptateur_ipad_left`, `switch.adaptateur_ipad_center` et `switch.adaptateur_ipad_right`. La sortie `left` pilote la charge de l'iPad, voir [Gestion de la Charge Batterie de l'iPad](../automations/batteries.md). Les deux autres ne sont utilisées par aucune automatisation ni aucun script.
+> Trois sorties : `switch.adaptateur_ipad_l1`, `switch.adaptateur_ipad_l2` et `switch.adaptateur_ipad_l3` (noms donnés par Zigbee2MQTT depuis le 02/12/2026). La sortie `l1` pilote la charge de l'iPad, voir [Gestion de la Charge Batterie de l'iPad](../automations/batteries.md). Les deux autres ne sont utilisées par aucune automatisation ni aucun script.
 
 ### Contacteurs DIN (3 appareils)
 

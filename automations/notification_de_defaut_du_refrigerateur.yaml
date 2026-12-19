@@ -16,14 +16,14 @@ description: |-
   3. Si l'interface réseau du frigo n'est plus détectée → SMS d'alerte.
 
   **Entités principales :**
-  - `sensor.refrigerateur_temperature_du_frigo` / `sensor.refrigerateur_temperature_du_congelateur` : températures
+  - `sensor.cuisine_samsung_refrigerator_tp1x_ref_21k_refrigerateur_temperature` / `sensor.cuisine_samsung_refrigerator_tp1x_ref_21k_congelateur_temperature` : températures
   - `device_tracker.samsung_refrigerator` : supervision réseau du frigo
   - `input_boolean.defaut_temperature_refrigerateur` : mémorisation du défaut de température
 triggers:
   - trigger: state
     entity_id:
-      - sensor.refrigerateur_temperature_du_frigo
-      - sensor.refrigerateur_temperature_du_congelateur
+      - sensor.cuisine_samsung_refrigerator_tp1x_ref_21k_refrigerateur_temperature
+      - sensor.cuisine_samsung_refrigerator_tp1x_ref_21k_congelateur_temperature
     to: null
     id: Température
   - trigger: state
@@ -41,14 +41,14 @@ conditions:
   - condition: not
     conditions:
       - condition: state
-        entity_id: sensor.refrigerateur_temperature_du_frigo
+        entity_id: sensor.cuisine_samsung_refrigerator_tp1x_ref_21k_refrigerateur_temperature
         state:
           - unknown
           - unavailable
   - condition: not
     conditions:
       - condition: state
-        entity_id: sensor.refrigerateur_temperature_du_congelateur
+        entity_id: sensor.cuisine_samsung_refrigerator_tp1x_ref_21k_congelateur_temperature
         state:
           - unknown
           - unavailable
@@ -70,16 +70,16 @@ actions:
               - condition: or
                 conditions:
                   - condition: numeric_state
-                    entity_id: sensor.refrigerateur_temperature_du_frigo
+                    entity_id: sensor.cuisine_samsung_refrigerator_tp1x_ref_21k_refrigerateur_temperature
                     below: 2
                   - condition: numeric_state
-                    entity_id: sensor.refrigerateur_temperature_du_frigo
+                    entity_id: sensor.cuisine_samsung_refrigerator_tp1x_ref_21k_refrigerateur_temperature
                     above: 4
                   - condition: numeric_state
-                    entity_id: sensor.refrigerateur_temperature_du_congelateur
+                    entity_id: sensor.cuisine_samsung_refrigerator_tp1x_ref_21k_congelateur_temperature
                     below: -20
                   - condition: numeric_state
-                    entity_id: sensor.refrigerateur_temperature_du_congelateur
+                    entity_id: sensor.cuisine_samsung_refrigerator_tp1x_ref_21k_congelateur_temperature
                     above: -18
             then:
               - if:

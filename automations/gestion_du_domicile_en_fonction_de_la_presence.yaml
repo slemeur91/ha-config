@@ -24,7 +24,7 @@ description: |-
   - `input_boolean.seul_a_la_maison` et `input_select.presence_salon` / `presence_suite_parentale` / `presence_bureau` / `presence_chambre` : choix des lumières à éteindre
   - `input_button.climatisation_stop` : arrêt de la climatisation
   - `cover.store_pergola` : ouverture automatique en cas d'absence
-  - `switch.machine_a_cafe_100_automatique` : démarrage café au réveil
+  - `switch.cuisine_machine_a_cafe_100_automatique_power_state` : démarrage café au réveil
 triggers:
   - entity_id:
       - input_select.presence_action
@@ -139,7 +139,7 @@ actions:
               entity_id: switch.prise_de_l_entree
           - action: switch.turn_on
             target:
-              entity_id: switch.machine_a_cafe_100_automatique
+              entity_id: switch.cuisine_machine_a_cafe_100_automatique_power_state
             data: {}
           - action: input_button.press
             metadata: {}

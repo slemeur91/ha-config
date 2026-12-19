@@ -208,12 +208,8 @@ actions:
           - variables:
               consigne: '{{ states(''input_number.chauffage_rdc'') }}'
       - if:
-          - condition: not
-            conditions:
-              - condition: state
-                entity_id: climate.cellier
-                attribute: temperature
-                state: '{{ consigne }}'
+          - condition: template
+            value_template: '{{ state_attr(''climate.cellier'', ''temperature'') | float(0) != consigne | float(0) }}'
         then:
           - if:
               - condition: state

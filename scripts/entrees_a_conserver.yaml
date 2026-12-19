@@ -18,19 +18,19 @@ sequence:
     target:
       entity_id: input_number.prix_manuel_du_kwh_elec
     data:
-      valeur: 0.09649
+      value: 0.09649
     alias: 'Panneau Énergie : prix manuel du kWh Elec'
   - action: input_number.set_value
     target:
       entity_id: input_number.prix_manuel_du_kwh_gaz
     data:
-      valeur: 0.1364
+      value: 0.1364
     alias: 'Panneau Énergie : prix manuel du kWh Gaz'
   - action: input_number.set_value
     target:
       entity_id: input_number.prix_manuel_du_m3_eau
     data:
-      valeur: 5.48
+      value: 5.48
     alias: 'Panneau Énergie : prix manuel du m3 Eau'
   - action: input_boolean.turn_on
     target:

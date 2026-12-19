@@ -82,15 +82,25 @@
 
 ---
 
-## Électroménager connecté — SmartThings (3 appareils)
+## Électroménager connecté — Home Connect NG (2 appareils)
 
-> 🏠 **Natif HA** — Intégration : **SmartThings** — [Documentation](https://www.home-assistant.io/integrations/smartthings/)
-> ☁️ Cloud
+> 🔧 **Marketplace** — Intégration : **Home Connect NG** — [GitHub](https://github.com/renaudallard/homeassistant_homeconnect)
+> ✅ Local
 
 | Nb | Fabricant | Modèle | Nom HA | Localisation |
 |---|---|---|---|---|
 | 1 | Siemens | TQ907DF5 | Machine à café 100 % automatique | Cuisine |
 | 1 | Siemens | HM676G0S6 | slm-Four | Cuisine |
+
+---
+
+## Électroménager connecté — LocalThings (1 appareil)
+
+> 🔧 **Marketplace** — Intégration : **LocalThings** — [GitHub](https://github.com/mbillow/localthings)
+> ✅ Local
+
+| Nb | Fabricant | Modèle | Nom HA | Localisation |
+|---|---|---|---|---|
 | 1 | Samsung | TP1X_REF_21K | Réfrigérateur | Cuisine |
 
 ---

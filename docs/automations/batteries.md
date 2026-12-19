@@ -18,7 +18,7 @@
 2. Batterie < 20% → allume la prise de l'iPad si elle est éteinte.
 
 **Entités principales :**
-- `switch.adaptateur_ipad_left` : prise de l'iPad
+- `switch.adaptateur_ipad_l1` : prise de l'iPad
 - `sensor.ipad_battery_level` : niveau de batterie de l'iPad
 
 ---
